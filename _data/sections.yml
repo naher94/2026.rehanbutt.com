@@ -8,58 +8,58 @@
 - name: Industry Events
   id: events
   icon: calendar
-  show: false
+  show: true
 
 - name: Travel
   id: travel
   icon: plane
-  show: false
+  show: true
 
 - name: Speaking
   id: speaking
   icon: speaking
-  show: false
+  show: true
 
 - name: Music
   id: music
   icon: music
-  show: false
+  show: true
 
 - name: Movies
   id: movies
   icon: movie
-  show: false
+  show: true
 
 - name: Film Credit
   id: film-credit
   icon: film-credit
   script: film-credit
-  show: false
+  show: true
 
 - name: Website
   id: website
   icon: web
   script: website
-  show: false
+  show: true
 
 - name: Berry Budget
   id: berries
   icon: berry
-  show: false
+  show: true
 
 - name: Skills
   id: skills
   icon: brain
   script: skills
-  show: false
+  show: true
 
 - name: Favorite Things
   id: favorite-things
   icon: heart
-  show: false
+  show: true
 
 - name: Wrap Up
   id: wrap-up
   icon: wave
   script: wrap-up
-  show: false
+  show: true
