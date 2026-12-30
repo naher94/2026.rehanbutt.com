@@ -1,127 +1,100 @@
-footer{
-  color: semantic-color(footer-text);
-  padding-bottom: 5rem;
-  margin-top: 20em;
-  background-color: #F7F7F7;
-  $flip-clock-spacing: 1rem;
-  $flip-clock-perspective: 1200px;
-  --flip-card-width: 100%;
-  --flip-number-bg: #F8F0E3;
-  @media (prefers-color-scheme: dark) {
-    background-color: $navy-black-d6;
-    --flip-number-bg: #{$navy-black-l1};
-  }
+// The moving shapes behind the text are drawn by js/shape-wave.js
+.site-footer{
+  $footer-bg: #080808;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 38.875rem;
+  margin-top: 5rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: #FFF;
+  background-color: $footer-bg;
+  font-family: $syne;
+  font-weight: $syne-bold;
   @include breakpoint(sm, down){
-    margin-top: 15em;
+    min-height: 32rem;
   }
-  .scaffold-container{
-    display: flow-root; // keeps the clock's negative margin inside the footer
+  p{
+    margin: 0;
   }
-  .number-container{
-    padding-inline: 0.9375rem;
-    margin-block-start: -9em;
-    column-gap: 1.875rem;
-    @include breakpoint(sm, down){
-      gap: 2rem 1.25rem;
-      padding-inline: 0.625rem;
-    }
-  }
-  .static-number{
-    min-width: 0;
-    font-family: $big-shoulders;
-    font-weight: $big-shoulders-black;
-    font-size: 15rem;
-    border-radius: $tile-radius-big;
-    line-height: 1;
-    position: relative;
+  .shape-field{
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     width: 100%;
-    .number-top, .number-bottom{
-      background-color: var(--flip-number-bg);
-      aspect-ratio: 1/1;
-      border-radius: $tile-radius-big;
-      overflow: hidden;
-      box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.2);
-    }
-    .number-bottom{
-      margin-block-start: $flip-clock-spacing;
-      .text-fit{
-        transform: translate(0, -50%);
-      }
-    }
-    .number-top2{
-      position: absolute;
-      top: 0;
-      transform-style: preserve-3d;
-      transform: perspective($flip-clock-perspective) rotateX(0deg);
-      width: 100%;
-      aspect-ratio: 1/1;
-      overflow: initial;
-      transform-origin: 50% calc(var(--flip-card-width) + 8px);
-      // TODO make this computed value scaling 8px is half of 1rem
-      animation: clock-flip 6s linear 2s 1 alternate forwards;
-      animation-timeline: view(block);
-      animation-range: contain 25% contain 50%; // animation-range not supported in Firefox
-    }
-    .face {
-      backface-visibility: hidden;
-      border-radius: $tile-radius-big;
-      overflow: hidden;
-      width: 100%;
-      aspect-ratio: 1/1;    
-      &:last-of-type {
-        position: absolute;
-        top: 0;
-        width: 100%;
-        height: var(--flip-card-width); // Set explicitly to fix an issue in Safari
-        aspect-ratio: 1 / 1;
-        transform: rotateX(.5turn);
-        background-color: var(--flip-number-bg);
-        z-index: 2;
-        .text-fit{
-          transform: translate(0, -50%);
-        }
-      }
-    }
-
-    @keyframes clock-flip {
-      from {
-        transform: perspective($flip-clock-perspective) rotateX(0deg);
-      }
-
-      to {
-        transform: perspective($flip-clock-perspective) rotateX(-180deg);
-      }
-    }
+    height: 100%;
   }
-  .footer-footer{
-    font-family: $montserrat;
-    font-weight: $montserrat-bold;
-    margin-block-start: 6rem;
+  .new-year{
+    font-size: min(8.2vw, 4.0625rem); // Everything in the line is sized in em, so it scales as one
+    line-height: 1.2;
+    cursor: default;
+  }
+  .new-year-text{
+    display: flex;
+    align-items: center;
+    gap: 0.34em;
+    white-space: nowrap;
+    text-shadow: 0 0 0.3em $footer-bg, 0 0 0.6em $footer-bg;
+  }
+  .keys{
+    display: flex;
+    gap: 0.17em;
+  }
+  .key{
+    display: grid;
+    place-items: center;
+    width: 1.985em;
+    height: 1.985em;
+    border: 0.0615em solid #FFF;
+    border-radius: 0.33em;
+    background-color: rgba($footer-bg, 0.5);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    font-family: $inconsolata;
+    font-weight: $inconsolata-bold;
+    line-height: 1;
+  }
+  .command{
+    font-size: 1.4em;
+    transform: translateY(-0.08em); // the glyph sits low in its box
+  }
+  .footer-bar{
+    position: absolute;
+    inset-inline: 0;
+    bottom: 2.625rem;
+    width: min(100% - 1.875rem, 75.6875rem);
+    margin-inline: auto;
+    padding: 0.625rem 1.25rem;
+    gap: 1rem;
+    border: 1px solid rgba(#FFF, 0.25);
+    border-radius: 1.25rem;
+    background-color: rgba($footer-bg, 0.45);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
     @include breakpoint(sm, down){
-      text-align: center;
-      > div{
-        width: 100%;
-      }
+      bottom: 1rem;
+      padding-inline: 1rem;
     }
     p{
-      margin-bottom: 0;
-      font-size: 1.25em;
+      font-size: clamp(0.95rem, 4.2vw, 2rem);
+      line-height: 1.2;
+      text-transform: uppercase;
     }
-    .logo{
-        #rehan-logo-footer{
-          height: 30px;
-          transition: $sprint;
-          &:hover{
-            transform: scale(1.1);
-          }
-          g{
-            fill: semantic-color(text); //Changes the color of my logo inline
-          }
-          @include breakpoint(sm, down){
-            height: 40px;
-            margin-block-start: 1rem;
-          }
-        }
+  }
+  .logo{
+    flex-shrink: 0;
+    line-height: 0;
+    #rehan-logo-footer{
+      width: clamp(3.5rem, 13vw, 6.25rem);
+      height: auto;
+      transition: $sprint;
+      &:hover{
+        transform: scale(1.1);
       }
+      g{
+        fill: #FFF;
+      }
+    }
   }
 }

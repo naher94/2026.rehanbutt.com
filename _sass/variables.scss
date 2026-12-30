@@ -1,3 +1,4 @@
+@charset "utf-8";
 //******* Variables
 
 // Numbers
@@ -314,3 +315,12 @@ $space-grotesk-regular: 400;
 $space-grotesk-medium: 500;
 $space-grotesk-semibold: 600;
 $space-grotesk-bold: 700;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap');
+$syne: "Syne", sans-serif;
+$syne-bold: 700;
+
+// Only the two footer keys use this. ⌘ isn't in the normal download, so ask for it by name.
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@700&text=%E2%8C%98N&display=swap');
+$inconsolata: "Inconsolata", monospace;
+$inconsolata-bold: 700;

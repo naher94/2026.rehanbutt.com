@@ -1,68 +1,23 @@
-<footer>
-  <div class="scaffold-container">
-    <div>
-      <div class="number-container scaffold-grid">
-        {% assign next-year = site.year | plus: 1 %}
-        {% assign this-digit = site.year | modulo: 10 %}
-        {% assign next-digit = next-year | modulo: 10 %}
-        {% assign number-list = next-year | append: "" | slice: 0, 3 | split: "" %}
-        {%- for number in number-list -%}
-        <div class="static-number scaffold-grid-span-half sm:scaffold-grid-span-quarter">
-          <div class="number-top">
-            <span class="text-fit">
-              <span><span>{{number}}</span></span>
-              <span aria-hidden="true">{{number}}</span>
-            </span>
-          </div>
-          <div class="number-bottom">
-            <span class="text-fit">
-              <span><span>{{number}}</span></span>
-              <span aria-hidden="true">{{number}}</span>
-            </span>
-          </div>
-        </div>
-        {%- endfor -%}
-        <div class="static-number scaffold-grid-span-half sm:scaffold-grid-span-quarter">
-          <div class="number-top">
-            <span class="text-fit">
-              <span><span>{{next-digit}}</span></span>
-              <span aria-hidden="true">{{next-digit}}</span>
-            </span>
-          </div>
-          <div class="number-bottom">
-            <span class="text-fit">
-              <span><span>{{this-digit}}</span></span>
-              <span aria-hidden="true">{{this-digit}}</span>
-            </span>
-          </div>
-          <div class="number-top number-top2">
-            <div class="face">
-              <span class="text-fit">
-                <span><span>{{this-digit}}</span></span>
-                <span aria-hidden="true">{{this-digit}}</span>
-              </span>
-            </div>
-            <div class="face">
-              <span class="text-fit">
-                <span><span>{{next-digit}}</span></span>
-                <span aria-hidden="true">{{next-digit}}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="footer-footer scaffold-flex scaffold-justify-between scaffold-items-center">
-      <div>
-        <p>Best wishes for {{next-year}}</p>
-      </div>
-      <div class="logo">
-        <a target="_blank" rel="noopener" href="{{ site.mainurl }}/">
-          {% capture location %}footer{% endcapture %}
-          {% include_relative img/rehan-logo.svg %}
-          <span class="visually-hidden">Opens a new window</span>
-        </a>
-      </div>
-    </div>
+{%- assign next-year = site.year | plus: 1 -%}
+<footer class="site-footer">
+  <canvas class="shape-field" aria-hidden="true"></canvas>
+  <p class="new-year">
+    <span class="visually-hidden">Happy New Year</span>
+    <span class="new-year-text" aria-hidden="true">
+      <span>Happy</span>
+      <span class="keys">
+        <span class="key"><span class="command">⌘</span></span>
+        <span class="key">N</span>
+      </span>
+      <span>Year</span>
+    </span>
+  </p>
+  <div class="footer-bar scaffold-flex scaffold-flex-nowrap scaffold-justify-between scaffold-items-center">
+    <p>Best wishes in {{next-year}}</p>
+    <a class="logo" target="_blank" rel="noopener" href="{{ site.mainurl }}/">
+      {% capture location %}footer{% endcapture %}
+      {% include_relative img/rehan-logo.svg %}
+      <span class="visually-hidden">Rehan Butt's website, opens a new window</span>
+    </a>
   </div>
 </footer>

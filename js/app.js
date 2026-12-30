@@ -1,9 +1,3 @@
-// For flip clock footer
-const footer = document.querySelector('footer');
-const flipCardWidth = document.querySelector('.static-number').getBoundingClientRect().width;
-footer.style.setProperty('--flip-card-width', `${flipCardWidth}px`);
-
-
 ///////////////////////////////////////////// Start of Copy to Clipboard
 function copyToClipboard(link,clickedItem) {
 	if (navigator && navigator.clipboard && navigator.clipboard.writeText){
