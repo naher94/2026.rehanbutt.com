@@ -111,8 +111,12 @@
   }
 
   .section-link{
+    --pill-width: 1.45em;
+    --pill-height: 0.72em;
+    position: relative;
     display: inline;
-    padding: 0;
+    // Room for the shape. Padding always stays on the same line as the first word.
+    padding: 0 0 0 calc(var(--pill-width) + 0.2em);
     color: inherit;
     text-decoration: none;
     &::after{
@@ -126,15 +130,17 @@
       outline-offset: 0.2em;
       border-radius: 0.2em;
     }
-    // Keeps the shape on the same line as its first word
-    .shape-and-word{
-      white-space: nowrap;
-    }
     .label{
-      text-decoration: underline dotted #999;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.22em;
+      // Same underline as the links on the rehanbutt.com home page
+      text-decoration: underline dotted 4px;
+      text-decoration-color: rgba($navy-black, 0.5);
       transition: $sprint;
+      @include breakpoint(sm, down){
+        text-decoration-thickness: 2px;
+      }
+      @media (prefers-color-scheme: dark){
+        text-decoration-color: rgba($pure-white, 0.5);
+      }
     }
     &:hover .label{
       text-decoration-color: currentColor;
@@ -144,14 +150,11 @@
   // The shape sits inside the pill, and pops out of its top on hover, on
   // keyboard focus, or once as it scrolls into view on touch screens
   .shape{
-    --pill-width: 1.45em;
-    --pill-height: 0.72em;
-    position: relative;
-    display: inline-block;
+    position: absolute;
+    top: 0.225em; // sits the pill on the baseline
+    left: 0;
     width: var(--pill-width);
     height: var(--pill-height);
-    margin-inline-end: 0.2em;
-    vertical-align: -0.02em;
     &::before{
       content: '';
       position: absolute;
