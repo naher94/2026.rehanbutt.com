@@ -1,44 +1,24 @@
-<!-- TODO may need a special layout for tablet that is different from desktop and mobile -->
-<header>
-  <div class="scaffold-container">
-    <div class="header-layout scaffold-flex">
-      <div class="number-container">
-        {% assign short-year = site.year | modulo: 100 %}
-        <h1>{{ short-year }}</h1>
-        {% assign year_path = "img/header/" | append: short-year | append: ".svg" %}
-        {% include_relative {{ year_path }} %}
-      </div>
-      <div class="content-container scaffold-flex scaffold-flex-col scaffold-flex-nowrap">
-        <div class="description">
-          {{site.description}}
-        </div>
-        {% assign sections = site.data.sections | where: "show", true %}
-        {%- if sections.size > 0 -%}
-        <div class="nav-wrapper scaffold-flex">
-        {%- for section in sections -%}
-        <a href="#{{ section.id }}" class="section-link scaffold-flex scaffold-justify-between">
-          <div>{{ section.name }}</div>
-          <div class="icon-wrapper">
-            {% assign icon_path = "img/header/" | append: section.icon | append: ".svg" %}
-            {% include_relative {{ icon_path }} %}
-          </div>
-        </a>
-        {%- endfor -%}
-        </div>
-        {%- endif -%}
-      </div>
-      <div class="title-container scaffold-flex scaffold-justify-between">
-        <div class="logo">
-          <a target="_blank" rel="noopener" href="{{ site.mainurl }}/">
-            {% capture location %}header{% endcapture %}
-            {% include_relative img/rehan-logo.svg %}
-            <span class="visually-hidden">Opens a new window</span>
-          </a>
-        </div>
-        <div class="subtitle">
-          {{ site.year }} year in review
-        </div>
-      </div>
-    </div>
+<header class="site-header">
+  <div class="header-top scaffold-flex scaffold-flex-nowrap scaffold-justify-between scaffold-items-center">
+    <p>Year in review {{ site.year }}</p>
+    <a class="logo" target="_blank" rel="noopener" href="{{ site.mainurl }}/">
+      {% capture location %}header{% endcapture %}
+      {% include_relative img/rehan-logo.svg %}
+      <span class="visually-hidden">Rehan Butt's website, opens a new window</span>
+    </a>
   </div>
+
+  <!-- js/water-title.js fills these letters with moving water. Add ?debug to the address for its controls. -->
+  <div class="water-title">
+    <h1>
+      <span class="twenties"><span class="word">Twenty</span> <span class="word">Twenty</span></span>
+      <span class="six"><span class="word">Six</span></span>
+    </h1>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+
+  <!-- TODO: placeholder copy from the Sketch draft. Aim for about one link per section, they're the only nav. -->
+  <p class="intro">
+    As {{ site.year }} comes to a close, I am taking a few moments to reflect on the experiences that shaped this year. I spoke at several {% include section-link.html id="speaking" text="industry-leading conferences" %}, sharing ideas that sparked conversations and connection. I also earned my fourth film credit with {% include section-link.html id="film-credit" text="Hexed" sparkles=true %}, shipped exciting new software products, and captured some of my favorite {% include section-link.html id="travel" text="travel photos" %} yet. Making {{ site.year }} a year of creative growth and forward momentum.
+  </p>
 </header>

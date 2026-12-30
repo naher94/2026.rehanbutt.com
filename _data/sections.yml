@@ -1,8 +1,8 @@
-# Drives the header nav, the page order and which scripts load.
+# Drives the page order and which scripts load.
 # Set show: true once a section has its content. Reorder entries to reorder the page.
 #
 # id:     matches _includes/<id>.html and the #anchor
-# icon:   matches img/header/<icon>.svg
+# icon:   matches img/header/<icon>.svg, not used by the current header
 # script: optional, matches js/<script>.js
 
 - name: Industry Events

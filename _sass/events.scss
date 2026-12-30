@@ -4,7 +4,7 @@
   color: semantic-color(events-h2);
   font-family: $poppins;
   @include breakpoint(sm, down) {
-    margin-top: 4rem;
+    margin-top: 23rem; // the tiles rise well above the top of the section
     margin-bottom: 4rem;
   }
   .content-area{

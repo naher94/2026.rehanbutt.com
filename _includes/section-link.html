@@ -1,0 +1,19 @@
+{%- comment -%}
+  A link in the header paragraph, with a little shape that pops out of its pill.
+
+  id:       the section it jumps to, as in _data/sections.yml
+  text:     the words to show
+  shape:    optional, a file in img/header/shapes/ (default: placeholder.svg)
+  sparkles: optional, true adds sparkles when the shape pops out
+
+  Shows plain text while the section is hidden.
+{%- endcomment -%}
+{%- assign target = site.data.sections | where: "id", include.id | first -%}
+{%- assign words = include.text | split: " " -%}
+{%- assign first-word = words | first -%}
+{%- assign other-words = words | shift | join: " " -%}
+{%- if target.show -%}
+<a class="section-link section-link-{{ include.id }}" href="#{{ include.id }}"><span class="shape-and-word"><span class="shape" aria-hidden="true"><span class="shape-window"><img src="/img/header/shapes/{{ include.shape | default: 'placeholder.svg' }}" alt=""></span>{% if include.sparkles %}<svg class="sparkles" viewBox="0 0 60 40"><path d="M10 22v12M4 28h12"/><path d="M32 2v12M26 8h12"/><path d="M50 6v16M42 14h16"/></svg>{% endif %}</span><span class="label">{{ first-word }}</span></span>{% if other-words != "" %}<span class="label"> {{ other-words }}</span>{% endif %}</a>
+{%- else -%}
+{{ include.text }}
+{%- endif -%}

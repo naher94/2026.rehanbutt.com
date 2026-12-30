@@ -9,9 +9,9 @@
 title: Rehan Butt
 email: me@rehanbutt.com
 
-# The year drives the header, footer, wrap up, page title and header artwork
-# (img/header/<last two digits>.svg). For a new year, also update the description
-# and url below, plus the CNAME file.
+# The year drives the header, footer, wrap up and page title. For a new year, also
+# update the description and url below, the title words in _includes/header.html,
+# and the CNAME file.
 year: 2026
 
 description: > # this means to ignore newlines until "baseurl:"
