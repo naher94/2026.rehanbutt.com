@@ -1,0 +1,65 @@
+# Drives the header nav, the page order and which scripts load.
+# Set show: true once a section has its content. Reorder entries to reorder the page.
+#
+# id:     matches _includes/<id>.html and the #anchor
+# icon:   matches img/header/<icon>.svg
+# script: optional, matches js/<script>.js
+
+- name: Industry Events
+  id: events
+  icon: calendar
+  show: false
+
+- name: Travel
+  id: travel
+  icon: plane
+  show: false
+
+- name: Speaking
+  id: speaking
+  icon: speaking
+  show: false
+
+- name: Music
+  id: music
+  icon: music
+  show: false
+
+- name: Movies
+  id: movies
+  icon: movie
+  show: false
+
+- name: Film Credit
+  id: film-credit
+  icon: film-credit
+  script: film-credit
+  show: false
+
+- name: Website
+  id: website
+  icon: web
+  script: website
+  show: false
+
+- name: Berry Budget
+  id: berries
+  icon: berry
+  show: false
+
+- name: Skills
+  id: skills
+  icon: brain
+  script: skills
+  show: false
+
+- name: Favorite Things
+  id: favorite-things
+  icon: heart
+  show: false
+
+- name: Wrap Up
+  id: wrap-up
+  icon: wave
+  script: wrap-up
+  show: false

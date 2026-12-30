@@ -1,0 +1,8 @@
+---
+layout: blank
+---
+
+{% assign sections = site.data.sections | where: "show", true %}
+{%- for section in sections -%}
+{% include {{ section.id }}.html %}
+{% endfor %}

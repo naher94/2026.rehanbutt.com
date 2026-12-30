@@ -1,0 +1,68 @@
+<section class="website" id="website" aria-label="Website Update Section">
+  <div class="grid-container">
+    <div class="grid-x grid-content">
+      <div class="watermark-wrapper grid-y">
+        <p class="watermark cell auto">Web</p>
+        <p class="watermark cell auto">Web</p>
+        <p class="watermark cell auto">Web</p>
+      </div>
+      <!-- Stats as of Dec 31st -->
+      <div class="header cell grid-x">
+        <div class="content cell grid-x align-justify">
+          <div class="cell shrink">
+            {%- include external-link.html link="https://rehanbutt.com/" content="rehanbutt.com" css-class="" -%}
+          </div>
+          <div class="cell shrink">TODO version</div>
+        </div>
+      </div>
+      <div class="main-content grid-x cell align-justify">
+        <div class="cell medium-6">
+          <h2>Web Updates</h2>
+          <p class="description">TODO: web updates</p>
+        </div>
+        <div class="callouts cell grid-x medium-4 align-top">
+          <div class="feature-container grid-x align-middle cell">
+            <div class="icon cell shrink">
+              {%- include_relative img/website/podium.svg -%}
+            </div>
+            <p class="cell auto">TODO: highlight</p>
+          </div>
+          <div class="connector-wrapper grid-x align-center">
+            <div class="connector"></div>
+          </div>
+          <div class="feature-container grid-x align-middle cell">
+            <div class="icon cell shrink">
+              {%- include_relative img/website/ferris-wheel.svg -%}
+            </div>
+            <p class="cell auto">TODO: highlight</p>
+          </div>
+          <div class="connector-wrapper grid-x align-center">
+            <div class="connector"></div>
+          </div>
+          <div class="feature-container grid-x align-middle cell">
+            <div class="icon cell shrink">
+              {%- include_relative img/website/code-pull-request.svg -%}
+            </div>
+            <p class="cell auto">TODO: highlight</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer grid-x cell">
+        {%- assign stats-list = site.web-stats | sort: "sort-order" -%}
+        {%- for stat in stats-list -%}
+        <details id="details" class="stat-card cell">
+          <summary class="grid-x align-justify cell">
+            <div class="stat-header cell shrink">
+              <p class="stat-title">{{stat.stat-title}}</p>
+              <p class="stat-name">{{stat.stat-name}}</p>
+            </div>
+          </summary>
+          <div class="detail-body">
+            {{stat.content}}
+          </div>
+        </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
