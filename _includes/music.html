@@ -1,4 +1,4 @@
-<section class="music grid-container align-middle" id="music" aria-label="Music Section">
+<section class="music scaffold-container" id="music" aria-label="Music Section">
   <h2>
     <span class="text-fit">
       <span><span>music</span></span>
@@ -13,20 +13,20 @@
     <p>of music listened to</p>
   </div>
   
-  <div class="grid-x list-wrapper align-justify">
+  <div class="list-wrapper scaffold-flex scaffold-justify-between">
   {%- for song in site.songs -%}
-    <div class="song-container cell grid-x">
+    <div class="song-container scaffold-flex">
       {% capture song-content %}
-      <div class="text-container cell grid-x">
-        <div class="cell grid-x align-middle">
-          <h3 class="shrink">{{ song.song-name }}</h3>
-          <div class="shrink">
+      <div class="text-container">
+        <div class="scaffold-flex scaffold-items-center">
+          <h3>{{ song.song-name }}</h3>
+          <div>
             {%- include_relative img/music/share-arrow.svg -%}
           </div>
         </div>
-        <div class="cell grid-x align-justify">
-          <p class="artist cell shrink">{{ song.artist }}</p>
-          <p class="play-count cell shrink">{{ song.play-count }} plays</p>
+        <div class="scaffold-flex scaffold-justify-between">
+          <p class="artist">{{ song.artist }}</p>
+          <p class="play-count">{{ song.play-count }} plays</p>
         </div>
       </div>
       <div class="cd-case">
@@ -40,7 +40,7 @@
         </div>
       </div>
       {% endcapture %}
-      {%- include external-link.html link=song.link content=song-content css-class="grid-x cell" -%}
+      {%- include external-link.html link=song.link content=song-content css-class="scaffold-flex" -%}
     </div>
   {%- endfor -%}
   </div>

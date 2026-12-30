@@ -32,7 +32,7 @@
   .totals{
     margin-block-end: 3em;
     &.test-container{
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         --gap-y: 1em;
       }
     }
@@ -190,7 +190,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.1em;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       gap: 0.16em;
     }
     .berry-dot{
@@ -242,18 +242,19 @@
 
     column-gap: var(--gap-x);
     row-gap: var(--gap-y);
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       --gap-x: 1em;
     }
   }
 
   .test-item {
     --column-count: 4;
+    min-width: 0;
     --number-of-gaps: calc(var(--column-count) - 1);
     flex: 0 0 calc(
       (100% - (var(--number-of-gaps) * var(--gap-x))) / var(--column-count)
     );
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       --column-count: 2;
     }
   }

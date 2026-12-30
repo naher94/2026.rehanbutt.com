@@ -16,7 +16,7 @@
   --mobile-skill-font-size: 1.8rem;
   --skill-height-ref: 42.375px; //Only used as a fallback if the JS fails
 
-  @include breakpoint(small only) {
+  @include breakpoint(sm, down) {
     margin-block: 3rem;
     margin-block-start: 5em;
     --outline-thickness: 5px;
@@ -32,7 +32,7 @@
     grid-template-columns: 1fr 1170px 1fr;
     grid-template-rows: repeat(5, 1fr);
     margin-block: calc(-1 * var(--outline-thickness));
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       grid-template-columns: 1fr 350px 1fr;
       grid-template-rows: repeat(5, var(--skill-height-ref));
     }
@@ -66,17 +66,21 @@
     outline: solid var(--accent-color) var(--outline-thickness);
     border-radius: $tile-radius-big;
     border-radius: 56px;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       border-radius: 32px;
     }
     .skill-tags-container{
+      flex-shrink: 0;
+      @include breakpoint(sm, down){
+        width: 100%;
+      }
       position: relative; // create a stacking context for child z-index values
       z-index: 2;
       margin-block: calc(-1 * var(--outline-thickness));
       .skill-tag{
         font-size: 3em;
         line-height: 1;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           font-size: var(--mobile-skill-font-size);
         }
         &:first-of-type, &:last-of-type{
@@ -111,7 +115,7 @@
           transition: $jog;
           z-index: 2;
           position: relative;
-          @include breakpoint(small only){
+          @include breakpoint(sm, down){
             padding-inline: 1rem 0.5em;
           }
           &__0 {
@@ -133,13 +137,19 @@
       }
     }
     .hero-text-container{
+      flex: 1 1 0;
+      min-width: 0;
       padding: 1rem;
       z-index: 2;
       position: relative;
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         position: initial;
       }
       .hero-text{
+        width: 100%;
+        @include breakpoint(sm){
+          width: calc(100% * 10 / 12);
+        }
         h2{
           font-family: $poppins;
           font-weight: $poppins-extrabold;
@@ -178,7 +188,7 @@
         line-height: normal;
         transition: $run;
         cursor: pointer;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           font-size: 1.5em;
           width: 3rem;
           top: 0.5rem;

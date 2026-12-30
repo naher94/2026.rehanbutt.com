@@ -1,58 +1,58 @@
 <section class="website" id="website" aria-label="Website Update Section">
-  <div class="grid-container">
-    <div class="grid-x grid-content">
-      <div class="watermark-wrapper grid-y">
-        <p class="watermark cell auto">Web</p>
-        <p class="watermark cell auto">Web</p>
-        <p class="watermark cell auto">Web</p>
+  <div class="scaffold-container">
+    <div class="grid-content scaffold-flex">
+      <div class="watermark-wrapper scaffold-flex scaffold-flex-col scaffold-flex-nowrap">
+        <p class="watermark">Web</p>
+        <p class="watermark">Web</p>
+        <p class="watermark">Web</p>
       </div>
       <!-- Stats as of Dec 31st -->
-      <div class="header cell grid-x">
-        <div class="content cell grid-x align-justify">
-          <div class="cell shrink">
+      <div class="header">
+        <div class="content scaffold-flex scaffold-justify-between">
+          <div>
             {%- include external-link.html link="https://rehanbutt.com/" content="rehanbutt.com" css-class="" -%}
           </div>
-          <div class="cell shrink">TODO version</div>
+          <div>TODO version</div>
         </div>
       </div>
-      <div class="main-content grid-x cell align-justify">
-        <div class="cell medium-6">
+      <div class="main-content scaffold-flex scaffold-justify-between">
+        <div class="copy">
           <h2>Web Updates</h2>
           <p class="description">TODO: web updates</p>
         </div>
-        <div class="callouts cell grid-x medium-4 align-top">
-          <div class="feature-container grid-x align-middle cell">
-            <div class="icon cell shrink">
+        <div class="callouts scaffold-flex scaffold-items-start">
+          <div class="feature-container scaffold-flex scaffold-items-center">
+            <div class="icon">
               {%- include_relative img/website/podium.svg -%}
             </div>
-            <p class="cell auto">TODO: highlight</p>
+            <p>TODO: highlight</p>
           </div>
-          <div class="connector-wrapper grid-x align-center">
+          <div class="connector-wrapper scaffold-flex scaffold-justify-center">
             <div class="connector"></div>
           </div>
-          <div class="feature-container grid-x align-middle cell">
-            <div class="icon cell shrink">
+          <div class="feature-container scaffold-flex scaffold-items-center">
+            <div class="icon">
               {%- include_relative img/website/ferris-wheel.svg -%}
             </div>
-            <p class="cell auto">TODO: highlight</p>
+            <p>TODO: highlight</p>
           </div>
-          <div class="connector-wrapper grid-x align-center">
+          <div class="connector-wrapper scaffold-flex scaffold-justify-center">
             <div class="connector"></div>
           </div>
-          <div class="feature-container grid-x align-middle cell">
-            <div class="icon cell shrink">
+          <div class="feature-container scaffold-flex scaffold-items-center">
+            <div class="icon">
               {%- include_relative img/website/code-pull-request.svg -%}
             </div>
-            <p class="cell auto">TODO: highlight</p>
+            <p>TODO: highlight</p>
           </div>
         </div>
       </div>
-      <div class="footer grid-x cell">
+      <div class="footer scaffold-flex">
         {%- assign stats-list = site.web-stats | sort: "sort-order" -%}
         {%- for stat in stats-list -%}
-        <details id="details" class="stat-card cell">
-          <summary class="grid-x align-justify cell">
-            <div class="stat-header cell shrink">
+        <details id="details" class="stat-card">
+          <summary class="scaffold-flex scaffold-justify-between">
+            <div class="stat-header">
               <p class="stat-title">{{stat.stat-title}}</p>
               <p class="stat-name">{{stat.stat-name}}</p>
             </div>

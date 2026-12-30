@@ -7,7 +7,7 @@
     --photo-radius: 30px;
     --image-wrapper-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.5);
     --col-middle: 7;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       grid-template-columns: repeat(6, [col-start] 1fr [col-end]);
       --col-middle: 4;
       --photo-radius: 20px;
@@ -56,12 +56,12 @@
     background: linear-gradient(to bottom right, #1D2127, #373C43);
     color: white;
     padding-block: 5em;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       padding-block: 2em;
     }
     .the-grid {
       grid-template-rows: repeat(32, [row-start] 1fr [row-end]);
-      @include breakpoint (small only){
+      @include breakpoint(sm, down){
         grid-template-rows: repeat(55, [row-start] 1fr [row-end]);
       }
       .talk-intro {
@@ -70,7 +70,7 @@
         grid-row-start: row-start;
         grid-row-end: span 10;
         font-family: $space-grotesk;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-end: 7;
           grid-row-end: span 12;
         }
@@ -83,7 +83,7 @@
         grid-column-end: span 3;
         grid-row-start: row-start;
         grid-row-end: span 4;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-row-start: 14;
           grid-row-end: span 6;
           grid-column-start: 3;
@@ -98,7 +98,7 @@
         grid-column-end: span 2;
         grid-row-start: 3;
         grid-row-end: span 2;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 1;
           grid-row-start: 13;
         }
@@ -118,7 +118,7 @@
         grid-column-end: span 3;
         grid-row-start: 7;
         grid-row-end: span 3;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 1;
           grid-row-start: 19;
         }
@@ -128,7 +128,7 @@
         grid-column-end: var(--col-middle);
         grid-row-start: 11;
         grid-row-end: span 4;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 2;
           grid-column-end: 7;
           grid-row-start: 23;
@@ -145,7 +145,7 @@
         display: grid;
         grid-template-columns: subgrid;
         grid-template-rows: repeat(4, [row-start] auto [row-end]);
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 1;
           grid-column-end: span 6;
           grid-row-start: 26;
@@ -165,7 +165,7 @@
         grid-row-start: 20;
         grid-row-end: span 5;
         aspect-ratio: 3/2;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-end: span 6;
           grid-row-start: 34;
           grid-row-end: span 4;
@@ -177,7 +177,7 @@
         grid-row-start: 25;
         grid-row-end: span 4;
         aspect-ratio: 3/2;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 1;
           grid-column-end: 5;
           grid-row-start: 38;
@@ -191,7 +191,7 @@
         grid-row-end: span 5;
         display: grid;
         grid-template-columns: subgrid;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-row-start: 42;
           grid-row-end: span 10;
         }
@@ -231,7 +231,7 @@
         grid-row-end: -1;
         display: grid;
         grid-template-columns: subgrid;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-row-start: 50;
           grid-row-end: span 6;
         }
@@ -246,7 +246,7 @@
           grid-column: 4 / 10;
           // TODO figure out how to remove the height
           height: 277.5px;
-          @include breakpoint(small only){
+          @include breakpoint(sm, down){
             grid-row: 2/3;
             grid-column: 1/7;
             height: initial;
@@ -263,7 +263,7 @@
           align-items: center;
           display: flex;
           padding: 1.5em;
-          @include breakpoint(small only){
+          @include breakpoint(sm, down){
             grid-column: 4/-1;
           }
           h3 {
@@ -275,8 +275,11 @@
       }
     }
     .config-footer {
+      > p{
+        width: 100%;
+      }
       margin-block-start: 5em;
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         margin-block-start: 2em;
       }
       p {
@@ -316,12 +319,12 @@
   }
   .speaking-siggraph {
     padding-block: 5em;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       padding-block: 2em;
     }
     .the-grid {
       grid-template-rows: repeat(7, [row-start] 1fr [row-end]);
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         grid-template-rows: repeat(17, [row-start] 1fr [row-end]);
       }
       .talk-intro {
@@ -329,7 +332,7 @@
         grid-column-end: span 8;
         grid-row-start: 4;
         grid-row-end: span 4;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 1;
           grid-column-end: -1;
           grid-row-start: 5;
@@ -342,7 +345,7 @@
         grid-row-start: 1;
         grid-row-end: span 2;
         background: linear-gradient(180deg,rgba(106, 255, 232, 1) 0%, rgba(0, 205, 236, 1) 100%);
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-end: 3;
         }
       }
@@ -352,7 +355,7 @@
         grid-row-start: 3;
         grid-row-end: span 3;
         aspect-ratio: 500/333;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 3;
           grid-column-end: 7;
           grid-row-start: 2;
@@ -365,7 +368,7 @@
         grid-row-end: 4;
         aspect-ratio: 1462/688;
         align-self: end;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 1;
           grid-row-start: span 3;
           grid-row-end: -1;
@@ -385,12 +388,12 @@
     background: linear-gradient(to bottom right, #1D2127, #373C43);
     color: white;
     padding-block: 5em;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       padding-block: 2em;
     }
     .the-grid {
       grid-template-rows: repeat(16, [row-start] 1fr [row-end]);
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         grid-template-rows: repeat(24, [row-start] 1fr [row-end]);
       }
       .talk-intro{
@@ -398,7 +401,7 @@
         grid-column-end: 13;
         grid-row-start: 5;
         grid-row-end: span 4;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 1;
           grid-column-end: -1;
           grid-row-end: span 6;
@@ -410,7 +413,7 @@
         grid-column-end: span 3;
         grid-row-start: 2;
         grid-row-end: span 3;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           align-self: end;
         }
         position: relative;
@@ -438,7 +441,7 @@
         grid-column-end: var(--col-middle);
         grid-row-start: 1;
         grid-row-end: span 2;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 2;
           grid-column-end: span 2;
           align-self: end;
@@ -453,7 +456,7 @@
         justify-self: end;
         text-align: right;
         text-wrap: pretty;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           margin-top: 0;
           grid-column-end: 4;
           grid-row-start: 3;
@@ -465,7 +468,7 @@
         grid-row-start: 3;
         grid-row-end: span 5;
         aspect-ratio: 1400/1048;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-end: -1;
           grid-row-start: 11;
         }
@@ -476,7 +479,7 @@
         grid-row-start: 11;
         grid-row-end: span 3;
         text-align: right;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-end: 7;
           grid-row-start: 16;
           grid-row-end: span 5;
@@ -489,7 +492,7 @@
         grid-row-end: span 4;
         aspect-ratio: 1400/933;
         align-self: end;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-start: 3;
           grid-column-end: 6;
           grid-row-start: span 3;
@@ -510,7 +513,7 @@
           align-self: end;
           // height: 100%;
         }
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-column-end: 4;
           grid-row-start: 23;
           grid-row-end: span 3;
@@ -523,7 +526,7 @@
         grid-column-end: 13;
         grid-row-start: 14;
         grid-row-end: span 3;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           grid-row-start: 23;
           grid-row-end: span 3;
           grid-column-start: span 2;

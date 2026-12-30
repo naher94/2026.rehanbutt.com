@@ -13,7 +13,7 @@
       font-size: 15rem;
       line-height: 1;
     }
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       display: flex;
       justify-content: center;
       letter-spacing: 4rem;
@@ -21,7 +21,7 @@
         display: none;
       }
     }
-    @include breakpoint(medium up){
+    @include breakpoint(sm){
       .vertical{
         display: none;
       }
@@ -48,7 +48,7 @@
         font-weight: $poppins-extrabold;
       }
     }
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       writing-mode: vertical-rl;
       font-size: 2em;
       top: 45%;
@@ -61,15 +61,18 @@
     left: 0;
     height: 100%;
     padding-inline: 2em;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       padding-inline: 1.5em;
       margin-block-start: -3em;
     }
   }
   .song-container{
+    a, .text-container{
+      width: 100%;
+    }
     width: 20%;
     align-self: flex-start;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       width: 100%;
       &:nth-of-type(even){
         justify-content: flex-end;

@@ -19,7 +19,7 @@ $web-orange: #FF8D3D;
   @media (prefers-color-scheme: dark) {
     --color-link: #{$pure-white};
   }
-  @include breakpoint(small only){
+  @include breakpoint(sm, down){
     --content-padding: 1rem;
   }
   p{
@@ -31,6 +31,9 @@ $web-orange: #FF8D3D;
     font-weight: $space-grotesk-bold;
   }
   .grid-content{
+    > .header, > .main-content, > .footer{
+      width: 100%;
+    }
     position: relative;
   }
   .watermark-wrapper{
@@ -39,6 +42,8 @@ $web-orange: #FF8D3D;
     overflow: hidden;
     margin-left: -14%;
     .watermark{
+      flex: 1 1 0;
+      min-height: 0;
       font-size: 25rem;
       font-weight: $space-grotesk-bold;
       color: rgba($web-orange, 0.07);
@@ -69,6 +74,17 @@ $web-orange: #FF8D3D;
   .main-content{
     padding-inline: var(--content-padding);
     padding-block: calc(var(--content-padding) * 2);
+    .copy, .callouts, .feature-container{
+      width: 100%;
+    }
+    @include breakpoint(sm){
+      .copy{
+        width: 50%;
+      }
+      .callouts{
+        width: calc(100% / 3);
+      }
+    }
     .description{
       font-size: 1.125rem;
       text-wrap: pretty;
@@ -86,12 +102,18 @@ $web-orange: #FF8D3D;
     .callouts{
       $icon-padding: 0.75rem;
       $icon-size: 2rem;
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         margin-block-start: 2rem;
       }
       .feature-container{
         font-weight: $space-grotesk-bold;
+        p{
+          flex: 1 1 0;
+          min-width: 0;
+        }
         .icon{
+          flex-shrink: 0;
+          min-height: 0;
           aspect-ratio: 1/1;
           padding: $icon-padding;
           background-color: $web-orange;
@@ -114,7 +136,7 @@ $web-orange: #FF8D3D;
         background-color: $pure-black;
         border-radius: $pill-radius;
         margin-block: 0.5rem;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           height: 2rem;
         }
       }
@@ -127,7 +149,7 @@ $web-orange: #FF8D3D;
     border-radius: calc(#{$tile-radius} + var(--content-padding)) calc(#{$tile-radius} + var(--content-padding)) 0 0;
     --card-gap: 1em;
     gap: var(--card-gap);
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       --card-gap: 0.5em;
     }
     details{
@@ -147,6 +169,7 @@ $web-orange: #FF8D3D;
       --gap-total: calc((var(--numb-cards) - 1) * var(--card-gap));
       width: calc((100% - var(--gap-total)) / var(--numb-cards));
       .stat-header{
+        flex-shrink: 0;
         display: inline-block;
       }
       summary, .detail-body{
@@ -159,10 +182,11 @@ $web-orange: #FF8D3D;
         font-size: 1.5em;
         font-weight: $space-grotesk-bold;
       }
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         --numb-cards: 1;
       }
       summary {
+        width: 100%;
         list-style: none;
         display: inline-flex;
         align-items: center;

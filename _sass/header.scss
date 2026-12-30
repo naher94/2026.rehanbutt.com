@@ -1,25 +1,37 @@
 header{
   margin-block-start: 5rem;
   margin-block-end: 5rem;
-  --foundation-padding-x: 0.9375rem;
-  --foundation-padding-y: 0.625rem;
-  @include breakpoint(small only){
+  --tile-gap: 1.875rem;
+  @include breakpoint(sm, down){
+    --tile-gap: 1.25rem;
+  }
+  @include breakpoint(sm, down){
     margin-block-start: 2rem;
   }
-  .grid-container{
+  .scaffold-container{
     max-width: 100rem;
     background: radial-gradient(circle at 0% 50%,rgba(239, 213, 255, 1) 0%, rgba(81, 90, 218, 1) 100%);
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       background: radial-gradient(circle at 50% 0%,rgba(239, 213, 255, 1) 0%, rgba(81, 90, 218, 1) 100%);
     }
   }
+  .header-layout{
+    gap: var(--tile-gap);
+    padding-block: calc(var(--tile-gap) / 2);
+    margin-block: calc(var(--tile-gap) / -2);
+  }
   .number-container, .content-container, .title-container{
+    width: 100%;
+    min-width: 0;
+    @include breakpoint(lg){
+      width: auto;
+    }
     border-radius: $tile-radius-medium;
-    outline: solid semantic-color(page-bg) calc(var(--foundation-padding-x) * 2);
+    outline: solid semantic-color(page-bg) var(--tile-gap);
     padding: 1.5rem;
     color: semantic-color(page-bg);
-    @include breakpoint(small only){
-      outline: solid semantic-color(page-bg) calc(var(--foundation-padding-y) * 2);
+    @include breakpoint(sm, down){
+      outline: solid semantic-color(page-bg) var(--tile-gap);
       border-radius: $tile-radius;
     }
   }
@@ -27,7 +39,7 @@ header{
     padding: 0;
     overflow: hidden;
     aspect-ratio: 424 / 464; 
-    @include breakpoint (large up){
+    @include breakpoint(lg){
       height: 30rem !important;
     }
     h1{
@@ -38,23 +50,29 @@ header{
       width: 100%;
       fill: semantic-color(page-bg);
     }
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       order: 2;
     }
   }
   .content-container{
+    @include breakpoint(lg){
+      flex: 1 1 0;
+    }
     padding: 0;
     overflow: hidden;
     .description, .section-link{
       padding: 1.5rem;
     }
     .description{
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         font-size: 1.25em;
       }
     }
     .nav-wrapper{
-      @include breakpoint(large up){
+      @include breakpoint(lg){
+        flex: 1 1 0;
+      }
+      @include breakpoint(lg){
         border-top: solid 2px semantic-color(page-bg);
       }
     }
@@ -62,6 +80,11 @@ header{
       color: semantic-color(page-bg);
     }
     .section-link{
+      width: 100%;
+      @include breakpoint(lg){
+        flex: 1 1 0;
+        width: auto;
+      }
       font-family: $poppins;
       font-weight: $poppins-bold;
       text-transform: uppercase;
@@ -88,15 +111,15 @@ header{
         svg{
           height: 1lh;
         }
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           margin-left: 1em;
           margin-bottom: 0;
         }
       }
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         padding-block: 1em;
       }
-      @include breakpoint(large up){
+      @include breakpoint(lg){
         writing-mode: sideways-lr;
         &:not(:first-of-type){
           border-left: solid 2px semantic-color(page-bg);
@@ -104,7 +127,7 @@ header{
         border-top: none;
       }
     }
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       order: 3;
     }
   }
@@ -119,11 +142,11 @@ header{
         g{
           fill:semantic-color(page-bg);; //Changes the color of my logo inline
         }
-        @include breakpoint(medium down){
+        @include breakpoint(lg, down){
           height: 22px;
         }
       }
-      @include breakpoint(medium down){
+      @include breakpoint(lg, down){
         order: 2;
       }
     }
@@ -133,19 +156,19 @@ header{
       text-transform: uppercase;
       font-size: 1.5rem;
       line-height: 1.2;
-      @include breakpoint(large up){
+      @include breakpoint(lg){
         width: 6rem;
       }
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         order: 1;
         font-size: 1rem;
       }
     }
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       order: 1;
       align-items: center;
     }
-    @include breakpoint(large up){
+    @include breakpoint(lg){
       flex-direction: column;
       justify-content: space-between;
       text-align: right;

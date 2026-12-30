@@ -1,0 +1,26 @@
+// Media query helper, with the same names, sizes and usage as Scaffold's own
+// breakpoint() mixin. Scaffold's Sass source needs @use, which the GitHub Pages
+// build doesn't support, so the compiled css/scaffold.css is used instead.
+//
+//   @include breakpoint(sm)       { ... }  640px and up
+//   @include breakpoint(sm, down) { ... }  below 640px
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+@mixin breakpoint($size, $direction: up) {
+  @if not map-has-key($breakpoints, $size) {
+    @error 'breakpoint(): unknown size `#{$size}`. Expected: #{map-keys($breakpoints)}.';
+  }
+  $value: map-get($breakpoints, $size);
+  @if $direction == up {
+    @media (min-width: $value) { @content; }
+  } @else if $direction == down {
+    @media (max-width: $value - 1px) { @content; }
+  } @else {
+    @error 'breakpoint(): unknown direction `#{$direction}`. Expected: up, down.';
+  }
+}

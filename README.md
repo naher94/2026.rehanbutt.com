@@ -9,6 +9,10 @@ bundle install
 bundle exec jekyll serve
 ```
 
+## Layout
+
+Layout uses a local copy of [Scaffold CSS](https://github.com/naher94/scaffoldcss) v1.0.0 in `css/scaffold.css`. Site-wide overrides live in `_sass/base.scss`, and `_sass/breakpoints.scss` mirrors Scaffold's `breakpoint()` mixin.
+
 ## Adding content
 
 1. Replace the `TODO`s and placeholder images in `_includes/<section>.html`, and the sample entries in its collection folder.

@@ -1,24 +1,24 @@
-<section class="movies grid-container" id="movies" aria-label="Movies Section">
-  <div class="grid-x card1">
-    <div class="top-picks grid-x cell align-justify">
-      <div class="cell grid-x small-12 medium-4">
-        <h2 class="cell">film log</h2>
-        <div class="cell grid-x picks-list align-self-bottom">
+<section class="movies scaffold-container" id="movies" aria-label="Movies Section">
+  <div class="card1">
+    <div class="top-picks scaffold-flex scaffold-justify-between">
+      <div class="picks-column scaffold-flex">
+        <h2>film log</h2>
+        <div class="picks-list scaffold-self-end">
           <h3>top picks</h3>
           {% assign top_picks = "TODO,TODO,TODO,TODO,TODO" | split: ',' %}
           {%- for movie in top_picks -%}
-          <div class="list-item cell grid-x align-middle">
-            <div class="popcorn-number cell shrink align-middle align-center">
+          <div class="list-item scaffold-flex scaffold-items-center">
+            <div class="popcorn-number">
               {% include_relative img/movies/popcorn.svg %}
-              <p class="cell">{{forloop.index}}</p>
+              <p>{{forloop.index}}</p>
             </div>
-            <p class="cell shrink">{{movie}}</p>
+            <p>{{movie}}</p>
           </div>
           {%- endfor -%}
         </div>
       </div>
 
-      <div class="poster-container cell auto">
+      <div class="poster-container">
         <div class="kernel-container">
           {% include_relative img/movies/popcorn.svg %}
           {% include_relative img/movies/popcorn.svg %}
@@ -38,10 +38,10 @@
     </div>
   </div>
 
-  <div class="grid-x card2 align-center">
-    <div class="stats-container grid-x cell medium-10">
-      <div class="statistic total-watched cell medium-shrink grid-x align-middle">
-        <div class="cell shrink icon-container align-center align-middle">
+  <div class="card2 scaffold-flex scaffold-justify-center">
+    <div class="stats-container scaffold-flex">
+      <div class="statistic total-watched scaffold-flex scaffold-items-center">
+        <div class="icon-container">
           {% include_relative img/movies/popcorn.svg %}
           {% include_relative img/movies/film.svg %}
         </div>
@@ -51,8 +51,8 @@
           <p>featured films watched</p>
         </div>
       </div>
-      <div class="statistic rewatched cell medium-shrink grid-x align-middle">
-        <div class="cell shrink icon-container align-center align-middle">
+      <div class="statistic rewatched scaffold-flex scaffold-items-center">
+        <div class="icon-container">
           {% include_relative img/movies/popcorn.svg %}
           {% include_relative img/movies/history.svg %}
         </div>
@@ -61,18 +61,18 @@
           <p>were rewatches</p>
         </div>
       </div>
-      <div class="statistic busy-day cell medium-shrink grid-x">
-        <div class="cell shrink icon-container align-center align-middle">
+      <div class="statistic busy-day scaffold-flex">
+        <div class="icon-container">
           {% include_relative img/movies/popcorn.svg %}
           {% include_relative img/movies/timer.svg %}
         </div>
-        <div class="text-container cell shrink">
+        <div class="text-container">
           <p class="number">TODO date</p> 
           <p>busiest watch days with 0 movies</p>
         </div>
       </div>
-      <div class="statistic first-watch cell medium-shrink grid-x">
-        <div class="cell shrink icon-container align-center align-middle">
+      <div class="statistic first-watch scaffold-flex">
+        <div class="icon-container">
           {% include_relative img/movies/popcorn.svg %}
           {% include_relative img/movies/ranking-star.svg %}
         </div>
@@ -81,8 +81,8 @@
           <p>1st watched</p>
         </div>
       </div>
-      <div class="statistic watch-gap cell medium-shrink grid-x">
-        <div class="cell shrink icon-container align-center align-middle">
+      <div class="statistic watch-gap scaffold-flex">
+        <div class="icon-container">
           {% include_relative img/movies/popcorn.svg %}
           {% include_relative img/movies/gap.svg %}
         </div>
@@ -94,16 +94,16 @@
     </div>
   </div>
 
-  <div class="grid-x card3">
+  <div class="card3 scaffold-grid">
     <span class="watermark no-select">2</span>
     <span class="watermark no-select">3</span>
-    <div class="cell medium-6">
+    <div class="scaffold-grid-span-full sm:scaffold-grid-span-half">
       <h2>TODO: theme</h2>
       <h3>TODO: subtitle</h3>
       <p>TODO: text</p>
     </div>
-    <div class="cell grid-x poster-stack-wrapper grid-padding-x">
-      <div class="cell small-6 medium-3 poster-stack">
+    <div class="poster-stack-wrapper scaffold-grid scaffold-grid-span-full">
+      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
         <p class="visually-hidden">TODO movie</p>
         <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
         <div class="first-film">
@@ -112,7 +112,7 @@
           {% include_relative img/movies/popcorn.svg %}
         </div>
       </div>
-      <div class="cell small-6 medium-3 poster-stack">
+      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
         <p class="visually-hidden">TODO movie</p>
         <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
         <div class="first-film">
@@ -121,7 +121,7 @@
           {% include_relative img/movies/popcorn.svg %}
         </div>
       </div>
-      <div class="cell small-6 medium-3 poster-stack">
+      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
         <p class="visually-hidden">TODO movie</p>
         <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
         <div class="first-film">
@@ -130,7 +130,7 @@
           {% include_relative img/movies/popcorn.svg %}
         </div>
       </div>
-      <div class="cell small-6 medium-3 poster-stack">
+      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
         <p class="visually-hidden">TODO movie</p>
         <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
         <div class="first-film">

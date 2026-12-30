@@ -5,7 +5,7 @@ body {
   font-size: $base-font-size; // = 1em
   color: semantic-color(text);
   // overflow-x: hidden;
-  @include breakpoint(small only) {
+  @include breakpoint(sm, down) {
     font-size: 16px;
   }
   @media (prefers-color-scheme: dark) {
@@ -24,7 +24,7 @@ body {
 
 .content-wrapper{
   padding-top: 3em;
-  @include breakpoint(small only) {
+  @include breakpoint(sm, down) {
     padding-top: 1em;
   }
 }
@@ -47,7 +47,7 @@ body {
     position: absolute;
     padding-left: 2em;
     padding-right: 2em;
-    @include breakpoint(small only) {
+    @include breakpoint(sm, down) {
       padding-left: 0.5em;
       padding-right: 0.5em;
     }

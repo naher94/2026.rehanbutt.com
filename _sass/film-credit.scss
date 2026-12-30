@@ -3,7 +3,7 @@
   --spring-angle: 2deg;     /* max overshoot */
   --spring-ease: cubic-bezier(.18,.9,.32,1.15); /* springy easing (slight overshoot) */
   margin-block: 10em 15em;
-  @include breakpoint(small only) {
+  @include breakpoint(sm, down) {
     margin-block-end: 12em;
     overflow-x: clip;
   }
@@ -20,7 +20,7 @@
       height: calc(var(--center-radius) * 2);
       margin-inline-start: -10rem;
 
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         --center-radius: 8rem;
         --buffer: 1rem;
         --edge-spacing: 1rem;
@@ -41,7 +41,7 @@
       @media (prefers-color-scheme: dark) {
         background: rgba(#ffbee2, 0.7);
       }
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         margin-inline-start: 0;
       }
       .poster-wrapper{
@@ -52,7 +52,7 @@
         rotate: 6deg;
         width: 27rem;
         margin-block-start: var(--credit-description-height);
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           width: 12rem;
         }
         p{
@@ -61,7 +61,7 @@
           margin-inline: 0.5rem;
           line-height: 1.3;
           text-wrap: pretty;
-          @include breakpoint(small only){
+          @include breakpoint(sm, down){
             width: 160%;
           }
         }
@@ -70,12 +70,12 @@
         border-radius: $tile-radius-medium;
         box-shadow: $pure-black $soft-shadow;
         overflow: hidden;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           border-radius: $tile-radius;
         }
         &.main{
           width: 27rem;
-          @include breakpoint(small only){
+          @include breakpoint(sm, down){
             width: 12rem;
           }
         }
@@ -87,7 +87,7 @@
           margin-block-end: 3rem;
           transform-origin: bottom right;
           transition: $sprint;
-          @include breakpoint(small only){
+          @include breakpoint(sm, down){
             width: 9rem;
             margin-inline-start: -2rem;
             margin-block-end: 2rem;
@@ -141,7 +141,7 @@
       }
       width: calc(var(--satellite-radius) * 2);
       height: calc(var(--satellite-radius) * 2);
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         --satellite-radius: 1.5rem;
       }
       overflow: hidden;
@@ -168,7 +168,7 @@
       @media (prefers-color-scheme: dark) {
         background: rgba(#ffd38b, 0.7);
       }
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         --satellite-radius: 2rem;
       }
     }
@@ -181,7 +181,7 @@
       @media (prefers-color-scheme: dark) {
         background: rgba(#bfe8f9, 0.7);
       }
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         --satellite-radius: 2.75rem;
       }
     }
@@ -191,14 +191,14 @@
       background: $pure-black;
       width: calc(var(--satellite-radius) * 2);
       height: calc(var(--satellite-radius) * 2);
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         --satellite-radius: 4rem;
       }
       .satellite-content{
         padding: 1.5rem;
         padding-bottom: 2.25rem;
         align-items: center;
-        @include breakpoint(small only){
+        @include breakpoint(sm, down){
           padding: 1rem;
           padding-bottom: 1.5rem;
         }

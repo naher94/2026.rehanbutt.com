@@ -1,5 +1,5 @@
 <section class="events" id="events" aria-label="Events Section">
-  <div class="grid-container">
+  <div class="scaffold-container">
     <div class="content-area">
       <div class="text-container">
         <div class="header-container">
@@ -10,16 +10,16 @@
         </div>
         <div class="link-container">
           {% capture collection-cta-content %}
-          <div class="collection-cta grid-x cell small-8 medium-shrink align-middle align-justify">
-            <div class="cell medium-shrink small-10 copy-area">
+          <div class="collection-cta scaffold-flex scaffold-items-center scaffold-justify-between">
+            <div class="copy-area">
               Explore my conference recommendations
             </div>
-            <div class="cell shrink">
+            <div>
               {% include_relative img/events/arrow-right.svg %}
             </div>
           </div>
           {% endcapture %}
-          {%- include external-link.html link="https://rehanbutt.com/resources/collection/conferences" content=collection-cta-content css-class="grid-x cell align-center" -%}
+          {%- include external-link.html link="https://rehanbutt.com/resources/collection/conferences" content=collection-cta-content css-class="scaffold-flex scaffold-justify-center" -%}
         </div>
       </div>
       <div class="bubbles-left">

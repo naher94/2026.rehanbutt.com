@@ -2,8 +2,9 @@
   # Front matter comment to ensure Jekyll properly reads file.
 ---
 @charset "utf-8";
-@import 'app';
+@import 'breakpoints';
 @import 'variables';
+@import 'base';
 @import 'design-system';
 @import 'header';
 @import 'footer';

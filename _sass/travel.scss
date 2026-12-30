@@ -2,7 +2,7 @@
   --mobile-overlap: -10em;
   margin-top: 2rem;
   margin-bottom: 10rem;
-  @include breakpoint(small only) {
+  @include breakpoint(sm, down) {
     margin-top: 3rem;
     margin-bottom: 5rem;
     padding-right: 0.625rem;
@@ -23,14 +23,14 @@
     box-shadow: 0px 2px 12px -6px rgba(0, 0, 0, 0.5);
     background-size: cover;
     background-position: center;
-    @include breakpoint(small only){
+    @include breakpoint(sm, down){
       aspect-ratio: 5/3;
     }
     &.us-card{
       background-color: rgb(81, 198, 218);
       background-image: url('/img/placeholder.svg'); // TODO: photo
       background-blend-mode: multiply;
-      @include breakpoint(small only){
+      @include breakpoint(sm, down){
         margin-top: 1.25rem; //0.625rem*2
         margin-bottom: 1.25rem; //0.625rem*2
         aspect-ratio: 3/4;
@@ -83,13 +83,26 @@
   }
   .overview{
     background-color: #1E1E1E;
-    padding-inline: 0.9375rem;
+    --card-gap: 1.875rem;
+    @include breakpoint(sm, down){
+      --card-gap: 1.25rem;
+    }
+    column-gap: var(--card-gap);
+    // The panel sits slightly wider than the container
+    margin-inline: calc(var(--card-gap) / -2);
+    padding-inline: calc(0.9375rem + var(--card-gap) / 2);
     padding-block: calc(0.9375rem * 2);
     border-radius: 50px;
   }
+  .card-stack{
+    row-gap: var(--card-gap);
+  }
+  .stats, .card-stack > div, .card-stack .travel-card > div{
+    width: 100%;
+  }
   .stat-wrapper{
     min-height: 30rem;
-    @include breakpoint(small only) {
+    @include breakpoint(sm, down) {
       min-height: initial;
     }
   }

@@ -1,11 +1,11 @@
 <section class="berries" id="berries" aria-label="Berries Section">
-  <div class="grid-container">
-    <div class="intro grid-x">
-      <h2 class="cell">Berry Budget</h2>
-      <p class="cell medium-6">TODO: berries intro</p>
+  <div class="scaffold-container">
+    <div class="intro scaffold-grid">
+      <h2 class="scaffold-grid-span-full">Berry Budget</h2>
+      <p class="scaffold-grid-span-full sm:scaffold-grid-span-half">TODO: berries intro</p>
     </div>
     <div class="totals test-container">
-      <div class="totals-card raspberry cell test-item">
+      <div class="totals-card raspberry test-item">
         {%- for month in site.berries -%}
           {%- assign rasp = rasp | plus: month.raspberry -%}
         {%- endfor -%}
@@ -16,7 +16,7 @@
         {% include_relative img/berries/raspberry.svg %}
         {% include_relative img/berries/raspberry.svg %}
       </div>
-      <div class="totals-card blueberry cell test-item">
+      <div class="totals-card blueberry test-item">
         {%- for month in site.berries -%}
           {%- assign blue = blue | plus: month.blueberry -%}
         {%- endfor -%}
@@ -27,7 +27,7 @@
         {% include_relative img/berries/blueberry.svg %}
         {% include_relative img/berries/blueberry.svg %}
       </div>
-      <div class="totals-card blackberry cell test-item">
+      <div class="totals-card blackberry test-item">
         {%- for month in site.berries -%}
           {%- assign black = black | plus: month.blackberry -%}
         {%- endfor -%}
@@ -39,7 +39,7 @@
         {% include_relative img/berries/blackberry.svg %}
         {% include_relative img/berries/blackberry.svg %}
       </div>
-      <div class="totals-card strawberry cell test-item">
+      <div class="totals-card strawberry test-item">
         {%- for month in site.berries -%}
           {%- assign straw = straw | plus: month.strawberry -%}
         {%- endfor -%}
@@ -51,20 +51,20 @@
         {% include_relative img/berries/strawberry.svg %}
       </div>
     </div>
-    <div class="grid-x test-container">
+    <div class="test-container">
     {%- assign month-sort = site.berries | sort: "month" -%}
     {%- for month in month-sort -%}
-      <div class="cell test-item">
-        <div class="header cell grid-x align-justify">
-          <div class="cell shrink month-name">
+      <div class="test-item">
+        <div class="header scaffold-flex scaffold-justify-between">
+          <div class="month-name">
             {{month.name}}
           </div>
-          <div class="cell shrink month-total">
+          <div class="month-total">
             {% assign total = 0 | plus: month.raspberry | plus: month.blueberry | plus: month.blackberry | plus: month.strawberry %}
             {{total}}oz
           </div>
         </div>
-        <div class="month-dots cell">
+        <div class="month-dots">
           {%- comment -%}divide by value is to scale all the dots{%- endcomment -%}
           {%- assign rasp-dots = month.raspberry | divided_by: 10 -%}
           {%- assign blue-dots = month.blueberry | divided_by: 10 -%}

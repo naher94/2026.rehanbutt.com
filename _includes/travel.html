@@ -1,20 +1,20 @@
 <section class="travel" id="travel" aria-label="Travel Section">
-  <div class="grid-container">
-    <div class="grid-x grid-margin-x overview">
-      <div class="medium-4 cell grid-x stat-wrapper">
+  <div class="scaffold-container">
+    <div class="overview scaffold-grid">
+      <div class="stat-wrapper scaffold-flex scaffold-grid-span-full sm:scaffold-grid-span-third">
         <h2>Travel Log</h2>
-        <div class="stats grid-x cell align-self-bottom">
+        <div class="stats scaffold-self-end">
           {% assign array-list = "(0D 0H|Flight Time),(0 mi|Miles Flown),(0x|Times around the Globe),(0 mi|Miles Driven)" | remove: "(" | remove: ")" | split: ',' %}
           {% for item in array-list %}
           {% assign each = item | split: '|' %}
-          <div class="line-item cell grid-x align-justify">
-            <div class="value cell shrink">{{each[0]}}</div>
-            <div class="label cell shrink">{{each[1]}}</div>
+          <div class="line-item scaffold-flex scaffold-justify-between">
+            <div class="value">{{each[0]}}</div>
+            <div class="label">{{each[1]}}</div>
           </div>
           {% endfor %}
         </div>
       </div>
-      <div class="medium-4 cell travel-card us-card">
+      <div class="travel-card us-card scaffold-grid-span-full sm:scaffold-grid-span-third">
         <h3>TODO country</h3>
         <div class="tag-wrapper">
         {%- assign city-array = "TODO city, TODO city" | split:',' -%}
@@ -23,16 +23,16 @@
         {%- endfor -%}
         </div>
       </div>
-      <div class="medium-4 cell grid-x grid-margin-y">
+      <div class="card-stack scaffold-flex scaffold-grid-span-full sm:scaffold-grid-span-third">
         
-        <div class="travel-card cell grid-x canada-card">
-          <div class="cell">
+        <div class="travel-card canada-card scaffold-flex">
+          <div>
             <h3>TODO country</h3>
             <div class="tag-wrapper">
               <div class="city-tag">TODO city</div>
             </div>
           </div>
-          <div class="cell align-self-bottom">
+          <div class="scaffold-self-end">
             <a href="https://rehanbutt.com/resources" target="_blank" rel="noopener">
               <div class="tag">
                 {% include_relative img/travel/utensils.svg %}
@@ -43,14 +43,14 @@
           </div>
         </div>
 
-        <div class="travel-card cell grid-x japan-card">
-          <div class="cell">
+        <div class="travel-card japan-card scaffold-flex">
+          <div>
             <h3>TODO country</h3>
             <div class="tag-wrapper">
               <div class="city-tag">TODO city</div>
             </div>
           </div>
-          <div class="cell align-self-bottom">
+          <div class="scaffold-self-end">
             <a href="https://rehanbutt.com/photography" target="_blank" rel="noopener">
               <div class="tag">
                 {% include_relative img/travel/camera.svg %}

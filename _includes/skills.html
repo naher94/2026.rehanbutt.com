@@ -5,9 +5,9 @@
       <div class="stripe stripe__{{ forloop.index0 }}"></div>
     {%- endfor -%}
   </div>
-  <div class="grid-container">
-    <div class="grid-x content-area">
-      <div class="cell skill-tags-container medium-shrink">
+  <div class="scaffold-container">
+    <div class="content-area scaffold-flex">
+      <div class="skill-tags-container">
         {%- for item in skills-list -%}
           <div class="skill-tag skill-tag__{{ forloop.index0 }}">
             <div class="skill-wrapper">
@@ -21,8 +21,8 @@
           </div>
         {%- endfor -%}
       </div>
-      <div class="hero-text-container cell auto grid-x align-center align-middle">
-        <div class="hero-text cell medium-10">
+      <div class="hero-text-container scaffold-flex scaffold-justify-center scaffold-items-center">
+        <div class="hero-text">
           <h2>
             <span>Learning</span>
             <span>Knowledge</span>

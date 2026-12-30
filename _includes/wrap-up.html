@@ -1,18 +1,18 @@
 <section class="wrap-up" id="wrap-up" aria-label="Wrap Up Section">
-  <div class="grid-container">
-    <div class="grid-x gallery" id="gallery">
-      <div class="text-card grid-x">
-        <div class="cell">
+  <div class="scaffold-container">
+    <div class="gallery" id="gallery">
+      <div class="text-card scaffold-flex">
+        <div>
           <h2>That's a Wrap</h2>
           Goodbye, {{ site.year }}. TODO: closing message. Happy {{ site.year | plus: 1 }}!
         </div>
-        <div class="share-area cell grid-x align-middle align-justify">
-          <div class="words cell medium-shrink">
+        <div class="share-area scaffold-flex scaffold-items-center scaffold-justify-between">
+          <div class="words">
             <p class="enjoyed">Enjoyed my year in review?</p>
             <p>Share it with your network.</p>
           </div>
-          <div class="icon-wrapper cell grid-x shrink">
-            <div class="link-wrapper cell small-6">
+          <div class="icon-wrapper scaffold-flex">
+            <div class="link-wrapper">
               <a rel="noopener" target="_blank" href="https://www.threads.net/intent/post?text=Check%20out%20%40naher94%20awesome%20year%20in%20review!%20{{ site.url }}">
                 <div class="share-item">
                   {%- include_relative img/lastly/threads.svg -%}
@@ -20,7 +20,7 @@
                 <span class="visually-hidden">Opens a new window</span>
               </a>
             </div>
-            <div class="link-wrapper cell  small-6">
+            <div class="link-wrapper">
               <a rel="noopener" target="_blank" href="http://www.linkedin.com/shareArticle?mini=true&url={{site.url}}" target="_blank">
                 <div class="share-item">
                   {%- include_relative img/lastly/linkedin.svg -%}
