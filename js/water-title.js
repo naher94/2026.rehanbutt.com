@@ -8,16 +8,19 @@
  * Add ?debug to the address for live controls (js/water-title-debug.js).
  */
 (function () {
+  // TODO: scale maxLine down on small screens. It's the same number of pixels at every
+  // size, so on phones the thickest lines cut into the smaller "Twenty" letters.
+
   // "Copy settings" in the debug panel gives you a replacement for this block
   const SETTINGS = {
-    density: 9,        // how many lines
-    speed: 0.28,
-    turbulence: 0.45,
-    lineWidth: 0.22,
-    maxLine: 5,        // thickest a line can get, in pixels, so calm water doesn't blot out letters
-    zoom: 1,           // size of the waves
-    swell: 1.2,        // strength around the pointer
-    ripple: 1.8,       // strength of a click
+    density: 16.1,     // how many lines
+    speed: 0.05,
+    turbulence: 1,
+    lineWidth: 0.17,
+    maxLine: 21,       // thickest a line can get, in pixels, so calm water doesn't blot out letters
+    zoom: 1.05,        // size of the waves
+    swell: 1.7,        // strength around the pointer
+    ripple: 1.2,       // strength of a click
     fill: null,        // null follows --water-fill and --water-line in _sass/header.scss
     line: null,
     background: null   // behind the whole header
