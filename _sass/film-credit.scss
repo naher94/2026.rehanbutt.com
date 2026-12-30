@@ -1,209 +1,263 @@
 .film-credit {
-  --spring-duration: 600ms;  /* animation length */
-  --spring-angle: 2deg;     /* max overshoot */
-  --spring-ease: cubic-bezier(.18,.9,.32,1.15); /* springy easing (slight overshoot) */
-  margin-block: 10em 15em;
-  @include breakpoint(sm, down) {
-    margin-block-end: 12em;
-    overflow-x: clip;
+  $cream: #fff1d0;
+  --cauldron: clamp(18rem, 37.6vw, 27.5rem); // the cauldron, posters and card height all scale from this
+  margin-block: 12em 12em;
+  overflow-x: clip;
+  @include breakpoint(md, down) {
+    --cauldron: min(66vw, 20rem);
+    margin-block: 9em 8em;
   }
 
-  .content-card {
-    .container {
-      --center-radius: 18rem;
-      --buffer: 3rem;
-      --start-angle: 130deg;
-      --edge-spacing: 2rem;
-
-      position: relative;
-      width: calc(var(--center-radius) * 2);
-      height: calc(var(--center-radius) * 2);
-      margin-inline-start: -10rem;
-
-      @include breakpoint(sm, down){
-        --center-radius: 8rem;
-        --buffer: 1rem;
-        --edge-spacing: 1rem;
-        margin-inline-start: -5rem;
-      }
+  .credit-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 47% 1fr;
+    align-items: center;
+    min-height: calc(var(--cauldron) * 1.41);
+    color: $cream;
+    @include breakpoint(md, down) {
+      grid-template-columns: 1fr;
+      justify-items: center;
     }
+  }
 
-    .center-circle {
+  // Layers, back to front
+  .backdrop { z-index: -3; }
+  .moon { z-index: -2; }
+  .stage { z-index: 1; }
+  .roots { z-index: 2; }
+  .credit-text { z-index: 3; }
+  .leaves { z-index: 4; }
+
+  .backdrop, .roots, .leaves {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .backdrop, .roots {
+    overflow: hidden;
+    border-radius: $tile-radius-big;
+  }
+
+  .backdrop {
+    background:
+      radial-gradient(circle at 30% 55%, rgba(#d0309a, 0.55), transparent 42%),
+      radial-gradient(circle at 72% 78%, rgba(#8a1f8f, 0.6), transparent 45%),
+      linear-gradient(105deg, #3a1470, #451063 45%, #1f0f45);
+    // Out of focus lights
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -5%;
+      filter: blur(6px);
+      background:
+        radial-gradient(circle at 9% 34%, rgba(#ff5fc4, 0.55) 0 0.6rem, transparent 0.7rem),
+        radial-gradient(circle at 20% 14%, rgba(#b36bff, 0.5) 0 0.9rem, transparent 1rem),
+        radial-gradient(circle at 47% 30%, rgba(#ff5fc4, 0.45) 0 0.8rem, transparent 0.9rem),
+        radial-gradient(circle at 52% 72%, rgba(#ff4d6d, 0.45) 0 0.7rem, transparent 0.8rem),
+        radial-gradient(circle at 61% 18%, rgba(#d64bff, 0.45) 0 1.1rem, transparent 1.2rem),
+        radial-gradient(circle at 66% 82%, rgba(#ff5fc4, 0.4) 0 1rem, transparent 1.1rem),
+        radial-gradient(circle at 80% 66%, rgba(#b36bff, 0.45) 0 0.7rem, transparent 0.8rem),
+        radial-gradient(circle at 93% 48%, rgba(#ff5fc4, 0.35) 0 0.9rem, transparent 1rem);
+    }
+  }
+
+  .moon {
+    position: absolute;
+    top: calc(var(--cauldron) * -0.13);
+    right: 4%;
+    width: calc(var(--cauldron) * 0.4);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset calc(var(--cauldron) * -0.064) 0.2rem 0 0 #e8d6a0;
+    rotate: 12deg;
+    opacity: 0.8;
+    filter: blur(1px) drop-shadow(0 0 1rem rgba(#ffe9a8, 0.5));
+    @include breakpoint(md, down) {
+      top: -2rem;
+      right: 1rem;
+      width: 6rem;
+      box-shadow: inset -1rem 0.1rem 0 0 #e8d6a0;
+    }
+  }
+
+  .stage {
+    position: relative;
+    justify-self: center;
+    align-self: end;
+    width: var(--cauldron);
+    aspect-ratio: 400 / 360;
+    margin-block-end: calc(var(--cauldron) * 0.2);
+    rotate: 3deg;
+    @include breakpoint(md, down) {
+      margin-block: calc(var(--cauldron) * 0.32) 0;
+    }
+  }
+
+  .cauldron-back, .cauldron-front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .cauldron-back {
+    overflow: visible;
+    filter: drop-shadow(0 0 1.5rem rgba(#f0a53a, 0.6));
+  }
+  .cauldron-front {
+    pointer-events: none;
+  }
+
+  // Ends partway down the cauldron, and hides whatever hangs below that
+  .posters {
+    position: absolute;
+    inset: 0 0 36%;
+    clip-path: inset(-200% -100% 0 -100%);
+  }
+  .poster {
+    position: absolute;
+    transform-origin: bottom center;
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+    }
+  }
+  .poster-front {
+    left: 11%;
+    bottom: 24%;
+    width: 59%;
+    transform: rotate(6deg);
+  }
+  .poster-back {
+    left: 35%;
+    bottom: 24%;
+    width: 47%;
+    transform: rotate(16deg);
+  }
+  .poster-float {
+    position: relative;
+    box-shadow: 0 0 1.5rem rgba($pure-black, 0.4);
+    // Light from inside the cauldron
+    &::after {
+      content: '';
       position: absolute;
       inset: 0;
-      border-radius: 50%;
-      background: #ffbee2;
-      align-items: center;
-      justify-content: center;
-      display: flex;
-      margin-inline-start: -2rem;
-      z-index: 2;
-      @media (prefers-color-scheme: dark) {
-        background: rgba(#ffbee2, 0.7);
-      }
-      @include breakpoint(sm, down){
-        margin-inline-start: 0;
-      }
-      .poster-wrapper{
-        align-items: center;
-        display: flex;
-      }
-      .main-wrapper{
-        rotate: 6deg;
-        width: 27rem;
-        margin-block-start: var(--credit-description-height);
-        @include breakpoint(sm, down){
-          width: 12rem;
-        }
-        p{
-          margin-block-start: 1rem;
-          margin-bottom: 0;
-          margin-inline: 0.5rem;
-          line-height: 1.3;
-          text-wrap: pretty;
-          @include breakpoint(sm, down){
-            width: 160%;
-          }
-        }
-      }
-      img{
-        border-radius: $tile-radius-medium;
-        box-shadow: $pure-black $soft-shadow;
-        overflow: hidden;
-        @include breakpoint(sm, down){
-          border-radius: $tile-radius;
-        }
-        &.main{
-          width: 27rem;
-          @include breakpoint(sm, down){
-            width: 12rem;
-          }
-        }
-        &.secondary{
-          position: absolute;
-          rotate: -4deg;
-          width: 21rem;
-          margin-inline-start: -8rem;
-          margin-block-end: 3rem;
-          transform-origin: bottom right;
-          transition: $sprint;
-          @include breakpoint(sm, down){
-            width: 9rem;
-            margin-inline-start: -2rem;
-            margin-block-end: 2rem;
-          }
-        }
-      }
+      background: linear-gradient(to top, rgba(#ffc65c, 0.85) 15%, rgba(#f0803a, 0.3) 32%, transparent 50%);
+      mix-blend-mode: screen;
     }
+  }
 
-    .satellite {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc((var(--center-radius) + var(--buffer) + var(--satellite-radius)) * -1));
-      transform-origin: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* keep content level */
-    .satellite-content {
-      transform: rotate(calc(var(--angle) * -1));
-      display: flex;
-      justify-content: center;
-      align-items: center;
+  .credit-text {
+    position: relative;
+    max-width: 27rem;
+    padding: calc(var(--cauldron) * 0.2) 2rem calc(var(--cauldron) * 0.32);
+    @include breakpoint(md, down) {
       width: 100%;
-      height: 100%;
-      transition: $sprint;
-      align-items: end;
-      &:hover{
-        animation: springRotate var(--spring-duration) var(--spring-ease) both;
+      padding: 2rem 1.5rem 11rem;
+      max-width: 30rem;
+    }
+    .logo {
+      display: block;
+      width: calc(var(--cauldron) * 0.55);
+      max-width: 80%;
+      height: auto;
+      margin-block-end: 1.25rem;
+    }
+    p {
+      margin: 0;
+      line-height: 1.5;
+      text-wrap: pretty;
+      text-shadow: 0 0 0.75rem rgba(#1f0f45, 0.9);
+    }
+  }
+
+  .roots img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    @include breakpoint(md, down) {
+      left: -30%;
+      width: 160%;
+    }
+  }
+
+  .leaves img {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    height: auto;
+    rotate: var(--turn);
+    &.far {
+      width: 0.8rem;
+      opacity: 0.7;
+      filter: blur(1px);
+    }
+    &.mid {
+      width: 1.3rem;
+    }
+    &.near {
+      width: 2rem;
+      filter: blur(1.5px);
+    }
+    // Keep these two clear of the text when it moves below the cauldron
+    @include breakpoint(md, down) {
+      &:nth-child(5) {
+        left: 88%;
+        top: 46%;
+      }
+      &:nth-child(7) {
+        top: 86%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .poster {
+      transition: translate 1.6s cubic-bezier(0.2, 0.9, 0.3, 1.08);
+    }
+    .poster-back {
+      transition-delay: 0.25s;
+    }
+    .poster-float {
+      animation: poster-float 6s ease-in-out infinite alternate;
+    }
+    .poster-back .poster-float {
+      animation-duration: 7.7s;
+      animation-delay: -3s;
+    }
+    .leaves img {
+      animation: leaf-drift var(--time) ease-in-out infinite alternate;
+      animation-delay: calc(var(--time) * -0.4);
+      &.near {
+        --drift: 2.5rem;
       }
     }
 
-    @keyframes springRotate {
-      0%   { rotate:0; }
-      20%  { rotate: var(--spring-angle); }   /* first overshoot */
-      45%  { rotate:calc(var(--spring-angle) * -0.75); } /* counter-overshoot */
-      70%  { rotate:calc(var(--spring-angle) * 0.35); }  /* smaller bounce */
-      100%  { rotate:calc(var(--spring-angle) * -0.12); } /* tiny bounce */
-    /*   100% { transform: rotate(0); } */
+    // Both classes are set by js/film-credit.js
+    .is-waiting .poster {
+      translate: 0 85%;
+      transition: none;
     }
-
-    /* Example satellites */
-    .satellite[data-label="X"] {
-      --satellite-radius: 2.25rem;
-      background: #cbaffe;
-      @media (prefers-color-scheme: dark) {
-        background: rgba(#cbaffe, 0.7);
-      }
-      width: calc(var(--satellite-radius) * 2);
-      height: calc(var(--satellite-radius) * 2);
-      @include breakpoint(sm, down){
-        --satellite-radius: 1.5rem;
-      }
-      overflow: hidden;
-      img{
-        position: absolute;
-        bottom: -5rem;
-        right: -5rem;
-        transition: $run;
-        rotate: -45deg;
-      }
-      &:hover{
-        img{
-          bottom: -0.5rem;
-          right: -0.5rem;
-        }
-      }
+    .is-waiting .poster-back {
+      translate: -30% 85%; // it leans right, so this keeps its corner inside the cauldron
     }
-
-    .satellite[data-label="Y"] {
-      --satellite-radius: 3.5rem;
-      background: #ffd38b;
-      width: calc(var(--satellite-radius) * 2);
-      height: calc(var(--satellite-radius) * 2);
-      @media (prefers-color-scheme: dark) {
-        background: rgba(#ffd38b, 0.7);
-      }
-      @include breakpoint(sm, down){
-        --satellite-radius: 2rem;
-      }
+    .is-offscreen .poster-float, .is-offscreen .leaves img {
+      animation-play-state: paused;
     }
+  }
 
-    .satellite[data-label="A"] {
-      --satellite-radius: 5rem;
-      background: #bfe8f9;
-      width: calc(var(--satellite-radius) * 2);
-      height: calc(var(--satellite-radius) * 2);
-      @media (prefers-color-scheme: dark) {
-        background: rgba(#bfe8f9, 0.7);
-      }
-      @include breakpoint(sm, down){
-        --satellite-radius: 2.75rem;
-      }
-    }
-
-    .satellite[data-label="B"] {
-      --satellite-radius: 7rem;
-      background: $pure-black;
-      width: calc(var(--satellite-radius) * 2);
-      height: calc(var(--satellite-radius) * 2);
-      @include breakpoint(sm, down){
-        --satellite-radius: 4rem;
-      }
-      .satellite-content{
-        padding: 1.5rem;
-        padding-bottom: 2.25rem;
-        align-items: center;
-        @include breakpoint(sm, down){
-          padding: 1rem;
-          padding-bottom: 1.5rem;
-        }
-      }
-    }
-
+  @keyframes poster-float {
+    from { transform: translateY(1.5%) rotate(-1deg); }
+    to { transform: translateY(-3%) rotate(1.2deg); }
+  }
+  @keyframes leaf-drift {
+    from { transform: translate(calc(var(--drift, 1.25rem) * -0.6), calc(var(--drift, 1.25rem) * -1)) rotate(-25deg); }
+    to { transform: translate(calc(var(--drift, 1.25rem) * 0.6), var(--drift, 1.25rem)) rotate(30deg); }
   }
 }

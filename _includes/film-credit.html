@@ -1,36 +1,76 @@
 <section class="film-credit" id="film-credit" aria-label="Film Credit Section">
   <div class="scaffold-container">
-    <div class="content-card scaffold-flex scaffold-items-center scaffold-justify-center">
-      <div class="container" id="fc-container">
-        <div class="center-circle">
-          <div class="poster-wrapper">
-            <img src="/img/placeholder.svg" alt="TODO: describe image" class="secondary">
-            <div class="main-wrapper">
-              <img src="/img/placeholder.svg" alt="TODO: describe image" class="main">
-              <p id="credit-description">TODO: film credit text</p>
+    <!-- TODO: swap the stand-ins in /img/film-credit/ for the real art -->
+    <div class="credit-card">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+
+      <div class="stage">
+        <svg class="cauldron-back" viewBox="0 0 400 360" aria-hidden="true">
+          <defs>
+            <radialGradient id="cauldron-glow">
+              <stop offset="0" stop-color="#ffe9a8"/>
+              <stop offset="0.45" stop-color="#f0a53a"/>
+              <stop offset="1" stop-color="#7a2a9c"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="200" cy="60" rx="172" ry="36" fill="#2b2a3d"/>
+          <ellipse cx="200" cy="60" rx="150" ry="25" fill="url(#cauldron-glow)"/>
+        </svg>
+        <div class="posters">
+          <div class="poster poster-back">
+            <div class="poster-float">
+              <img src="/img/film-credit/poster-back.svg" alt="TODO: describe back poster">
+            </div>
+          </div>
+          <div class="poster poster-front">
+            <div class="poster-float">
+              <img src="/img/film-credit/poster-front.svg" alt="TODO: describe front poster">
             </div>
           </div>
         </div>
-        <div class="satellite" data-label="X">
-          <div class="satellite-content">
-            <img src="/img/placeholder.svg" alt="TODO: describe image">
-          </div>
-        </div>
-        <div class="satellite" data-label="Y">
-          <div class="satellite-content">
-            <img src="/img/placeholder.svg" alt="TODO: describe image">
-          </div>
-        </div>
-        <div class="satellite" data-label="A">
-          <div class="satellite-content">
-            <img src="/img/placeholder.svg" alt="TODO: describe image">
-          </div>
-        </div>
-        <div class="satellite" data-label="B">
-          <div class="satellite-content">
-            <img src="/img/placeholder.svg" alt="TODO: describe image">
-          </div>
-        </div>
+        <svg class="cauldron-front" viewBox="0 0 400 360" aria-hidden="true">
+          <defs>
+            <linearGradient id="cauldron-body" x1="0" y1="0" x2="1" y2="0.35">
+              <stop offset="0" stop-color="#2d3a55"/>
+              <stop offset="0.3" stop-color="#1d1c2b"/>
+              <stop offset="1" stop-color="#12111c"/>
+            </linearGradient>
+            <linearGradient id="cauldron-rim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#3fc6d8"/>
+              <stop offset="0.25" stop-color="#34344a"/>
+              <stop offset="0.8" stop-color="#2b2a3d"/>
+              <stop offset="1" stop-color="#4a3a6b"/>
+            </linearGradient>
+          </defs>
+          <path d="M52 78C8 130 4 222 62 292C100 338 146 352 200 352C254 352 300 338 338 292C396 222 392 130 348 78A150 25 0 0 1 52 78Z" fill="url(#cauldron-body)"/>
+          <path d="M44 100C12 150 14 226 68 288" fill="none" stroke="#3fc6d8" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+          <path d="M338 140C352 176 350 210 338 238" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+          <path d="M28 60A172 36 0 0 0 372 60V74A172 38 0 0 1 28 74Z" fill="#16151f"/>
+          <path d="M28 60A172 36 0 0 0 372 60H350A150 25 0 0 1 50 60Z" fill="url(#cauldron-rim)"/>
+          <path d="M50 60A150 25 0 0 0 350 60" fill="none" stroke="#ffd98a" stroke-width="2.5" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <div class="credit-text">
+        <img class="logo" src="/img/film-credit/logo.svg" alt="Hexed">
+        <p>TODO: film credit text</p>
+      </div>
+
+      <div class="roots" aria-hidden="true">
+        <img src="/img/film-credit/roots.svg" alt="">
+      </div>
+
+      <!-- --x and --y are the position on the card; far, mid and near set the depth -->
+      <div class="leaves" aria-hidden="true">
+        <img src="/img/film-credit/leaf.svg" alt="" class="far" style="--x: 14%; --y: 22%; --turn: 40deg; --time: 13s">
+        <img src="/img/film-credit/leaf.svg" alt="" class="far" style="--x: 53%; --y: 14%; --turn: -65deg; --time: 15s">
+        <img src="/img/film-credit/leaf.svg" alt="" class="far" style="--x: 90%; --y: 58%; --turn: 110deg; --time: 12s">
+        <img src="/img/film-credit/leaf.svg" alt="" class="mid" style="--x: 5%; --y: 6%; --turn: -25deg; --time: 10s">
+        <img src="/img/film-credit/leaf.svg" alt="" class="mid" style="--x: 45%; --y: 70%; --turn: 75deg; --time: 11s">
+        <img src="/img/film-credit/leaf.svg" alt="" class="mid" style="--x: 77%; --y: -3%; --turn: 20deg; --time: 9s">
+        <img src="/img/film-credit/leaf.svg" alt="" class="near" style="--x: 19%; --y: 63%; --turn: 55deg; --time: 8s">
+        <img src="/img/film-credit/leaf.svg" alt="" class="near" style="--x: 97%; --y: 38%; --turn: -40deg; --time: 7.5s">
       </div>
     </div>
   </div>
