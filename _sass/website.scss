@@ -36,25 +36,6 @@ $web-orange: #FF8D3D;
     }
     position: relative;
   }
-  .watermark-wrapper{
-    position: absolute;
-    height: 100%;
-    overflow: hidden;
-    margin-left: -14%;
-    .watermark{
-      flex: 1 1 0;
-      min-height: 0;
-      font-size: 25rem;
-      font-weight: $space-grotesk-bold;
-      color: rgba($web-orange, 0.07);
-      filter: blur(2px);
-      line-height: 1;
-      margin-top: -7%;
-    }
-  }
-  .header, .main-content, .footer{
-    z-index: 2;
-  }
   .header{
     @include frosted-surface;
     padding: var(--content-padding);
