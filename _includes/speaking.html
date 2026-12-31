@@ -1,134 +1,42 @@
+{%- comment -%} One talk, two stops, on Dalmatian spots. Sizes and positions are in _sass/speaking.scss. {%- endcomment -%}
 <section class="speaking" id="speaking" aria-label="Speaking Section">
   <h2 class="visually-hidden">Speaking</h2>
-  <div class="speaking-config" id="speaking-config">
-    <div class="scaffold-container">
-      <div class="the-grid">
-        <div class="talk-intro">
-          <div class="image-wrapper">
-            <img src="/img/placeholder.svg" alt="TODO: describe photo">
-          </div>
-          <h3>TODO: title</h3>
-          <p>TODO: text</p>
-        </div>
-        <div class="config">
-          <div class="image-wrapper logo-wrapper">
-            {%- include_relative img/placeholder.svg -%}
-          </div>
-          <div class="tag-wrapper">
-            <div class="tag">TODO tag</div>
-</div>
-        </div>
-        <div class="figma-logo">
-          <div class="image-wrapper logo-wrapper">
-            {%- include_relative img/placeholder.svg -%}
-          </div>
-        </div>
-        <div class="team-photo">
-          <div class="image-wrapper">
-            <img src="/img/placeholder.svg" alt="TODO: describe photo">
-          </div>
-        </div>
-        <div class="stage-photo">
-          <div class="image-wrapper">
-            <img src="/img/placeholder.svg" alt="TODO: describe photo">
-          </div>
-        </div>
-        <div class="thank-you">
-          <div class="text-wrapper">
-            <h3>Thank You</h3>
-            <p>TODO: text</p>
-          </div>
-          <div class="image-wrapper">
-            <img src="/img/placeholder.svg" alt="TODO: describe photo">
-          </div>
-        </div>
-        <div class="image-wrapper anyone-design">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-        <div class="image-wrapper beauty-beast">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-        <div class="audience-comments">
-          <div class="text-wrapper">
-            <h3>Audience Reactions</h3>
-            <p>TODO: text</p>
-          </div>
-        </div>
-        <div class="closing">
-          <div class="image-wrapper moscone">
-            <img src="/img/placeholder.svg" alt="TODO: describe photo">
-          </div>
-          <div class="image-wrapper stage">
-            <img src="/img/placeholder.svg" alt="TODO: describe photo">
-          </div>
-          <div class="text-cell">
-            <h3>TODO: title</h3>
-          </div>
-        </div>
-      </div>
-      <div class="config-footer scaffold-flex scaffold-justify-center">
-        <p>Looking for a speaker for your next event? Would love to be considered!</p>
-        <div class="email-container" onclick="copyToClipboard('me@rehanbutt.com',this)">
-          <p>Let's connect via email.</p>
-        </div>
-      </div>
+  {% include speaking-spots.html %}
+  <div class="spot-stage">
+    <div class="talk-title">
+      <svg class="spot" aria-hidden="true"><use href="#spot-title"/></svg>
+      <h3><span class="number">101</span> <span class="word">Applications<span class="visually-hidden">:</span></span> <span class="subtitle">Shifting from Pixels to Patterns</span></h3>
+      <p>Internal tools shouldn’t feel like they were built by different companies. This talk is about how our team at Walt Disney Animation Studios stopped reinventing the wheel, app by app, and moved to one shared system, sparked by just one designer and one engineer.</p>
     </div>
-  </div>
-  <div class="speaking-siggraph" id="speaking-siggraph">
-    <div class="scaffold-container">
-      <div class="the-grid">
-        <div class="talk-intro">
-          <h3>TODO: title</h3>
-          <p>TODO: text</p>
-          <div class="tag-wrapper">
-            <div class="tag">TODO tag</div>
-</div>
-        </div>
-        <div class="image-wrapper logo-wrapper siggraph-logo">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-        <div class="image-wrapper sketch-mockup">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-        <div class="image-wrapper qa">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-      </div>
+    <div class="photo photo-solo">
+      <svg class="spot" aria-hidden="true"><use href="#spot-solo"/></svg>
+      <img src="/img/speaking/solo.jpg" width="660" height="776" loading="lazy" alt="Rehan on stage, speaking in front of a large screen">
     </div>
-  </div>
-  <div class="speaking-design-summit" id="speaking-design-summit">
-    <div class="scaffold-container">
-      <div class="the-grid">
-        <div class="talk-intro">
-          <h3>TODO: title</h3>
-          <p>TODO: text</p>
-        </div>
-        <div class="image-wrapper logo-wrapper dds-logo">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-        <div class="image-wrapper logo-wrapper disney-d-logo">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-        <div class="tag-wrapper">
-          <div class="tag">TODO tag</div>
-</div>
-        <div class="image-wrapper duo-smile">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-        <div class="thank-you">
-          <h3>Thank You</h3>
-          <p>TODO: text</p>
-          </div>
-        <div class="image-wrapper dss-bb">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-        <div class="image-wrapper dss-me">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-        <div class="image-wrapper dss-team">
-          <img src="/img/placeholder.svg" alt="TODO: describe photo">
-        </div>
-      </div>
+    <p class="talk-count">
+      <svg class="spot" aria-hidden="true"><use href="#spot-kicker"/></svg>
+      <span>1 talk, 2 stops</span>
+    </p>
+    <div class="stop stop-disgraph">
+      <svg class="spot" aria-hidden="true"><use href="#spot-disgraph"/></svg>
+      <h4><span class="host">Disney’s</span> <span class="event">Disgraph</span></h4>
+      <time datetime="2026-06">June 2026</time>
     </div>
+    <div class="stop stop-summit">
+      <svg class="spot" aria-hidden="true"><use href="#spot-summit"/></svg>
+      <h4><span class="host">Disney’s</span> <span class="event">Design Summit</span></h4>
+      <time datetime="2026-09">September 2026</time>
+    </div>
+    <div class="photo photo-stage">
+      <img src="/img/speaking/stage.jpg" width="476" height="391" loading="lazy" alt="Rehan and a co-presenter on stage at Disney’s Design Summit">
+    </div>
+    <a class="all-talks" href="https://rehanbutt.com/speaking" target="_blank" rel="noopener">
+      <svg class="spot" aria-hidden="true"><use href="#spot-link"/></svg>
+      <span>See all my talks <span class="arrows">{% include_relative img/speaking/arrow-right.svg %}{% include_relative img/speaking/angle-right.svg %}</span></span>
+      <span class="visually-hidden">Opens a new window</span>
+    </a>
+    {%- assign small_spots = "b,a,a,e,c,i,d,b" | split: "," -%}
+    {%- for shape in small_spots %}
+    <svg class="spot small-spot" aria-hidden="true"><use href="#spot-{{ shape }}"/></svg>
+    {%- endfor %}
   </div>
 </section>

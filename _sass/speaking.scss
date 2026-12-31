@@ -1,584 +1,339 @@
-.speaking {
+// The speaking section: one talk and its two stops, on Dalmatian spots.
+//
+// Everything is placed with the numbers from the design, which is 390 wide on phones
+// and 1440 wide from md up. --u is one of those units, so the whole picture scales together.
+
+@function u($number){
+  @return calc(#{$number} * var(--u));
+}
+
+// Left, top, width and height. Things below the title also move down by --title-extra.
+@mixin place($x, $y, $width, $height, $below-title: true){
+  left: u($x);
+  top: if($below-title, calc((#{$y} + var(--title-extra)) * var(--u)), u($y));
+  width: u($width);
+  height: u($height);
+}
+
+.speaking{
+  --spot: #{$pure-black};
+  --spot-text: #f4f5f0;
+  --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  container-type: inline-size;
+  overflow-x: clip; // spots run off the sides on phones
+  margin-block: 4rem;
   font-family: $space-grotesk;
-  .the-grid {
-    display: grid;
-    grid-template-columns: repeat(12, [col-start] 1fr [col-end]);
-    gap: 1em;
-    --photo-radius: 30px;
-    --image-wrapper-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.5);
-    --col-middle: 7;
-    @include breakpoint(sm, down){
-      grid-template-columns: repeat(6, [col-start] 1fr [col-end]);
-      --col-middle: 4;
-      --photo-radius: 20px;
-    }
-    h3 {
-      font-family: $space-grotesk;
-      font-weight: $space-grotesk-bold;
-      text-wrap: pretty;
-      font-size: 2em;
-    }
-    p {
-      margin: 0;
-      padding: 0;
-      font-size: 1rem;
-      margin-block-end: 0.5rem;
-      text-wrap: pretty;
-    }
-    .image-wrapper {
-      aspect-ratio: 1/1;
-      background-color: $pure-black;
-      border-radius: var(--photo-radius);
-      box-shadow: var(--image-wrapper-shadow);
-      overflow: hidden;
-    }
-    .tag-wrapper {
-      margin-block-start: 0.5rem;
-      .tag {
-        display: inline-block;
-        background-color: rgba($pure-white, 0.2);
-        padding: 0.25em 0.5em;
-        border-radius: 0.5em;
-        font-weight: $space-grotesk-bold;
-        font-size: 1rem;
-        margin-block: 0.25rem;
-      }
-    }
-    .logo-wrapper {
-      padding: 1em;
-      display: flex;
-      justify-content: center; // centers horizontally
-      align-items: center; // centers vertically
-    }
+  @media (prefers-color-scheme: dark){
+    --spot: #f4f5f0;
+    --spot-text: #{$pure-black};
   }
+  h3, h4, p{
+    margin: 0;
+    font-family: inherit;
+    font-weight: inherit;
+  }
+  h3 > span, h4 > span{
+    display: block;
+  }
+  h3, h4, .talk-count, .all-talks{
+    font-family: $caveat-brush;
+    font-weight: $caveat-brush-regular;
+    line-height: 1.26;
+  }
+}
 
-  .speaking-config {
-    background: linear-gradient(to bottom right, #1D2127, #373C43);
-    color: white;
-    padding-block: 5em;
-    @include breakpoint(sm, down){
-      padding-block: 2em;
+.spot-shapes{
+  position: absolute;
+}
+
+.spot-stage{
+  --u: calc(min(100cqi, 546px) / 390);
+  --title-extra: 0;
+  position: relative;
+  width: u(390);
+  height: u(1992);
+  margin-inline: auto;
+  color: var(--spot-text);
+  > *{
+    position: absolute;
+  }
+  @include breakpoint(md){
+    --u: calc(min(100cqi, 1440px) / 1440);
+    --title-extra: 130; // room for the description, which stops shrinking on tablets
+    width: u(1440);
+    height: calc((1590 + var(--title-extra)) * var(--u));
+  }
+  @include breakpoint(lg){
+    --title-extra: 0;
+  }
+}
+
+.spot{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--spot);
+  // The gap around a spot that overlaps another. Half of the stroke is hidden behind the fill.
+  stroke: semantic-color(page-bg);
+  stroke-width: 0;
+  paint-order: stroke;
+}
+
+.talk-title{
+  @include place(-40, 16, 460, 610, false);
+  isolation: isolate;
+  padding: u(70) 0 0 u(64);
+  .number{
+    font-size: u(124);
+  }
+  .word{
+    margin-top: u(-50);
+    font-size: u(76);
+  }
+  .subtitle{
+    margin-top: u(6);
+    font-size: u(28);
+  }
+  p{
+    width: u(304);
+    margin-top: u(13);
+    font-size: clamp(0.875rem, #{u(16)}, 1.125rem);
+    line-height: 1.5;
+  }
+  @include breakpoint(md){
+    @include place(40, 40, 1039.4, 817, false);
+    height: calc((817 + var(--title-extra)) * var(--u));
+    padding: u(31.6) 0 0 u(126);
+    .number{
+      font-size: u(270);
     }
-    .the-grid {
-      grid-template-rows: repeat(32, [row-start] 1fr [row-end]);
-      @include breakpoint(sm, down){
-        grid-template-rows: repeat(55, [row-start] 1fr [row-end]);
-      }
-      .talk-intro {
-        grid-column-start: col-start;
-        grid-column-end: var(--col-middle);
-        grid-row-start: row-start;
-        grid-row-end: span 10;
-        font-family: $space-grotesk;
-        @include breakpoint(sm, down){
-          grid-column-end: 7;
-          grid-row-end: span 12;
-        }
-        h3 {
-          margin-block-start: 0.5em;
-        }
-      }
-      .config {
-        grid-column-start: var(--col-middle);
-        grid-column-end: span 3;
-        grid-row-start: row-start;
-        grid-row-end: span 4;
-        @include breakpoint(sm, down){
-          grid-row-start: 14;
-          grid-row-end: span 6;
-          grid-column-start: 3;
-          grid-column-end: span 4;
-        }
-        .image-wrapper {
-          background: radial-gradient(circle farthest-corner at 89% 72% in oklch shorter hue, #FF7237ff 0%, #ff743800 64%), radial-gradient(circle farthest-corner at 78% 17%, #874FFFff 17%, #8952ff00 57%), radial-gradient(circle farthest-corner at 24% 94%, #24CB71ff 5%, #25cb7200 59%), radial-gradient(circle farthest-corner at 72% 94%, #ffbf00ff 0%, #ffbf0000 55%), radial-gradient(farthest-corner at 100% 100%, #00B6FFff 0%, #00B6FFff 100%);
-        }
-      }
-      .figma-logo {
-        grid-column-start: 10;
-        grid-column-end: span 2;
-        grid-row-start: 3;
-        grid-row-end: span 2;
-        @include breakpoint(sm, down){
-          grid-column-start: 1;
-          grid-row-start: 13;
-        }
-        .logo-wrapper {
-          padding: 1em;
-          display: flex;
-          justify-content: center; // centers horizontally
-          align-items: center; // centers vertically
-          background-color: $pure-black;
-          svg {
-            width: 3em;
-          }
-        }
-      }
-      .team-photo {
-        grid-column-start: 10;
-        grid-column-end: span 3;
-        grid-row-start: 7;
-        grid-row-end: span 3;
-        @include breakpoint(sm, down){
-          grid-column-start: 1;
-          grid-row-start: 19;
-        }
-      }
-      .stage-photo {
-        grid-column-start: span 5;
-        grid-column-end: var(--col-middle);
-        grid-row-start: 11;
-        grid-row-end: span 4;
-        @include breakpoint(sm, down){
-          grid-column-start: 2;
-          grid-column-end: 7;
-          grid-row-start: 23;
-        }
-        .image-wrapper {
-          aspect-ratio: 3/2;
-        }
-      }
-      .thank-you {
-        grid-column-start: var(--col-middle);
-        grid-column-end: span 5;
-        grid-row-start: 12;
-        grid-row-end: span 6;
-        display: grid;
-        grid-template-columns: subgrid;
-        grid-template-rows: repeat(4, [row-start] auto [row-end]);
-        @include breakpoint(sm, down){
-          grid-column-start: 1;
-          grid-column-end: span 6;
-          grid-row-start: 26;
-          grid-row-end: span 7;
-        }
-        .text-wrapper {
-          grid-column: 1 / -1; // Span all columns (full width)
-        }
-        .image-wrapper {
-          grid-column-start: auto;
-          grid-column-end: span 3;
-        }
-      }
-      .anyone-design {
-        grid-column-start: col-start;
-        grid-column-end: span 7;
-        grid-row-start: 20;
-        grid-row-end: span 5;
-        aspect-ratio: 3/2;
-        @include breakpoint(sm, down){
-          grid-column-end: span 6;
-          grid-row-start: 34;
-          grid-row-end: span 4;
-        }
-      }
-      .beauty-beast {
-        grid-column-start: 8;
-        grid-column-end: -1;
-        grid-row-start: 25;
-        grid-row-end: span 4;
-        aspect-ratio: 3/2;
-        @include breakpoint(sm, down){
-          grid-column-start: 1;
-          grid-column-end: 5;
-          grid-row-start: 38;
-          grid-row-end: span 3;
-        }
-      }
-      .audience-comments {
-        grid-column-start: col-start;
-        grid-column-end: span 6;
-        grid-row-start: 25;
-        grid-row-end: span 5;
-        display: grid;
-        grid-template-columns: subgrid;
-        @include breakpoint(sm, down){
-          grid-row-start: 42;
-          grid-row-end: span 10;
-        }
-        .text-wrapper {
-          grid-column: 1 / -1; // To span all columns (full width)
-        }
-        p {
-          hanging-punctuation: first;
-          span {
-            font-weight: $space-grotesk-bold;
-            --blur: 1em;
-            --orbit-radius: 0.75em;
-            --angle1: 0deg;
-            --angle2: 120deg;
-            --angle3: 240deg;
-            --opacity: 0.9;
-            $color1: #32C5FF;
-            $color2: #FFC800;
-            $color3: #FF0000;
-            animation:
-              orbit1 6s linear infinite,
-              orbit2 6s linear infinite,
-              orbit3 6s linear infinite,
-              blur-pulse 2s ease-in-out infinite alternate;
-            color: white;
-            text-shadow:
-              calc(cos(var(--angle1)) * var(--orbit-radius)) calc(sin(var(--angle1)) * var(--orbit-radius)) var(--blur) rgba($color1, var(--opacity)),
-              calc(cos(var(--angle2)) * var(--orbit-radius)) calc(sin(var(--angle2)) * var(--orbit-radius)) var(--blur) rgba($color2, var(--opacity)),
-              calc(cos(var(--angle3)) * var(--orbit-radius)) calc(sin(var(--angle3)) * var(--orbit-radius)) var(--blur) rgba($color3, var(--opacity));
-          }
-        }
-      }
-      .closing {
-        grid-column-start: col-start;
-        grid-column-end: -1;
-        grid-row-start: 30;
-        grid-row-end: -1;
-        display: grid;
-        grid-template-columns: subgrid;
-        @include breakpoint(sm, down){
-          grid-row-start: 50;
-          grid-row-end: span 6;
-        }
-        .moscone {
-          grid-column-start: 1;
-          grid-column-end: span 3;
-        }
-        .stage {
-          // aspect-ratio: 2/1;
-          aspect-ratio: auto;
-          grid-row: 1 / -1;
-          grid-column: 4 / 10;
-          // TODO figure out how to remove the height
-          height: 277.5px;
-          @include breakpoint(sm, down){
-            grid-row: 2/3;
-            grid-column: 1/7;
-            height: initial;
-          }
-        }
-        .text-cell {
-          grid-row: 1 / -1;
-          grid-column: 10 / -1;
-          aspect-ratio: 1/1;
-          background-color: $pure-black;
-          border-radius: var(--photo-radius);
-          box-shadow: var(--image-wrapper-shadow);
-          justify-content: center; // centers horizontally
-          align-items: center;
-          display: flex;
-          padding: 1.5em;
-          @include breakpoint(sm, down){
-            grid-column: 4/-1;
-          }
-          h3 {
-            font-size: 1.75em;
-            line-height: 1.2;
-            margin-bottom: 0;
-          }
-        }
-      }
+    .word{
+      margin-top: u(-96);
+      font-size: u(174);
     }
-    .config-footer {
-      > p{
-        width: 100%;
-      }
-      margin-block-start: 5em;
-      @include breakpoint(sm, down){
-        margin-block-start: 2em;
-      }
-      p {
-        padding: 0;
-        margin: 0;
-        text-wrap: pretty;
-        text-align: center;
-      }
-      .email-container{
-        @include link-expand(white,$navy-black);
-        cursor: pointer;
-        position: relative;
-        &::after{
-          z-index: initial;
-        }
-        p{
-          z-index: 2;
-          position: relative;
-        }
-        .copied{
-          z-index: 3;
-          background-color: $signature-teal;
-          box-shadow: $recessed-shadow $pure-black;
-          color: $pure-white;
-          border-radius: $pill-radius;
-          padding: 0.25em 0.5em;
-          rotate: -15deg;
-          visibility: hidden;
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          margin-top: -0.5em;
-        }
-      }
+    .subtitle{
+      margin-top: u(-3);
+      margin-left: u(7);
+      font-size: u(52);
+    }
+    p{
+      width: u(760);
+      margin-top: u(19);
+      margin-left: u(7);
+      font-size: max(1rem, #{u(19.3)});
+      line-height: 1.52;
     }
   }
-  .speaking-siggraph {
-    padding-block: 5em;
-    @include breakpoint(sm, down){
-      padding-block: 2em;
-    }
-    .the-grid {
-      grid-template-rows: repeat(7, [row-start] 1fr [row-end]);
-      @include breakpoint(sm, down){
-        grid-template-rows: repeat(17, [row-start] 1fr [row-end]);
-      }
-      .talk-intro {
-        grid-column-start: 5;
-        grid-column-end: span 8;
-        grid-row-start: 4;
-        grid-row-end: span 4;
-        @include breakpoint(sm, down){
-          grid-column-start: 1;
-          grid-column-end: -1;
-          grid-row-start: 5;
-          grid-row-end: span 10;
-        }
-      }
-      .siggraph-logo{
-        grid-column-start: span 2;
-        grid-column-end: 5;
-        grid-row-start: 1;
-        grid-row-end: span 2;
-        background: linear-gradient(180deg,rgba(106, 255, 232, 1) 0%, rgba(0, 205, 236, 1) 100%);
-        @include breakpoint(sm, down){
-          grid-column-end: 3;
-        }
-      }
-      .sketch-mockup{
-        grid-column-start: col-start;
-        grid-column-end: 5;
-        grid-row-start: 3;
-        grid-row-end: span 3;
-        aspect-ratio: 500/333;
-        @include breakpoint(sm, down){
-          grid-column-start: 3;
-          grid-column-end: 7;
-          grid-row-start: 2;
-        }
-      }
-      .qa{
-        grid-column-start: 5;
-        grid-column-end: span 5;
-        grid-row-start: span 3;
-        grid-row-end: 4;
-        aspect-ratio: 1462/688;
-        align-self: end;
-        @include breakpoint(sm, down){
-          grid-column-start: 1;
-          grid-row-start: span 3;
-          grid-row-end: -1;
-        }
-      }
-      .tag-wrapper{
-        .tag{
-          background-color: rgba($pure-black, 0.1);
-          @media (prefers-color-scheme: dark) {
-            background-color: rgba(0, 0, 0, 0.4);
-          }
-        }
-      }
-    }
-  }
-  .speaking-design-summit{
-    background: linear-gradient(to bottom right, #1D2127, #373C43);
-    color: white;
-    padding-block: 5em;
-    @include breakpoint(sm, down){
-      padding-block: 2em;
-    }
-    .the-grid {
-      grid-template-rows: repeat(16, [row-start] 1fr [row-end]);
-      @include breakpoint(sm, down){
-        grid-template-rows: repeat(24, [row-start] 1fr [row-end]);
-      }
-      .talk-intro{
-        grid-column-start: var(--col-middle);
-        grid-column-end: 13;
-        grid-row-start: 5;
-        grid-row-end: span 4;
-        @include breakpoint(sm, down){
-          grid-column-start: 1;
-          grid-column-end: -1;
-          grid-row-end: span 6;
-        }
-      }
-      .dds-logo{
-        padding: 2em;
-        grid-column-start: var(--col-middle);
-        grid-column-end: span 3;
-        grid-row-start: 2;
-        grid-row-end: span 3;
-        @include breakpoint(sm, down){
-          align-self: end;
-        }
-        position: relative;
-        &::before{
-          content: "";
-          position: absolute;
-          inset: 0;
-          filter: saturate(1.15);
-          background:
-            radial-gradient(circle at 15% 90%, rgb(255, 208, 67) 0%, rgba(255, 221, 122, 0) 70%),
-            radial-gradient(circle at 20% 30%, rgb(101, 255, 216) 0.42%,rgba(158, 240, 220, 0) 60%),   
-            radial-gradient(circle at 35% 20%, rgb(106, 205, 255), rgba(140, 216, 255, 0) 60%),
-            radial-gradient(circle at 75% 10%, rgb(144, 117, 255), rgba(176, 156, 255, 0) 60%),
-            radial-gradient(circle at 75% 55%, rgb(240, 44, 230), rgba(214, 124, 255, 0) 70%),
-            radial-gradient(circle at 90% 80%, rgb(255, 94, 177) 0%, rgba(255, 136, 197, 0) 70%);
-        }
-        svg{
-          z-index: 2;
-        }
-      }
-      .disney-d-logo{
-        padding: 1.5em;
-        background: linear-gradient(180deg,rgba(7, 7, 41, 1) 0%, rgba(20, 76, 163, 1) 100%);
-        grid-column-start: span 2;
-        grid-column-end: var(--col-middle);
-        grid-row-start: 1;
-        grid-row-end: span 2;
-        @include breakpoint(sm, down){
-          grid-column-start: 2;
-          grid-column-end: span 2;
-          align-self: end;
-        }
-      }
-      .tag-wrapper{
-        grid-column-start: span 3;
-        grid-column-end: 5;
-        grid-row-start: 1;
-        grid-row-end: span 2;
-        align-self: end;
-        justify-self: end;
-        text-align: right;
-        text-wrap: pretty;
-        @include breakpoint(sm, down){
-          margin-top: 0;
-          grid-column-end: 4;
-          grid-row-start: 3;
-        }
-      }
-      .duo-smile{
-        grid-column-start: col-start;
-        grid-column-end: var(--col-middle);
-        grid-row-start: 3;
-        grid-row-end: span 5;
-        aspect-ratio: 1400/1048;
-        @include breakpoint(sm, down){
-          grid-column-end: -1;
-          grid-row-start: 11;
-        }
-      }
-      .thank-you{
-        grid-column-start: col-start;
-        grid-column-end: 6;
-        grid-row-start: 11;
-        grid-row-end: span 3;
-        text-align: right;
-        @include breakpoint(sm, down){
-          grid-column-end: 7;
-          grid-row-start: 16;
-          grid-row-end: span 5;
-        }
-      }
-      .dss-bb{
-        grid-column-start: 6;
-        grid-column-end: span 5;
-        grid-row-start: 10;
-        grid-row-end: span 4;
-        aspect-ratio: 1400/933;
-        align-self: end;
-        @include breakpoint(sm, down){
-          grid-column-start: 3;
-          grid-column-end: 6;
-          grid-row-start: span 3;
-          grid-row-end: 23;
-        }
-      }
-      .dss-me{
-        grid-column-start: col-start;
-        grid-column-end: 6;
-        grid-row-start: 14;
-        grid-row-end: 17;
-        aspect-ratio: auto;
-        // TODO figure out how to remove this height
-        height: 277.5px;
-        // aspect-ratio: 1400/933;
-        display: flex;
-        img{
-          align-self: end;
-          // height: 100%;
-        }
-        @include breakpoint(sm, down){
-          grid-column-end: 4;
-          grid-row-start: 23;
-          grid-row-end: span 3;
-          aspect-ratio: 3/2;
-          height: 118px;
-        }
-      }
-      .dss-team{
-        grid-column-start: span 3;
-        grid-column-end: 13;
-        grid-row-start: 14;
-        grid-row-end: span 3;
-        @include breakpoint(sm, down){
-          grid-row-start: 23;
-          grid-row-end: span 3;
-          grid-column-start: span 2;
-          grid-column-end: -1;
-        }
-      }
+  @include breakpoint(xl){
+    p{
+      width: u(705);
     }
   }
 }
 
-@property --angle1 {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+.photo{
+  isolation: isolate;
+  img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
-@property --angle2 {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 120deg;
-  /* 1/3 of 360 */
+.photo-solo{
+  @include place(178, 572, 254, 284);
+  .spot{
+    stroke-width: u(18);
+  }
+  img{
+    clip-path: url(#clip-solo);
+  }
+  @include breakpoint(md){
+    @include place(1020, 310, 370, 412, false);
+    .spot{
+      stroke-width: u(32);
+    }
+  }
 }
-@property --angle3 {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 240deg;
-  /* 2/3 of 360 */
-}
-@property --blur {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 60px;
+.photo-stage{
+  @include place(-12, 1428, 446, 384);
+  img{
+    clip-path: url(#clip-stage);
+  }
+  @include breakpoint(md){
+    @include place(660, 890, 740, 608);
+  }
 }
 
-@keyframes orbit1 {
-  to {
-    --angle1: 360deg;
+.talk-count{
+  @include place(20, 862, 233, 109.5);
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  font-size: u(34);
+  @include breakpoint(md){
+    @include place(412, 880, 265, 124.6);
+    font-size: u(40);
   }
 }
-@keyframes orbit2 {
-  to {
-    --angle2: 480deg;
+
+// Text in a stop is sized in em, so each stop scales as one piece
+.stop{
+  isolation: isolate;
+  h4{
+    font-size: 1em;
   }
-  /* 360 + 120 to keep offset */
-}
-@keyframes orbit3 {
-  to {
-    --angle3: 600deg;
+  .host{
+    font-size: 0.53em;
   }
-  /* 360 + 240 */
+  .event{
+    margin-left: -0.05em; // lines the letters up with the smaller text
+    font-size: 0.99em;
+  }
+  time{
+    display: block;
+    font-size: max(0.8125rem, 0.165em);
+    font-weight: $space-grotesk-semibold;
+    line-height: 1.28;
+  }
 }
-@keyframes blur-pulse {
-  to {
-    --blur: 1.25em;
+.stop-disgraph{
+  @include place(-14, 982, 306, 248.9);
+  padding: 0.67em 0 0 0.55em;
+  font-size: u(73);
+  .event{
+    margin-top: -0.34em;
+  }
+  time{
+    margin-top: -0.3em;
+  }
+  @include breakpoint(md){
+    @include place(44, 930, 419.2, 341);
+    font-size: u(100);
+  }
+}
+.stop-summit{
+  @include place(88, 1180, 333, 291.7);
+  z-index: 1; // over the stage photo
+  padding: 0.555em 0 0 0.87em;
+  font-size: u(77);
+  .spot{
+    stroke-width: u(18);
+  }
+  .event{
+    width: min-content;
+    margin-top: -0.14em;
+    line-height: 0.82;
+  }
+  time{
+    margin-top: 0.1em;
+  }
+  @include breakpoint(md){
+    @include place(340, 1160, 432.6, 379);
+    font-size: u(100);
+    .spot{
+      stroke-width: u(28);
+    }
+  }
+}
+
+.all-talks{
+  @include place(57, 1842, 276, 114);
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  color: var(--spot-text);
+  font-size: max(1.125rem, #{u(31)});
+  transition: scale 0.3s var(--spring), rotate 0.3s var(--spring);
+  &:hover, &:focus{
+    color: var(--spot-text);
+  }
+  &:focus-visible{
+    outline: 2px solid semantic-color(text);
+    outline-offset: 4px;
+    border-radius: 50%;
+  }
+  // The arrow from the headings on rehanbutt.com. On hover it springs forward
+  // and a second arrowhead pops out in front.
+  .arrows{
+    display: inline-block;
+    position: relative;
+    margin-inline-start: 0.15em;
+    font-size: 0.8em;
+    vertical-align: -0.125em;
+  }
+  .arrows svg{
+    display: block;
+    height: 1em;
+    transition: translate 0.3s var(--spring), opacity 0.3s var(--spring);
+    + svg{
+      position: absolute;
+      top: 0;
+      left: 100%;
+      translate: -0.5em;
+      opacity: 0;
+    }
+  }
+  @mixin pop{
+    scale: 1.08;
+    rotate: -4deg;
+    .arrows svg{
+      translate: 0.15em;
+      + svg{
+        translate: 0.05em;
+        opacity: 1;
+      }
+    }
+  }
+  @media (hover: hover){
+    &:hover{
+      @include pop;
+    }
+  }
+  &:focus-visible{
+    @include pop;
+  }
+  @media (prefers-reduced-motion: reduce){
+    &, .arrows svg{
+      transition: none;
+    }
+  }
+  @include breakpoint(md){
+    @include place(40, 1390, 276, 114);
+  }
+}
+
+// In the order they are in speaking.html: left, top, width, height
+$small-spots-phone: (
+  (318 894 56 48), (112 768 50 43), (-18 1912 60 52), (34 662 80 67), (336 1022 90 94),
+  (20 1312 44 48), (-24 752 64 49), (346 1828 70 60)
+);
+$small-spots-desktop: (
+  (1240 70 130 111), (1090 110 70 60), (1340 230 50 43), (1290 770 100 84), (1160 780 60 64),
+  (44 850 60 64)
+);
+.small-spot{
+  inset: auto;
+  z-index: auto;
+  display: none;
+  @each $spot in $small-spots-phone{
+    &:nth-last-child(#{9 - index($small-spots-phone, $spot)}){
+      display: block;
+      @include place(nth($spot, 1), nth($spot, 2), nth($spot, 3), nth($spot, 4));
+    }
+  }
+  @include breakpoint(md){
+    @each $spot in $small-spots-desktop{
+      $below-title: nth($spot, 2) > 400;
+      &:nth-last-child(#{9 - index($small-spots-desktop, $spot)}){
+        @include place(nth($spot, 1), nth($spot, 2), nth($spot, 3), nth($spot, 4), $below-title);
+      }
+    }
+    &:nth-last-child(-n + 2){
+      display: none;
+    }
   }
 }
