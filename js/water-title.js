@@ -5,7 +5,7 @@
  * Based on "Three.js Animated Water Inside Text" by Margarita (MIT), without Three.js
  * https://codepen.io/Margarita-the-solid/pen/LERyLvw
  *
- * Add ?debug to the address for live controls (js/water-title-debug.js).
+ * Locally, add ?debug to the address for live controls (_includes/debug/water-title.js).
  */
 (function () {
   // TODO: scale maxLine down on small screens. It's the same number of pixels at every
@@ -244,15 +244,11 @@
     title.classList.add('is-live');
   });
 
-  if (new URLSearchParams(window.location.search).has('debug')) {
-    window.waterTitle = {
-      settings: SETTINGS,
-      update,
-      isPaused: () => paused,
-      setPaused: (value) => { paused = value; start(); }
-    };
-    const script = document.createElement('script');
-    script.src = '/js/water-title-debug.js';
-    document.body.appendChild(script);
-  }
+  // For the debug controls
+  window.waterTitle = {
+    settings: SETTINGS,
+    update,
+    isPaused: () => paused,
+    setPaused: (value) => { paused = value; start(); }
+  };
 })();

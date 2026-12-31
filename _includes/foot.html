@@ -21,3 +21,15 @@
 <script src="/js/{{ section.script }}.js" type="text/javascript"></script>
 {%- endif -%}
 {%- endfor %}
+{%- comment -%} The debug panel, with ?debug in the address. Only local builds have it: GitHub Pages
+  builds as "production", and files in _includes are never copied to the site. To remove it for
+  good, delete this block and _includes/debug. {%- endcomment -%}
+{%- if jekyll.environment == "development" %}
+<script>
+  if (new URLSearchParams(location.search).has('debug')) {
+    {% include debug/panel.js %}
+    {% include debug/water-title.js %}
+    {% include debug/tools.js %}
+  }
+</script>
+{%- endif %}

@@ -92,11 +92,4 @@
     card.classList.toggle('is-offscreen', !entry.isIntersecting);
     playVideos();
   }, { threshold: 0.4 }).observe(card);
-
-  // Live controls, only with ?debug in the address
-  if (new URLSearchParams(window.location.search).has('debug')) {
-    const script = document.createElement('script');
-    script.src = '/js/tools-debug.js';
-    document.body.append(script);
-  }
 })();

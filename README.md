@@ -15,9 +15,17 @@ Layout uses a local copy of [Scaffold CSS](https://github.com/naher94/scaffoldcs
 
 ## Header title
 
-The water effect is set at the top of `js/water-title.js`. Add `?debug` to the address to try settings live, then use "Copy settings" to paste them there. For a new year, change the words in `_includes/header.html`.
+The water effect is set at the top of `js/water-title.js`. For a new year, change the words in `_includes/header.html`.
 
-The Tools carousel in the website section has two animations, slide and wipe. `?debug` also adds a panel to compare them and change the timing. The slides are in `_data/tools.yml`.
+## Tools carousel
+
+The slides are in `_data/tools.yml`. There are two animations, slide and wipe, set by `data-animation` in `_includes/tools.html`. The timing is at the top of `_sass/tools.scss`.
+
+## Debug mode
+
+On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title and the Tools carousel. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
+
+Debug mode never goes live. GitHub Pages builds with `JEKYLL_ENV=production`, which leaves it out. If you ever upload a build made on your own machine, make it with `JEKYLL_ENV=production bundle exec jekyll build`.
 
 ## Adding content
 
