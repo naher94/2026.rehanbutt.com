@@ -114,12 +114,15 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 .tools-controls{
   position: absolute;
   bottom: 2.5rem;
+  right: 2.5rem;
   left: 40.7%; // lines up with the media
   gap: 0.5rem;
+  pointer-events: none; // so the space between the dots and pause can still be swiped
   &[hidden]{
     display: none;
   }
   @include breakpoint(md, down){
+    right: 1.5rem;
     bottom: 1.875rem;
     left: 1.5rem;
   }
@@ -132,6 +135,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
     border: 0;
     color: var(--tool-accent);
     background: none;
+    pointer-events: auto;
     cursor: pointer;
     // A bigger area to tap than the dot itself
     &::after{
@@ -171,7 +175,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
   }
   .tools-pause{
     width: var(--dot);
-    margin-inline-start: 0.5rem;
+    margin-inline-start: auto;
     svg{
       display: block;
       width: 100%;
@@ -202,11 +206,6 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
   }
   .tools.is-paused, .tools.is-offscreen, .tools:has(:focus-visible){
     .tools-dot span{
-      animation-play-state: paused;
-    }
-  }
-  @media (hover: hover){
-    .tools:hover .tools-dot span{
       animation-play-state: paused;
     }
   }
