@@ -47,6 +47,7 @@
           </div>
         </div>
       </div>
+      {%- include tools.html -%}
       <div class="footer scaffold-flex">
         {%- assign stats-list = site.web-stats | sort: "sort-order" -%}
         {%- for stat in stats-list -%}

@@ -1,0 +1,30 @@
+# Slides in the Tools carousel, in order. See _includes/tools.html
+#
+# id:    names the icon, img/website/tools/<id>-icon.svg
+# color: tints the card, icon and dots
+# media: an image, .mp4 or .webm in img/website/tools/, ideally 1840 x 1168.
+#        Its right edge runs off the card.
+# alt:   describes the media
+
+# TODO: the blurbs are a first draft, and the media are stand-ins
+
+- name: Screenshot Atlas
+  id: screenshot
+  color: "#681ea9"
+  blurb: I built a tool that photographs every page of my site at phone, tablet and desktop sizes. I can flip between versions and pin a note right where something looks off.
+  media: placeholder.svg
+  alt: ""
+
+- name: Color Atlas
+  id: color
+  color: "#1ea937"
+  blurb: This one finds every color on my site, sizes each by how often it gets used, and traces it back to the line of code it came from.
+  media: placeholder.svg
+  alt: ""
+
+- name: Type Atlas
+  id: type
+  color: "#a91e1e"
+  blurb: This one lays out every text style on my site at its true size, so I can spot the near duplicates and fold them into the design system.
+  media: placeholder.svg
+  alt: ""

@@ -1,0 +1,30 @@
+{%- comment -%} The slides come from _data/tools.yml. js/tools.js moves them along. {%- endcomment -%}
+<div class="tools" role="group" aria-roledescription="carousel" aria-label="Tools I built" style="--tool-color: {{ site.data.tools.first.color }}">
+  <ul class="tools-track scaffold-flex scaffold-flex-nowrap" tabindex="0" aria-label="Tools">
+    {%- for tool in site.data.tools %}
+    {%- assign type = tool.media | split: "." | last %}
+    <li class="tool" data-color="{{ tool.color }}" style="--tool-color: {{ tool.color }}">
+      <div class="tool-copy">
+        <img class="tool-icon" src="/img/website/tools/{{ tool.id }}-icon.svg" alt="">
+        <h3 class="visually-hidden">{{ tool.name }}</h3>
+        <p>{{ tool.blurb }}</p>
+      </div>
+      <div class="tool-media">
+        {%- if type == "mp4" or type == "webm" %}
+        <video src="/img/website/tools/{{ tool.media }}" aria-label="{{ tool.alt }}" muted loop playsinline preload="metadata"></video>
+        {%- else %}
+        <img src="/img/website/tools/{{ tool.media }}" alt="{{ tool.alt }}" loading="lazy">
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  <div class="tools-controls scaffold-flex scaffold-flex-nowrap scaffold-items-center" hidden>
+    {%- for tool in site.data.tools %}
+    <button class="tools-dot" type="button" aria-label="{{ tool.name }}"{% if forloop.first %} aria-current="true"{% endif %}><span></span></button>
+    {%- endfor %}
+    <button class="tools-pause" type="button" aria-label="Pause">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M4 2h4v16H4zM12 2h4v16h-4z"/><path class="play" d="M4 2l14 8-14 8z"/></svg>
+    </button>
+  </div>
+</div>

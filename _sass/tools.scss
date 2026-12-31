@@ -1,0 +1,204 @@
+// The Tools carousel in the website section. The card and dots stay put while the
+// slides, each with its own color, move past. Swiping by hand is native scroll
+// snapping, and the timer is the active dot's fill animation, so the time per slide
+// is set here. The speed of the automatic swipe is set in js/tools.js.
+$tool-seconds: 6s;
+
+.tools, .tool{
+  --tool-tint: color-mix(in srgb, var(--tool-color) 20%, #{semantic-color(page-bg)});
+  background-color: var(--tool-tint);
+  @media (prefers-color-scheme: dark){
+    --tool-tint: color-mix(in srgb, var(--tool-color) 35%, #{semantic-color(page-bg)});
+  }
+}
+
+.tools{
+  --tool-accent: var(--tool-color);
+  --dot: 1.25rem;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-block-end: calc(var(--content-padding) * 2);
+  overflow: hidden;
+  border-radius: 2.5rem;
+  @media (prefers-color-scheme: dark){
+    --tool-accent: color-mix(in srgb, var(--tool-color) 45%, #{$pure-white});
+  }
+  @include breakpoint(md, down){
+    border-radius: 1.5rem;
+  }
+}
+
+.tools-track{
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar{
+    display: none;
+  }
+  &:focus-visible{
+    outline: 2px solid currentColor;
+    outline-offset: -0.5rem;
+    border-radius: 2rem;
+  }
+}
+
+.tool{
+  display: flex;
+  flex: 0 0 100%;
+  gap: 5.8%;
+  margin: 0;
+  padding: 8.26% 0 unquote('max(8.26%, 6.25rem)') 8.26%; // leaves room for the dots
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  .tool-copy{
+    flex: 0 0 29.4%;
+    p{
+      font-family: $syne;
+      font-weight: $syne-bold;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      text-wrap: pretty;
+    }
+  }
+  .tool-icon{
+    display: block;
+    width: 62%;
+    max-width: 12.5625rem;
+    margin-block-end: 2.5rem;
+    border-radius: 25%;
+    background-color: var(--tool-color);
+  }
+  // Wider than the space left, so the right edge runs off the card
+  .tool-media{
+    flex: 0 0 83%;
+    aspect-ratio: 920 / 584;
+    overflow: hidden;
+    border-radius: $tile-radius-medium;
+    img, video{
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: left top;
+    }
+  }
+  @include breakpoint(md, down){
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem 0 5rem 1.5rem;
+    .tool-copy{
+      flex: 1 0 auto;
+      padding-inline-end: 1.5rem;
+    }
+    .tool-icon{
+      width: 6rem;
+      margin-block-end: 1.5rem;
+    }
+    .tool-media{
+      flex: none;
+      width: 130%;
+    }
+  }
+}
+
+.tools-controls{
+  position: absolute;
+  bottom: 2.5rem;
+  left: 40.7%; // lines up with the media
+  gap: 0.625rem;
+  &[hidden]{
+    display: none;
+  }
+  @include breakpoint(md, down){
+    bottom: 1.875rem;
+    left: 1.5rem;
+  }
+  button{
+    position: relative;
+    flex: none;
+    height: var(--dot);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--tool-accent);
+    background: none;
+    cursor: pointer;
+    // A bigger area to tap than the dot itself
+    &::after{
+      content: '';
+      position: absolute;
+      inset: -0.75rem -0.3125rem;
+    }
+    &:focus-visible{
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+  }
+  .tools-dot{
+    width: var(--dot);
+    border-radius: $pill-radius;
+    background-color: currentColor;
+    transition: width 0.4s ease-in-out, background-color 0.4s ease-in-out;
+    &[aria-current]{
+      width: 9.6875rem;
+      background-color: color-mix(in srgb, currentColor 25%, transparent);
+      span{
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background-color: currentColor;
+      }
+    }
+  }
+  .tools-pause{
+    width: var(--dot);
+    margin-inline-start: 0.625rem;
+    svg{
+      display: block;
+      width: 100%;
+      fill: currentColor;
+    }
+    .play{
+      display: none;
+    }
+  }
+}
+
+@keyframes tools-timer{
+  from{ width: var(--dot); }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .tools-dot[aria-current] span{
+    animation: tools-timer $tool-seconds linear;
+  }
+  .tools.is-paused, .tools.is-offscreen, .tools:has(:focus-visible){
+    .tools-dot span{
+      animation-play-state: paused;
+    }
+  }
+  @media (hover: hover){
+    .tools:hover .tools-dot span{
+      animation-play-state: paused;
+    }
+  }
+}
+.tools.is-paused .tools-pause{
+  .play{ display: block; }
+  .pause{ display: none; }
+}
+// Nothing plays by itself with reduced motion, so there's nothing to pause
+@media (prefers-reduced-motion: reduce){
+  .tools-controls .tools-pause{
+    display: none;
+  }
+}
