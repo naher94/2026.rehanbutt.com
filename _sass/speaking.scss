@@ -2,6 +2,9 @@
 //
 // Everything is placed with the numbers from the design, which is 390 wide on phones
 // and 1440 wide from md up. --u is one of those units, so the whole picture scales together.
+//
+// ScaffoldCSS centers the picture and stacks and centers the text (see the classes in
+// speaking.html). The spots overlap and sit off any grid, so they are placed by hand here.
 
 @function u($number){
   @return calc(#{$number} * var(--u));
@@ -32,9 +35,6 @@
     font-family: inherit;
     font-weight: inherit;
   }
-  h3 > span, h4 > span{
-    display: block;
-  }
   h3, h4, .talk-count, .all-talks{
     font-family: $caveat-brush;
     font-weight: $caveat-brush-regular;
@@ -47,20 +47,21 @@
 }
 
 .spot-stage{
-  --u: calc(min(100cqi, 546px) / 390);
+  --scaffold-container-width: 546px;
+  --scaffold-container-padding: 0;
+  --scaffold-container-padding-sm: 0;
+  --u: calc(min(100cqi, var(--scaffold-container-width)) / 390);
   --title-extra: 0;
   position: relative;
-  width: u(390);
   height: u(1992);
-  margin-inline: auto;
   color: var(--spot-text);
   > *{
     position: absolute;
   }
   @include breakpoint(md){
-    --u: calc(min(100cqi, 1440px) / 1440);
+    --scaffold-container-width: 1440px;
+    --u: calc(min(100cqi, var(--scaffold-container-width)) / 1440);
     --title-extra: 130; // room for the description, which stops shrinking on tablets
-    width: u(1440);
     height: calc((1590 + var(--title-extra)) * var(--u));
   }
   @include breakpoint(lg){
@@ -171,8 +172,6 @@
 .talk-count{
   @include place(20, 862, 233, 109.5);
   isolation: isolate;
-  display: grid;
-  place-content: center;
   font-size: u(34);
   @include breakpoint(md){
     @include place(412, 880, 265, 124.6);
@@ -243,8 +242,6 @@
 .all-talks{
   @include place(57, 1842, 276, 114);
   isolation: isolate;
-  display: grid;
-  place-content: center;
   color: var(--spot-text);
   font-size: max(1.125rem, #{u(31)});
   transition: scale 0.3s var(--spring), rotate 0.3s var(--spring);
