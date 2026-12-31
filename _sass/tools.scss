@@ -1,8 +1,9 @@
 // The Tools carousel in the website section. The card and dots stay put while the
 // slides, each with its own color, move past. Swiping by hand is native scroll
-// snapping, and the timer is the active dot's fill animation, so the time per slide
-// is set here. The speed of the automatic swipe is set in js/tools.js.
+// snapping, and the timer is the active dot's fill animation. The time per slide
+// and the length of the automatic swipe are both set here.
 $tool-seconds: 6s;
+$swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 
 .tools, .tool{
   --tool-tint: color-mix(in srgb, var(--tool-color) 20%, #{semantic-color(page-bg)});
@@ -13,6 +14,7 @@ $tool-seconds: 6s;
 }
 
 .tools{
+  --swipe: #{$swipe};
   --tool-accent: var(--tool-color);
   --dot: 1.25rem;
   position: relative;
@@ -141,12 +143,20 @@ $tool-seconds: 6s;
       outline: 2px solid currentColor;
       outline-offset: 3px;
     }
+    // Everything you can click grows a little, so not the current slide's pill
+    &:not([aria-current]):focus-visible{
+      scale: 1.2;
+    }
+    @media (hover: hover){
+      &:not([aria-current]):hover{
+        scale: 1.2;
+      }
+    }
   }
   .tools-dot{
     width: var(--dot);
     border-radius: $pill-radius;
     background-color: currentColor;
-    transition: width 0.4s ease-in-out, background-color 0.4s ease-in-out;
     &[aria-current]{
       width: 9.6875rem;
       background-color: color-mix(in srgb, currentColor 25%, transparent);
@@ -179,7 +189,16 @@ $tool-seconds: 6s;
 
 @media (prefers-reduced-motion: no-preference){
   .tools-dot[aria-current] span{
-    animation: tools-timer $tool-seconds linear;
+    // Waits for the swipe to finish before counting
+    animation: tools-timer $tool-seconds linear $swipe backwards;
+  }
+  .tools-controls button{
+    transition: width 0.4s ease-in-out, color 0.4s ease-in-out, scale 0.2s ease-in-out;
+  }
+  // The same length and curve as the swipe, so the dots move with it
+  .tools.is-swiping .tools-controls button{
+    transition-duration: $swipe, $swipe, 0.2s;
+    transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
   .tools.is-paused, .tools.is-offscreen, .tools:has(:focus-visible){
     .tools-dot span{

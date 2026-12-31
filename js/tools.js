@@ -1,8 +1,6 @@
 // The Tools carousel. CSS does the swiping, the motion and the timer (see _sass/tools.scss).
 // This moves to the next slide when the timer ends, and keeps the dots in step.
 (function () {
-  const SWIPE = 1400; // milliseconds. The browser's own smooth scroll has no speed setting.
-
   const card = document.querySelector('.tools');
   if (!card) return;
   const track = card.querySelector('.tools-track');
@@ -11,6 +9,8 @@
   const dots = [...controls.querySelectorAll('.tools-dot')];
   const pause = controls.querySelector('.tools-pause');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // The browser's own smooth scroll has no speed setting, so the timed swipe is done here
+  const swipe = parseFloat(getComputedStyle(card).getPropertyValue('--swipe'));
   let active = 0;
   let frame = 0;
 
@@ -21,10 +21,19 @@
   track.append(copy);
   controls.hidden = false;
 
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    dots.forEach((dot, n) => n === active ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
+    card.style.setProperty('--tool-color', slides[active].dataset.color);
+    playVideos();
+  }
+
   function stop() {
     cancelAnimationFrame(frame);
     frame = 0;
     track.style.scrollSnapType = '';
+    card.classList.remove('is-swiping');
   }
 
   // From the copy back to the real first slide, which looks the same
@@ -37,8 +46,10 @@
     const from = track.scrollLeft / track.clientWidth;
     const start = performance.now();
     track.style.scrollSnapType = 'none';
+    card.classList.add('is-swiping');
+    setActive(i % slides.length);
     (function step() {
-      const t = still.matches ? 1 : Math.min((performance.now() - start) / SWIPE, 1);
+      const t = still.matches ? 1 : Math.min((performance.now() - start) / swipe, 1);
       const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
       track.scrollLeft = (from + (i - from) * eased) * track.clientWidth;
       if (t < 1) frame = requestAnimationFrame(step);
@@ -62,14 +73,9 @@
   }
 
   track.addEventListener('scroll', () => {
-    const position = track.scrollLeft / track.clientWidth;
-    if (!frame) rewind();
-    const next = Math.round(position) % slides.length;
-    if (next === active) return;
-    active = next;
-    dots.forEach((dot, i) => i === active ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
-    card.style.setProperty('--tool-color', slides[active].dataset.color);
-    playVideos();
+    if (frame) return;
+    rewind();
+    setActive(Math.round(track.scrollLeft / track.clientWidth) % slides.length);
   }, { passive: true });
 
   controls.addEventListener('animationend', () => goTo(active + 1));
