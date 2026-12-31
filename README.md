@@ -17,6 +17,8 @@ Layout uses a local copy of [Scaffold CSS](https://github.com/naher94/scaffoldcs
 
 The water effect is set at the top of `js/water-title.js`. Add `?debug` to the address to try settings live, then use "Copy settings" to paste them there. For a new year, change the words in `_includes/header.html`.
 
+The Tools carousel in the website section has two animations, slide and wipe. `?debug` also adds a panel to compare them and change the timing. The slides are in `_data/tools.yml`.
+
 ## Adding content
 
 1. Replace the `TODO`s and placeholder images in `_includes/<section>.html`, and the sample entries in its collection folder.

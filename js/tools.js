@@ -10,7 +10,7 @@
   const pause = controls.querySelector('.tools-pause');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   // The browser's own smooth scroll has no speed setting, so the timed swipe is done here
-  const swipe = parseFloat(getComputedStyle(card).getPropertyValue('--swipe'));
+  const swipeTime = () => parseFloat(getComputedStyle(card).getPropertyValue('--swipe'));
   let active = 0;
   let frame = 0;
 
@@ -18,6 +18,7 @@
   const copy = slides[0].cloneNode(true);
   copy.inert = true;
   copy.setAttribute('aria-hidden', 'true');
+  copy.style.setProperty('--i', slides.length);
   track.append(copy);
   controls.hidden = false;
 
@@ -45,6 +46,7 @@
     stop();
     const from = track.scrollLeft / track.clientWidth;
     const start = performance.now();
+    const swipe = swipeTime();
     track.style.scrollSnapType = 'none';
     card.classList.add('is-swiping');
     setActive(i % slides.length);
@@ -52,6 +54,7 @@
       const t = still.matches ? 1 : Math.min((performance.now() - start) / swipe, 1);
       const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
       track.scrollLeft = (from + (i - from) * eased) * track.clientWidth;
+      track.style.setProperty('--position', track.scrollLeft); // for the wipe
       if (t < 1) frame = requestAnimationFrame(step);
       else {
         stop();
@@ -89,4 +92,11 @@
     card.classList.toggle('is-offscreen', !entry.isIntersecting);
     playVideos();
   }, { threshold: 0.4 }).observe(card);
+
+  // Live controls, only with ?debug in the address
+  if (new URLSearchParams(window.location.search).has('debug')) {
+    const script = document.createElement('script');
+    script.src = '/js/tools-debug.js';
+    document.body.append(script);
+  }
 })();

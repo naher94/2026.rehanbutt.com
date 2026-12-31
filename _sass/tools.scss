@@ -2,7 +2,7 @@
 // slides, each with its own color, move past. Swiping by hand is native scroll
 // snapping, and the timer is the active dot's fill animation. The time per slide
 // and the length of the automatic swipe are both set here.
-$tool-seconds: 6s;
+$tool-time: 6s;
 $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 
 .tools, .tool{
@@ -14,6 +14,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 }
 
 .tools{
+  --tool-time: #{$tool-time};
   --swipe: #{$swipe};
   --tool-accent: var(--tool-color);
   --dot: 1rem;
@@ -53,12 +54,21 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 .tool{
   display: flex;
   flex: 0 0 100%;
-  gap: 5.8%;
   margin: 0;
-  padding: 8.26% 0 unquote('max(8.26%, 6.25rem)') 8.26%; // leaves room for the dots
   overflow: hidden;
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  .tool-content{
+    display: flex;
+    flex: 0 0 100%;
+    gap: 5.8%;
+    padding: 8.26% 0 unquote('max(8.26%, 6.25rem)') 8.26%; // leaves room for the dots
+    @include breakpoint(md, down){
+      flex-direction: column;
+      gap: 2rem;
+      padding: 1.5rem 0 5rem 1.5rem;
+    }
+  }
   .tool-copy{
     flex: 0 0 29.4%;
     p{
@@ -93,9 +103,6 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
     }
   }
   @include breakpoint(md, down){
-    flex-direction: column;
-    gap: 2rem;
-    padding: 1.5rem 0 5rem 1.5rem;
     .tool-copy{
       flex: 1 0 auto;
       padding-inline-end: 1.5rem;
@@ -187,6 +194,30 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
   }
 }
 
+// The wipe: the slides still move, but their content shifts back by the same amount.
+// It looks still, and each slide's edge covers or uncovers it.
+.tools[data-animation="wipe"]{
+  // Swiped by hand, tied to the scrolling. Browsers without this slide instead.
+  @supports (animation-timeline: view()){
+    .tool{
+      view-timeline: --tool inline;
+    }
+    .tool-content{
+      animation: tool-wipe linear both;
+      animation-timeline: --tool;
+    }
+  }
+  // Swiped by the timer or a dot, tied to the position js/tools.js sets
+  &.is-swiping .tool-content{
+    animation: none;
+    translate: calc(var(--position) * 1px - var(--i) * 100%);
+  }
+}
+@keyframes tool-wipe{
+  from{ translate: -100%; }
+  to{ translate: 100%; }
+}
+
 @keyframes tools-timer{
   from{ width: var(--dot); }
 }
@@ -194,14 +225,14 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 @media (prefers-reduced-motion: no-preference){
   .tools-dot[aria-current] span{
     // Waits for the swipe to finish before counting
-    animation: tools-timer $tool-seconds linear $swipe backwards;
+    animation: tools-timer var(--tool-time) linear var(--swipe) backwards;
   }
   .tools-controls button{
     transition: width 0.4s ease-in-out, color 0.4s ease-in-out, scale 0.2s ease-in-out;
   }
   // The same length and curve as the swipe, so the dots move with it
   .tools.is-swiping .tools-controls button{
-    transition-duration: $swipe, $swipe, 0.2s;
+    transition-duration: var(--swipe), var(--swipe), 0.2s;
     transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
   .tools.is-paused, .tools.is-offscreen, .tools:has(:focus-visible){

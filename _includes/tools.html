@@ -1,20 +1,24 @@
-{%- comment -%} The slides come from _data/tools.yml. js/tools.js moves them along. {%- endcomment -%}
-<div class="tools" role="group" aria-roledescription="carousel" aria-label="Tools I built" style="--tool-color: {{ site.data.tools.first.color }}">
+{%- comment -%} The slides come from _data/tools.yml. js/tools.js moves them along.
+  data-animation is "slide" (the content moves with the color) or "wipe" (the content stays
+  put and the color passes over it). Add ?debug to the address to compare them. {%- endcomment -%}
+<div class="tools" data-animation="slide" role="group" aria-roledescription="carousel" aria-label="Tools I built" style="--tool-color: {{ site.data.tools.first.color }}">
   <ul class="tools-track scaffold-flex scaffold-flex-nowrap" tabindex="0" aria-label="Tools">
     {%- for tool in site.data.tools %}
     {%- assign type = tool.media | split: "." | last %}
-    <li class="tool" data-color="{{ tool.color }}" style="--tool-color: {{ tool.color }}">
-      <div class="tool-copy">
-        <img class="tool-icon" src="/img/website/tools/{{ tool.id }}-icon.svg" alt="">
-        <h3 class="visually-hidden">{{ tool.name }}</h3>
-        <p>{{ tool.blurb }}</p>
-      </div>
-      <div class="tool-media">
-        {%- if type == "mp4" or type == "webm" %}
-        <video src="/img/website/tools/{{ tool.media }}" aria-label="{{ tool.alt }}" muted loop playsinline preload="metadata"></video>
-        {%- else %}
-        <img src="/img/website/tools/{{ tool.media }}" alt="{{ tool.alt }}" loading="lazy">
-        {%- endif %}
+    <li class="tool" data-color="{{ tool.color }}" style="--tool-color: {{ tool.color }}; --i: {{ forloop.index0 }}">
+      <div class="tool-content">
+        <div class="tool-copy">
+          <img class="tool-icon" src="/img/website/tools/{{ tool.id }}-icon.svg" alt="">
+          <h3 class="visually-hidden">{{ tool.name }}</h3>
+          <p>{{ tool.blurb }}</p>
+        </div>
+        <div class="tool-media">
+          {%- if type == "mp4" or type == "webm" %}
+          <video src="/img/website/tools/{{ tool.media }}" aria-label="{{ tool.alt }}" muted loop playsinline preload="metadata"></video>
+          {%- else %}
+          <img src="/img/website/tools/{{ tool.media }}" alt="{{ tool.alt }}" loading="lazy">
+          {%- endif %}
+        </div>
       </div>
     </li>
     {%- endfor %}
