@@ -16,7 +16,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 .tools{
   --swipe: #{$swipe};
   --tool-accent: var(--tool-color);
-  --dot: 1.25rem;
+  --dot: 1rem;
   position: relative;
   z-index: 2;
   width: 100%;
@@ -115,7 +115,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
   position: absolute;
   bottom: 2.5rem;
   left: 40.7%; // lines up with the media
-  gap: 0.625rem;
+  gap: 0.5rem;
   &[hidden]{
     display: none;
   }
@@ -137,7 +137,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
     &::after{
       content: '';
       position: absolute;
-      inset: -0.75rem -0.3125rem;
+      inset: -0.875rem -0.25rem;
     }
     &:focus-visible{
       outline: 2px solid currentColor;
@@ -158,7 +158,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
     border-radius: $pill-radius;
     background-color: currentColor;
     &[aria-current]{
-      width: 9.6875rem;
+      width: 7.75rem;
       background-color: color-mix(in srgb, currentColor 25%, transparent);
       span{
         display: block;
@@ -171,7 +171,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
   }
   .tools-pause{
     width: var(--dot);
-    margin-inline-start: 0.625rem;
+    margin-inline-start: 0.5rem;
     svg{
       display: block;
       width: 100%;
