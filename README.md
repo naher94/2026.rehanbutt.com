@@ -25,7 +25,17 @@ The slides are in `_data/tools.yml`. There are two animations, slide and wipe, s
 
 On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title and the Tools carousel. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
 
-Debug mode never goes live. GitHub Pages builds with `JEKYLL_ENV=production`, which leaves it out. If you ever upload a build made on your own machine, make it with `JEKYLL_ENV=production bundle exec jekyll build`.
+### Keeping it off the live site
+
+- **Left out of live builds.** GitHub Pages builds in `production` mode, and the panel is only added in `development` mode, which the local server uses. Adding `?debug` to the live address does nothing.
+- **No leftover files.** The debug code is in `_includes/debug/`, which Jekyll never copies to the site.
+- **One exception.** A build made on your own machine includes the panel by default. If you ever upload one yourself, make it with:
+
+  ```bash
+  JEKYLL_ENV=production bundle exec jekyll build
+  ```
+
+To remove debug mode for good, delete `_includes/debug/` and the block at the end of `_includes/foot.html`.
 
 ## Adding content
 
