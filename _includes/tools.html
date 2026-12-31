@@ -1,7 +1,7 @@
 {%- comment -%} The slides come from _data/tools.yml. js/tools.js moves them along.
   data-animation is "slide" (the content moves with the color) or "wipe" (the content stays
   put and the color passes over it). Add ?debug to the address to compare them. {%- endcomment -%}
-<div class="tools" data-animation="slide" role="group" aria-roledescription="carousel" aria-label="Tools I built" style="--tool-color: {{ site.data.tools.first.color }}">
+<div class="tools" data-animation="wipe" role="group" aria-roledescription="carousel" aria-label="Tools I built" style="--tool-color: {{ site.data.tools.first.color }}">
   <ul class="tools-track scaffold-flex scaffold-flex-nowrap" tabindex="0" aria-label="Tools">
     {%- for tool in site.data.tools %}
     {%- assign type = tool.media | split: "." | last %}
