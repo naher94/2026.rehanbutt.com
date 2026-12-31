@@ -1,0 +1,52 @@
+# Video tiles in the website section, in order. See _includes/web-tile.html
+#
+# name:   says what the video shows, for screen readers ("Play home page video")
+# icon:   a file in img/website/icons/, without .svg
+# size:   large (two to a row) or small (three to a row)
+# layout: where the video sits. side fills the height and the right side,
+#         corner starts below the icon. Both run off the edge of the tile.
+# color:  tints the tile
+# video:  an .mp4 or .webm in img/website/. It loops and plays muted.
+# poster: the still shown before it plays, in img/website/
+
+# TODO: the videos and colors are stand-ins, and so are the names and icons of the small tiles
+
+- name: home page
+  icon: house
+  size: large
+  layout: side
+  color: "#681ea9"
+  video: placeholder.mp4
+  poster: placeholder.jpg
+
+- name: about page
+  icon: at
+  size: large
+  layout: corner
+  color: "#681ea9"
+  video: placeholder.mp4
+  poster: placeholder.jpg
+
+- name: first motion
+  icon: house
+  size: small
+  layout: corner
+  color: "#681ea9"
+  video: placeholder.mp4
+  poster: placeholder.jpg
+
+- name: second motion
+  icon: house
+  size: small
+  layout: corner
+  color: "#681ea9"
+  video: placeholder.mp4
+  poster: placeholder.jpg
+
+- name: third motion
+  icon: house
+  size: small
+  layout: corner
+  color: "#681ea9"
+  video: placeholder.mp4
+  poster: placeholder.jpg

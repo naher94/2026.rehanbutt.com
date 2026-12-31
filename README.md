@@ -17,6 +17,10 @@ Layout uses a local copy of [Scaffold CSS](https://github.com/naher94/scaffoldcs
 
 The water effect is set at the top of `js/water-title.js`. For a new year, change the words in `_includes/header.html`.
 
+## Website section
+
+The video tiles are in `_data/web_tiles.yml`, and their videos go in `img/website/`. The stats are in `_web-stats`, where `shape` is `square`, `wide` or `tall`. In the paragraph, `rebus.html` puts a picture from `img/website/icons/` in front of a word.
+
 ## Tools carousel
 
 The slides are in `_data/tools.yml`. There are two animations, slide and wipe, set by `data-animation` in `_includes/tools.html`. The timing is at the top of `_sass/tools.scss`.
@@ -43,4 +47,4 @@ To remove debug mode for good, delete `_includes/debug/` and the block at the en
 2. Set `show: true` for the section in `_data/sections.yml`. The same file sets the order of the page.
 3. Link to the section from the header paragraph in `_includes/header.html`, using `section-link.html`. Shapes for those links go in `img/header/shapes/`.
 
-Find what's left with `grep -rn -e TODO -e placeholder.svg _includes _songs _fave-things _skills _web-stats _sass/travel.scss`.
+Find what's left with `grep -rn -e TODO -e placeholder _data _includes _songs _fave-things _skills _web-stats _sass/travel.scss`.

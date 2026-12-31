@@ -1,0 +1,12 @@
+{%- comment -%} One video tile. The tiles are in _data/web_tiles.yml. js/website.js shows the play button. {%- endcomment -%}
+{%- assign tile = include.tile -%}
+{%- capture icon %}img/website/icons/{{ tile.icon }}.svg{% endcapture -%}
+<div class="web-tile video-tile is-{{ tile.layout }} scaffold-grid-span-full sm:scaffold-grid-span-{% if tile.size == "large" %}half{% else %}third{% endif %}" style="--tile-color: {{ tile.color }}">
+  <span class="tile-icon">{% include_relative {{ icon }} %}</span>
+  <video src="/img/website/{{ tile.video }}" poster="/img/website/{{ tile.poster }}" muted loop playsinline preload="none" aria-label="{{ tile.name }}"></video>
+  <button class="play-button" type="button" hidden>
+    <span class="play">{% include_relative img/website/icons/play.svg %}play</span>
+    <span class="pause">{% include_relative img/website/icons/pause.svg %}pause</span>
+    <span class="visually-hidden">{{ tile.name }} video</span>
+  </button>
+</div>

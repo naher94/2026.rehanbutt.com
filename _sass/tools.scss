@@ -6,11 +6,7 @@ $tool-time: 6s;
 $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
 
 .tools, .tool{
-  --tool-tint: color-mix(in srgb, var(--tool-color) 20%, #{semantic-color(page-bg)});
-  background-color: var(--tool-tint);
-  @media (prefers-color-scheme: dark){
-    --tool-tint: color-mix(in srgb, var(--tool-color) 35%, #{semantic-color(page-bg)});
-  }
+  @include tile-tint(var(--tool-color)); // in _sass/website.scss
 }
 
 .tools{
@@ -19,9 +15,7 @@ $swipe: 1400ms; // js/tools.js reads this, so keep it in ms
   --tool-accent: var(--tool-color);
   --dot: 1rem;
   position: relative;
-  z-index: 2;
   width: 100%;
-  margin-block-end: calc(var(--content-padding) * 2);
   overflow: hidden;
   border-radius: 2.5rem;
   @media (prefers-color-scheme: dark){

@@ -1,63 +1,31 @@
-<section class="website" id="website" aria-label="Website Update Section">
+<section class="website" id="website" aria-labelledby="website-title">
   <div class="scaffold-container">
-    <div class="grid-content scaffold-flex">
-      <!-- Stats as of Dec 31st -->
-      <div class="header">
-        <div class="content scaffold-flex scaffold-justify-between">
-          <div>
-            {%- include external-link.html link="https://rehanbutt.com/" content="rehanbutt.com" css-class="" -%}
-          </div>
-          <div>TODO version</div>
+    <h2 id="website-title">Web</h2>
+    <p class="intro">This year my site had many changes. The {% include rebus.html icon="house" text="home page" %} got overhauled, the {% include rebus.html icon="at" text="about page" %} got lovely refinements. More {% include rebus.html icon="egg" text="easter eggs" %} were hidden for all to enjoy and motion played a large part this year. My site’s design system was formalized and alignment to the system happened! Through that process several {% include rebus.html icon="screwdriver-wrench" text="tools" %} were built to help in the process.</p>
+    <div class="web-tiles scaffold-grid scaffold-gap-lg">
+      {%- for tile in site.data.web_tiles %}
+      {% include web-tile.html tile=tile %}
+      {%- endfor %}
+      {% include tools.html %}
+      {%- comment -%} The stats are in _web-stats. Each one's shape sets its size. {%- endcomment %}
+      <div class="web-stats scaffold-grid scaffold-gap-lg scaffold-grid-span-full">
+        {%- assign stats = site.web-stats | sort: "sort-order" %}
+        {%- for stat in stats %}
+        {%- case stat.shape %}
+        {%- when "wide" %}{% assign span = "scaffold-grid-span-full sm:scaffold-grid-span-two-thirds" %}
+        {%- when "tall" %}{% assign span = "scaffold-grid-span-full sm:scaffold-grid-span-third" %}
+        {%- else %}{% assign span = "scaffold-grid-span-half sm:scaffold-grid-span-third" %}
+        {%- endcase %}
+        <div class="web-tile stat-tile is-{{ stat.shape }} {{ span }}">
+          <p class="stat-title">{{ stat.stat-title }}</p>
+          <p class="stat-name">{{ stat.stat-name }}</p>
+          {{ stat.content }}
         </div>
+        {%- endfor %}
       </div>
-      <div class="main-content scaffold-flex scaffold-justify-between">
-        <div class="copy">
-          <h2>Web Updates</h2>
-          <p class="description">TODO: web updates</p>
-        </div>
-        <div class="callouts scaffold-flex scaffold-items-start">
-          <div class="feature-container scaffold-flex scaffold-items-center">
-            <div class="icon">
-              {%- include_relative img/website/podium.svg -%}
-            </div>
-            <p>TODO: highlight</p>
-          </div>
-          <div class="connector-wrapper scaffold-flex scaffold-justify-center">
-            <div class="connector"></div>
-          </div>
-          <div class="feature-container scaffold-flex scaffold-items-center">
-            <div class="icon">
-              {%- include_relative img/website/ferris-wheel.svg -%}
-            </div>
-            <p>TODO: highlight</p>
-          </div>
-          <div class="connector-wrapper scaffold-flex scaffold-justify-center">
-            <div class="connector"></div>
-          </div>
-          <div class="feature-container scaffold-flex scaffold-items-center">
-            <div class="icon">
-              {%- include_relative img/website/code-pull-request.svg -%}
-            </div>
-            <p>TODO: highlight</p>
-          </div>
-        </div>
-      </div>
-      {%- include tools.html -%}
-      <div class="footer scaffold-flex">
-        {%- assign stats-list = site.web-stats | sort: "sort-order" -%}
-        {%- for stat in stats-list -%}
-        <details id="details" class="stat-card">
-          <summary class="scaffold-flex scaffold-justify-between">
-            <div class="stat-header">
-              <p class="stat-title">{{stat.stat-title}}</p>
-              <p class="stat-name">{{stat.stat-name}}</p>
-            </div>
-          </summary>
-          <div class="detail-body">
-            {{stat.content}}
-          </div>
-        </details>
-        {%- endfor -%}
+      <div class="web-tile version-tile scaffold-grid-span-full scaffold-flex scaffold-items-center scaffold-justify-between">
+        <p><span>v10</span> <span>Jackfruit</span></p>
+        {% include external-link.html link="https://rehanbutt.com/" content="rehanbutt.com" css-class="site-link" %}
       </div>
     </div>
   </div>

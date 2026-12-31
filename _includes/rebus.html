@@ -1,0 +1,11 @@
+{%- comment -%}
+  Words with a small picture in front, like a rebus.
+
+  icon: a file in img/website/icons/, without .svg
+  text: the words
+
+  The first word is kept with the picture, so a line never ends on the picture.
+{%- endcomment -%}
+{%- capture icon %}img/website/icons/{{ include.icon }}.svg{% endcapture -%}
+{%- assign words = include.text | split: " " -%}
+<span class="rebus rebus-{{ include.icon }}"><span class="rebus-start"><span class="rebus-icon">{% include_relative {{ icon }} %}</span>{{ words | first }}</span>{% for word in words offset: 1 %} {{ word }}{% endfor %}</span>
