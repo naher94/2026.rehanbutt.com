@@ -30,5 +30,5 @@ stats:
     label: busiest day, 4 films
   - number: "Mission: Impossible\u00a0– The Final Reckoning" # TODO: check how this long title looks on phones
     label: first watched
-  - number: 00 days # TODO
+  - number: 27 days
     label: biggest watch gap
