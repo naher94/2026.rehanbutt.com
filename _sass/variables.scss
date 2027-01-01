@@ -320,7 +320,13 @@ $syne-regular: 400;
 $syne-bold: 700;
 $syne-extrabold: 800;
 
-// Only the two footer keys use this. ⌘ isn't in the normal download, so ask for it by name.
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,700&display=swap');
+$lora: "Lora", serif;
+$lora-bold: 700; // italic only
+
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@500;700&display=swap');
+// For the footer keys. ⌘ isn't in the normal download, so ask for it by name.
 @import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@700&text=%E2%8C%98N&display=swap');
 $inconsolata: "Inconsolata", monospace;
+$inconsolata-medium: 500;
 $inconsolata-bold: 700;

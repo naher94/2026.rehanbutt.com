@@ -43,6 +43,10 @@
   script: website
   show: true
 
+- name: Scaffold CSS
+  id: scaffold-css
+  show: true
+
 - name: Skills
   id: skills
   icon: brain

@@ -33,6 +33,10 @@ Each song is a file in `_songs`, in order, with its cover in `img/music/`. `colo
 
 The layers shift with the mouse, or with the tilt of a phone. How far each one moves is the `depth()` number beside it in `_sass/film-credit.scss`, and the overall speed and strength are at the top of `.credit-card`. Phones only share their tilt over https, and iPhones ask first, which is what the "Turn on tilt" button is for.
 
+## Scaffold CSS section
+
+The text is in `_includes/scaffold-css.html` and the colors are at the top of `_sass/scaffold-css.scss`. "Show grid" is a checkbox, so it needs no JavaScript. Each block's `data-tag` is the label it gets, so change it along with the block's classes.
+
 ## Tools carousel
 
 The slides are in `_data/tools.yml`. There are two animations, slide and wipe, set by `data-animation` in `_includes/tools.html`. The timing is at the top of `_sass/tools.scss`.

@@ -1,0 +1,28 @@
+{%- comment -%} Built with the library it's about. "Show grid" is a checkbox, so CSS does it all.
+  data-tag is what each block is labeled with, and has to match its ScaffoldCSS classes. {%- endcomment -%}
+<section class="scaffold-css" id="scaffold-css" aria-labelledby="scaffold-css-title">
+  <div class="scaffold-grid">
+    <div class="launch scaffold-grid-span-full lg:scaffold-grid-span-half" data-tag="grid-span-full · flex · flex-col · justify-between" data-tag-lg="grid-span-half · flex · flex-col · justify-between">
+      <div class="launch-copy scaffold-flex scaffold-flex-col scaffold-justify-between">
+        <h2 id="scaffold-css-title"><em>Launched</em> <span>Scaffold</span> <span>CSS.</span></h2>
+        <p>A layout library I built on Grid and Flex. It fills in the parts CSS leaves verbose, and it holds up every section on this page.</p>
+        {% include external-link.html link="https://scaffoldcss.rehanbutt.com/" content="See Scaffold CSS" css-class="launch-link scaffold-self-start" %}
+      </div>
+    </div>
+    <div class="blocks scaffold-grid scaffold-grid-span-full lg:scaffold-grid-span-half">
+      <p class="block block-grid scaffold-grid-span-two-thirds scaffold-flex scaffold-items-end" data-tag="grid-span-two-thirds">Grid.</p>
+      <p class="block block-version scaffold-grid-span-third scaffold-flex scaffold-items-end" data-tag="grid-span-third">v1.0.0</p>
+      <p class="block block-gap scaffold-grid-span-third scaffold-flex scaffold-items-end" data-tag="grid-span-third">Gap.</p>
+      <p class="block block-flex scaffold-grid-span-two-thirds scaffold-flex scaffold-items-end" data-tag="grid-span-two-thirds">Flex.</p>
+      <div class="block block-code scaffold-grid-span-full scaffold-flex scaffold-flex-nowrap scaffold-items-center scaffold-justify-between" data-tag="grid-span-full">
+        <code class="when-off">&lt;div <span>class="scaffold-grid"&gt;</span></code>
+        <p class="when-on">“Chinese bamboo is very strong!” – Lee</p>
+        <label class="grid-switch">
+          <input class="visually-hidden" type="checkbox" role="switch" aria-label="Show grid" autocomplete="off">
+          <span class="when-off" aria-hidden="true">Show grid</span>
+          <span class="when-on" aria-hidden="true">Hide grid</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
