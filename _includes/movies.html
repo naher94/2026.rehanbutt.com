@@ -7,7 +7,7 @@
     <h2 class="headline">{{ movies.films }} films</h2>
     <ol class="picks scaffold-grid">
       {%- for pick in movies.picks %}
-      <li class="pick {% if forloop.first %}scaffold-grid-span-full sm:scaffold-grid-span-half{% else %}scaffold-grid-span-half{% endif %}{% if forloop.index > 2 %} sm:scaffold-grid-span-third{% endif %}{% if pick.color %} tinted{% endif %}" style="--poster: url('{{ pick.poster }}');{% if pick.color %} --poster-color: {{ pick.color }}; --poster-ink: {{ pick.text-color }};{% endif %}">
+      <li class="pick {% if forloop.first %}scaffold-grid-span-full sm:scaffold-grid-span-half{% else %}scaffold-grid-span-half{% endif %}{% if forloop.index > 2 %} sm:scaffold-grid-span-third{% endif %}{% if pick.color %} tinted{% endif %}" style="--poster: url('{{ pick.poster }}');{% if pick.edges %} --edges: {{ pick.edges }};{% endif %}{% if pick.color %} --poster-color: {{ pick.color }}; --poster-ink: {{ pick.text-color }};{% endif %}">
         <div class="poster ticket"><span class="mirror"><span></span></span><img src="{{ pick.poster }}" alt="{{ pick.title | escape }} poster" loading="lazy" draggable="false"></div>
         <button class="stub" type="button">
           <span class="paper ticket scaffold-flex">

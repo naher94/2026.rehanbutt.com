@@ -16,8 +16,11 @@ picks:
     text-color: "#10242b"
   - title: TODO movie
     poster: /img/placeholder.svg
-  - title: TODO movie
-    poster: /img/placeholder.svg
+  - title: The Devil Wears Prada 2
+    poster: /img/movies/posters/the-devil-wears-prada-2.jpg
+    color: "#c70826"
+    text-color: "#fbeeea"
+    edges: 0.9 # how bright the mirrored edges are. The usual 0.65 turns this pale poster gray
   - title: TODO movie
     poster: /img/placeholder.svg
 

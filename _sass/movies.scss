@@ -182,7 +182,7 @@ $movies-gap: 10rem; // the white space above and below
     content-visibility: auto;
     pointer-events: none;
     span, span::before, span::after { position: absolute; background: var(--poster) 50% 50%; }
-    span { inset: 0; background-size: var(--w) var(--h); scale: -1 -1; filter: blur(4px) #{unquote('brightness(0.65)')}; }
+    span { inset: 0; background-size: var(--w) var(--h); scale: -1 -1; filter: blur(4px) #{unquote('brightness(var(--edges, 0.65))')}; }
     span::before { content: ''; inset: calc(var(--iy) + var(--over)) 0; background-size: var(--w) 100%; scale: 1 -1; }
     span::after { content: ''; inset: 0 calc(var(--ix) + var(--over)); background-size: 100% var(--h); scale: -1 1; }
   }
