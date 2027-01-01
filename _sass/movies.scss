@@ -10,6 +10,8 @@
   @return radial-gradient(circle #{$size} at #{$at}, #0000 97%, #000);
 }
 
+$movies-gap: 10rem; // the white space above and below
+
 .movies {
   $neon-navy: #12172e;
   $neon-pink: #ff4f93;
@@ -30,8 +32,8 @@
 
   position: relative;
   overflow: hidden;
-  margin-top: 10rem;
-  padding-block: 84px 76px;
+  margin-top: $movies-gap;
+  padding-block: 108px 76px;
   background: var(--bg);
   color: var(--strip-ink);
   font-family: $montserrat;
@@ -41,6 +43,7 @@
   &:active { cursor: var(--popped) 16 16, pointer; }
   &.busy { user-select: none; -webkit-user-select: none; }
   @include breakpoint(lg, down) { --corner: 18px; --hole: 5px; }
+  & + .film-credit { margin-top: $movies-gap; } // the two film sections sit close, as neighbors
 
   // Sizes inside scale with this, using cqi
   .scaffold-container {
