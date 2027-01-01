@@ -5,7 +5,7 @@
   if (!movies) return;
   const { section, settings } = movies;
   const original = Object.assign({}, settings);
-  const defaults = { look: 'neon', ticket: 'nofooter', banner: 'outline', folds: 'none' };
+  const defaults = { look: 'neon', ticket: 'nofooter', banner: 'outline', folds: 'none', tint: 'look', hail: 'h2' };
   const picked = Object.assign({}, defaults);
 
   const style = document.createElement('style');
@@ -111,7 +111,29 @@
     .movies[data-banner="line"] .stats { --rule: 3px; }
     .movies[data-banner="line"] .stat-frame { b { padding-bottom: .2em; } span { border-top: 3px solid var(--strip-ink); } }
     .movies:is([data-banner="band"], [data-banner="line"]) .stat b { align-content: center; }`;
+  style.textContent += `
+    /* Ticket colors picked from each poster, in _data/movies.yml. Picks without one keep the look's color. */
+    .movies[data-tint] .pick[data-tinted] { --rank: var(--poster-color); --rank-ink: var(--poster-ink); }
+    .movies[data-tint="whole"] .pick[data-tinted] { --card: var(--poster-color); }
+  `;
   document.head.append(style);
+
+  const picks = section.querySelectorAll('.pick');
+  function tintPick(pick, color, ink) {
+    if (!color) return;
+    pick.dataset.tinted = '';
+    pick.style.setProperty('--poster-color', color);
+    pick.style.setProperty('--poster-ink', ink);
+  }
+  const posterColors = [{% for pick in site.data.movies.picks %}[{{ pick.color | jsonify }}, {{ pick.text-color | jsonify }}]{% unless forloop.last %}, {% endunless %}{% endfor %}];
+  posterColors.forEach((colors, i) => tintPick(picks[i], ...colors));
+
+  // The two Project Hail Mary posters to choose from
+  const HAIL = { h2: ['#d08bf1', '#1d0b33'], h1: ['#ce8e4f', '#1a0f08'] };
+  function setHail(name) {
+    picks[0].querySelector('img').src = `/img/movies/posters/project-hail-mary-${name}.jpg`;
+    tintPick(picks[0], ...HAIL[name]);
+  }
 
   // The pieces that only some tickets need
   const span = (className, text = '') => Object.assign(document.createElement('span'), { className, textContent: text });
@@ -144,6 +166,7 @@
   function choose(key, value) {
     picked[key] = value;
     if (key === 'folds') setFolds(value);
+    else if (key === 'hail') setHail(value);
     else if (value === defaults[key]) delete section.dataset[key];
     else section.dataset[key] = value;
     movies.redraw();
@@ -179,6 +202,8 @@
         original: 'Original', matinee: 'Matinee', curtain: 'Red curtain', popcorn: 'Popcorn', neon: 'Neon night', technicolor: 'Technicolor', acid: 'Acid',
         glasses: '3D glasses', golden: 'Golden hour', bubblegum: 'Bubblegum clash', bars: 'Test pattern', faded: 'Faded pattern', signoff: 'Sign-off'
       }), { preview: swatch }),
+      choice('tint', 'Poster ticket color', 'Colors picked from each poster. Picks without a poster yet keep the color above.', { look: 'From the colors above', stub: 'Stub from the poster', whole: 'Whole ticket from the poster' }),
+      choice('hail', 'Project Hail Mary poster', '', { h1: 'H1. Ryan Gosling', h2: 'H2. Red spacesuit' }),
       choice('ticket', 'Film log ticket', '', { nofooter: 'No footer', footer: 'Filled footer', noyear: 'Admit one, no year', admit: 'Admit one, 2026', tearoff: 'Tear-off', stack: 'Stack' }),
       choice('banner', 'Bottom banner', '', { band: 'Filled footers', outline: 'Outlines only', line: 'Outlines with a line' }),
       choice('folds', 'Popcorn folds', '', { three: 'Three folds', none: 'A. No folds', one: 'B. One fold', creases: 'C. Creases', soft: 'D. Soft folds', bold: 'E. Two bold' }),
@@ -201,7 +226,7 @@
       Object.entries(defaults).forEach(([key, value]) => choose(key, value));
     },
     copy() {
-      const looks = `colors ${picked.look}, ticket ${picked.ticket}, banner ${picked.banner}, folds ${picked.folds}`;
+      const looks = `colors ${picked.look}, ticket ${picked.ticket}, banner ${picked.banner}, folds ${picked.folds}, ticket color ${picked.tint}, Hail Mary poster ${picked.hail}`;
       const lines = Object.entries(settings).map(([key, value]) => `    ${key}: ${value}`);
       return `  // Look: ${looks}\n  const SETTINGS = {\n${lines.join(',\n')}\n  };`;
     }
