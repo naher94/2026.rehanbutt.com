@@ -7,36 +7,36 @@
   const STORE = 'debug-timeline';
   const LONGEST = 6; // seconds
   const RATE = 44100;
-  const COLORS = { Launch: '#ffb454', Whistle: '#7fd4ff', Crack: '#ff7b72', Thud: '#c297ff', Rumble: '#8c9bff', Crackle: '#ffe066', Echo: '#7ee2a8' };
+  const COLORS = { Launch: '#d9730d', Whistle: '#0b87c4', Crack: '#d93a28', Thud: '#8a4fe0', Rumble: '#4a5be0', Crackle: '#a87f00', Echo: '#1f9254' };
 
   const style = document.createElement('style');
   style.textContent = `
-    #timeline { position: fixed; left: 1rem; bottom: 1rem; z-index: 1000; box-sizing: border-box; width: min(44rem, calc(100vw - 21rem));
-      max-height: calc(100vh - 2rem); overflow: auto; padding: 0.8rem 1rem 1rem; border-radius: 0.75rem; background: #111; color: #fff;
-      font: 12px/1.4 ui-monospace, Menlo, monospace; box-shadow: 0 0.5rem 2rem rgba(0,0,0,.35); }
+    #timeline { position: fixed; left: 12px; bottom: 12px; z-index: 1000; box-sizing: border-box; width: min(704px, calc(100vw - 336px));
+      max-height: calc(100vh - 24px); overflow: auto; padding: 12px 14px 14px; border-radius: 12px; background: #fff; color: #222; color-scheme: light;
+      font: 13px/1.3 system-ui, sans-serif; box-shadow: 0 8px 30px #0008; scrollbar-width: thin; }
     #timeline[hidden] { display: none; }
     #timeline header { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.6rem; }
-    #timeline strong { flex: 1; }
-    #timeline button { margin: 0; padding: 0.35rem 0.6rem; border: 1px solid #555; border-radius: 0.4rem; background: #222; color: #fff; font: inherit; cursor: pointer; }
-    #timeline button:hover { background: #333; }
-    #timeline button[aria-pressed=true] { background: #fff; color: #111; }
-    #timeline button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    #timeline strong { flex: 1; font-weight: 600; }
+    #timeline button { margin: 0; padding: 6px 10px; border: 1px solid #bbb; border-radius: 8px; background: #f4f4f4; color: #222; font: inherit; cursor: pointer; }
+    #timeline button:hover { background: #e9e9e9; }
+    #timeline button[aria-pressed=true] { border-color: #222; background: #222; color: #fff; }
+    #timeline button:focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
     #timeline .rows { --name: 4.5rem; --switches: 6.6rem; position: relative; }
-    #timeline .row { display: grid; grid-template-columns: var(--name) 1fr var(--switches); align-items: center; border-top: 1px solid #333; }
+    #timeline .row { display: grid; grid-template-columns: var(--name) 1fr var(--switches); align-items: center; border-top: 1px solid #e6e6e6; }
     #timeline .switches { display: flex; gap: 0.3rem; justify-content: flex-end; }
-    #timeline .row button { padding: 0.15rem 0.4rem; }
+    #timeline .row button { padding: 3px 7px; border-radius: 6px; font-size: 12px; }
     #timeline canvas { display: block; width: 100%; height: 2.25rem; cursor: pointer; }
     #timeline .lane { overflow: hidden; }
     #timeline .lane[tabindex] { touch-action: pan-y; }
     #timeline .lane[tabindex] canvas { cursor: grab; }
     #timeline .lane.dragging canvas { cursor: grabbing; }
-    #timeline .lane:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-    #timeline small { display: block; color: #ffe066; font-size: 10px; line-height: 1; }
+    #timeline .lane:focus-visible { outline: 2px solid #1a73e8; outline-offset: -2px; }
+    #timeline small { display: block; color: #c93a26; font-size: 11px; line-height: 1; }
     #timeline .row.off canvas { opacity: 0.2; }
-    #timeline .ruler { position: relative; height: 1.3rem; margin: 0 var(--switches) 0 var(--name); color: #aaa; }
-    #timeline .ruler span { position: absolute; padding-left: 0.2rem; border-left: 1px solid #555; }
+    #timeline .ruler { position: relative; height: 1.3rem; margin: 0 var(--switches) 0 var(--name); color: #5c5c5c; font-size: 12px; }
+    #timeline .ruler span { position: absolute; padding-left: 0.2rem; border-left: 1px solid #ccc; }
     #timeline .track { position: absolute; inset: 0 var(--switches) 0 var(--name); pointer-events: none; }
-    #timeline .head { position: absolute; inset-block: 0; width: 2px; background: #fff; }
+    #timeline .head { position: absolute; inset-block: 0; width: 2px; background: #c93a26; }
     @media (max-width: 767px) { #timeline { left: 0.5rem; right: 0.5rem; top: 0.5rem; bottom: auto; width: auto; max-height: 50vh; } }`;
   document.head.append(style);
 
@@ -169,7 +169,7 @@
     const width = canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
     const height = canvas.height = Math.round(canvas.clientHeight * ratio);
     const pen = canvas.getContext('2d');
-    pen.fillStyle = COLORS[name] || '#fff';
+    pen.fillStyle = COLORS[name] || '#222';
     peaks(buffer, width, length).forEach((peak, x) => {
       const tall = Math.max(1, Math.pow(peak / loudest, 0.6) * height * 0.94);
       pen.fillRect(x, (height - tall) / 2, 1, tall);

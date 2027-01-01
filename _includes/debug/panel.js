@@ -4,7 +4,9 @@
 //   controls: a list of
 //     { type: 'range', label, min, max, step, get, set, unit }
 //     { type: 'color', label, get, set }
-//     { type: 'choice', options: { value: label }, get, set }
+//     { type: 'choice', options: { value: label }, get, set }, with an optional label,
+//       and preview(value), which returns a small picture for that option's button
+//     Any of them can have help, a line that says what it does
 //   actions: { label: function }. Give the function a text() if its label changes
 //   reset: puts the original values back
 //   copy: returns the text for "Copy settings"
@@ -14,23 +16,31 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #debug { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; box-sizing: border-box; width: 18rem; max-width: calc(100vw - 2rem);
-      max-height: calc(100vh - 2rem); overflow: auto; border-radius: 0.75rem; background: #111; color: #fff;
-      font: 12px/1.4 ui-monospace, Menlo, monospace; box-shadow: 0 0.5rem 2rem rgba(0,0,0,.35); }
-    #debug:not([open]) { width: auto; border-radius: 2rem; }
-    #debug summary { padding: 0.7rem 1rem; font-weight: 700; cursor: pointer; }
-    #debug summary:hover { background: #222; }
-    #debug summary:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 0.75rem; }
-    #debug details { border-top: 1px solid #333; }
-    #debug .controls { padding: 0 1rem 1rem; }
-    #debug label { display: grid; grid-template-columns: 1fr auto; gap: 0 0.5rem; margin: 0 0 0.6rem; color: #fff; font: inherit; }
-    #debug input[type=range] { grid-column: 1 / -1; width: 100%; margin: 0.2rem 0 0; accent-color: #fff; }
-    #debug input[type=color] { width: 2.5rem; height: 1.5rem; padding: 0; border: 1px solid #555; background: none; }
-    #debug .buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.2rem 0 0.8rem; }
-    #debug .buttons:last-child { margin-bottom: 0; }
-    #debug button { flex: 1; margin: 0; padding: 0.45rem 0.3rem; border: 1px solid #555; border-radius: 0.4rem; background: #222; color: #fff; font: inherit; cursor: pointer; }
-    #debug button:hover { background: #333; }
-    #debug button[aria-pressed=true] { background: #fff; color: #111; }`;
+    #debug { position: fixed; right: 12px; bottom: 12px; z-index: 1000; box-sizing: border-box; width: 300px; max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 24px); overflow: auto; border-radius: 12px; background: #fff; color: #222; color-scheme: light;
+      font: 13px/1.3 system-ui, sans-serif; box-shadow: 0 8px 30px #0008; scrollbar-width: thin; }
+    #debug:not([open]) { width: auto; }
+    #debug summary { padding: 10px 14px; font-weight: 600; cursor: pointer; }
+    #debug summary:hover { background: #f4f4f4; }
+    #debug details { border-top: 1px solid #e6e6e6; }
+    #debug .controls { display: grid; gap: 14px; padding: 4px 14px 14px; }
+    #debug label { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; margin: 0; color: inherit; font: inherit; font-weight: 600; }
+    #debug output { font-weight: 400; font-variant-numeric: tabular-nums; }
+    #debug small { display: block; grid-column: 1 / -1; margin-top: 2px; color: #5c5c5c; font: inherit; font-size: 12px; font-weight: 400; }
+    #debug .heading { margin: 0 0 -8px; color: inherit; font: inherit; font-weight: 600; }
+    #debug input[type=range] { grid-column: 1 / -1; width: 100%; margin: 4px 0 0; accent-color: #c93a26; }
+    #debug input[type=color] { width: 40px; height: 24px; padding: 0; border: 1px solid #bbb; border-radius: 6px; background: none; }
+    #debug .buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+    #debug button { flex: 1 1 40%; margin: 0; padding: 8px; border: 1px solid #bbb; border-radius: 8px; background: #f4f4f4; color: #222; font: inherit; cursor: pointer; }
+    #debug button:hover { background: #e9e9e9; }
+    #debug .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; }
+    #debug .choices.thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #debug .choices button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 5px 6px; border-color: #0000; }
+    #debug .choices.previews button { justify-content: flex-start; background: none; text-align: left; }
+    #debug .choices.previews button:hover { background: #f1f1f1; }
+    #debug .choices button[aria-pressed=true] { background: #222; color: #fff; }
+    #debug :is(button, summary, input):focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
+    #debug summary:focus-visible { outline-offset: -2px; border-radius: 12px; }`;
   document.head.append(style);
 
   function make(tag, props, ...children) {
@@ -61,9 +71,12 @@
 
     const body = make('div', { className: 'controls' });
     controls.forEach((control) => {
+      const help = control.help ? [make('small', { textContent: control.help })] : [];
       if (control.type === 'choice') {
-        body.append(make('div', { className: 'buttons' }, ...Object.entries(control.options).map(([value, label]) => {
+        if (control.label) body.append(make('p', { className: 'heading' }, control.label, ...help));
+        body.append(make('div', { className: `choices${control.preview ? ' previews' : ''}${Object.keys(control.options).length === 3 ? ' thirds' : ''}` }, ...Object.entries(control.options).map(([value, label]) => {
           const option = button(label, () => control.set(value));
+          if (control.preview) option.prepend(control.preview(value));
           updates.push(() => option.setAttribute('aria-pressed', control.get() === value));
           return option;
         })));
@@ -80,7 +93,7 @@
         input.value = control.get();
         if (type === 'range') output.textContent = control.get() + unit;
       });
-      body.append(make('label', {}, label, ...(type === 'range' ? [output] : []), input));
+      body.append(make('label', {}, label, ...(type === 'range' ? [output] : []), ...help, input));
     });
 
     const extra = Object.entries(actions).map(([label, action]) => {
