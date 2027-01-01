@@ -29,13 +29,17 @@ The words are in `_includes/speaking.html`, the photos in `img/speaking/` and th
 
 Each song is a file in `_songs`, in order, with its cover in `img/music/`. `color` is picked by hand from the cover, and `text-color` needs to be readable on it. The total minutes are in `_includes/music.html`. In `_sass/music.scss`, all five sticks show from 1024px up and grow on hover; below that they swipe.
 
+## Film credit section
+
+The layers shift with the mouse, or with the tilt of a phone. How far each one moves is the `depth()` number beside it in `_sass/film-credit.scss`, and the overall speed and strength are at the top of `.credit-card`. Phones only share their tilt over https, and iPhones ask first, which is what the "Turn on tilt" button is for.
+
 ## Tools carousel
 
 The slides are in `_data/tools.yml`. There are two animations, slide and wipe, set by `data-animation` in `_includes/tools.html`. The timing is at the top of `_sass/tools.scss`.
 
 ## Debug mode
 
-On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title and the Tools carousel. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
+On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel and the film credit parallax. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
 
 ### Keeping it off the live site
 

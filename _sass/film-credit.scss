@@ -1,3 +1,17 @@
+// Where the mouse is, or how the phone is tilted, from -1 to 1. Set by js/film-credit.js.
+// Registering them lets CSS smooth the movement with a transition.
+@property --tilt-x { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --tilt-y { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+// How far a layer moves. Layers behind the text follow the mouse, and layers in front
+// of it go the other way.
+@mixin depth($distance) {
+  translate:
+    calc(var(--tilt-x, 0) * #{$distance} * var(--parallax-strength))
+    calc(var(--tilt-y, 0) * #{$distance} * var(--parallax-strength) * 0.6);
+  will-change: translate;
+}
+
 .film-credit {
   $cream: #fff1d0;
   --cauldron: clamp(18rem, 37.6vw, 27.5rem); // the cauldron, posters and card height all scale from this
@@ -9,6 +23,9 @@
   }
 
   .credit-card {
+    // Try these live with ?debug in the address
+    --parallax-glide: 0ms; // how long the layers take to catch up
+    --parallax-strength: 0.2; // multiplies every depth()
     position: relative;
     isolation: isolate;
     display: grid;
@@ -50,6 +67,7 @@
       content: '';
       position: absolute;
       inset: -5%;
+      @include depth(1.25rem);
       filter: blur(6px);
       background:
         radial-gradient(circle at 9% 34%, rgba(#ff5fc4, 0.55) 0 0.6rem, transparent 0.7rem),
@@ -64,6 +82,7 @@
   }
 
   .moon {
+    @include depth(0.9rem);
     position: absolute;
     top: calc(var(--cauldron) * -0.13);
     right: 4%;
@@ -83,6 +102,7 @@
   }
 
   .stage {
+    @include depth(-0.4rem);
     position: relative;
     justify-self: center;
     align-self: end;
@@ -111,6 +131,7 @@
 
   // Ends partway down the cauldron, and hides whatever hangs below that
   .posters {
+    @include depth(0.3rem); // inside the stage, so they sit just behind the cauldron's front
     position: absolute;
     inset: 0 0 36%;
     clip-path: inset(-200% -100% 0 -100%);
@@ -174,11 +195,27 @@
     }
   }
 
+  .tilt-button {
+    display: block;
+    margin-block: 1.25rem -4.125rem; // takes up no room, so the card doesn't jump when it goes
+    &[hidden] {
+      display: none;
+    }
+    padding: 0.875rem 1.25rem;
+    border: 1px solid rgba($cream, 0.6);
+    border-radius: $pill-radius;
+    background: rgba(#1f0f45, 0.6);
+    color: $cream;
+    font-size: 1rem;
+  }
+
+  // A little bigger than the card, so its edges stay hidden as it moves
   .roots img {
+    @include depth(-0.9rem);
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
+    bottom: calc(-0.6rem * var(--parallax-strength));
+    left: calc(-2% * var(--parallax-strength));
+    width: calc(100% + 4% * var(--parallax-strength));
     max-width: none;
     height: auto;
     @include breakpoint(md, down) {
@@ -194,14 +231,17 @@
     height: auto;
     rotate: var(--turn);
     &.far {
+      @include depth(0.5rem);
       width: 0.8rem;
       opacity: 0.7;
       filter: blur(1px);
     }
     &.mid {
+      @include depth(-1.25rem);
       width: 1.3rem;
     }
     &.near {
+      @include depth(-2.5rem);
       width: 2rem;
       filter: blur(1.5px);
     }
@@ -218,6 +258,10 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .credit-card {
+      transition: var(--parallax-glide) cubic-bezier(0.2, 0.8, 0.3, 1);
+      transition-property: --tilt-x, --tilt-y;
+    }
     .poster {
       transition: translate 1.6s cubic-bezier(0.2, 0.9, 0.3, 1.08);
     }

@@ -55,6 +55,12 @@
       <div class="credit-text">
         <img class="logo" src="/img/film-credit/logo.svg" alt="Hexed">
         <p>TODO: film credit text</p>
+        {%- comment -%} iPhones only share their tilt after a tap and a permission prompt. js/film-credit.js
+          shows this when it's needed.
+          TODO: test on a real iPhone once the site is on https. The tilt is only for fun, so if the prompt
+          feels like too much, remove this button, .tilt-button in _sass/film-credit.scss and the end of
+          js/film-credit.js. Android and the mouse don't need them. {%- endcomment %}
+        <button class="tilt-button" type="button" hidden>Turn on tilt</button>
       </div>
 
       <div class="roots" aria-hidden="true">
