@@ -1,145 +1,36 @@
-<section class="movies scaffold-container" id="movies" aria-label="Movies Section">
-  <div class="card1">
-    <div class="top-picks scaffold-flex scaffold-justify-between">
-      <div class="picks-column scaffold-flex">
-        <h2>film log</h2>
-        <div class="picks-list scaffold-self-end">
-          <h3>top picks</h3>
-          {% assign top_picks = "TODO,TODO,TODO,TODO,TODO" | split: ',' %}
-          {%- for movie in top_picks -%}
-          <div class="list-item scaffold-flex scaffold-items-center">
-            <div class="popcorn-number">
-              {% include_relative img/movies/popcorn.svg %}
-              <p>{{forloop.index}}</p>
-            </div>
-            <p>{{movie}}</p>
-          </div>
-          {%- endfor -%}
-        </div>
+{%- comment -%} The words and numbers are in _data/movies.yml. js/movies.js makes the stubs rip, the
+  dashed lines cut and the popcorn pop. {%- endcomment -%}
+{%- assign movies = site.data.movies -%}
+<section class="movies" id="movies" aria-label="Movies Section">
+  <div class="scaffold-container">
+    <p class="tag"><span class="tag-paper wide-ticket"><span class="tag-frame"><span class="tag-name"><span class="tag-title">Film log</span> <small>Admit one</small></span></span></span></p>
+    <h2 class="headline">{{ movies.films }} films</h2>
+    <ol class="picks scaffold-grid">
+      {%- for pick in movies.picks %}
+      <li class="pick {% if forloop.first %}scaffold-grid-span-full sm:scaffold-grid-span-half{% else %}scaffold-grid-span-half{% endif %}{% if forloop.index > 2 %} sm:scaffold-grid-span-third{% endif %}">
+        <div class="poster ticket"><img src="{{ pick.poster }}" alt="{{ pick.title | escape }} poster" loading="lazy" draggable="false"></div>
+        <button class="stub" type="button">
+          <span class="paper ticket scaffold-flex">
+            <span class="outline scaffold-flex scaffold-flex-nowrap">
+              <span class="rank scaffold-flex scaffold-items-center scaffold-justify-center">{{ forloop.index }}</span>
+              <span class="words scaffold-self-center"><b>{{ pick.title }}</b> {{ pick.take }}</span>
+            </span>
+          </span>
+          <span class="stub-action visually-hidden">Rip this stub off</span>
+        </button>
+      </li>
+      {%- endfor %}
+    </ol>
+    <div class="stats scaffold-grid">
+      {%- for stat in movies.stats %}
+      <div class="stat scaffold-grid-span-half md:scaffold-grid-span-quarter">
+        <p class="stat-frame"><b>{{ stat.number }}</b> <span>{{ stat.label }}</span></p>
       </div>
-
-      <div class="poster-container">
-        <div class="kernel-container">
-          {% include_relative img/movies/popcorn.svg %}
-          {% include_relative img/movies/popcorn.svg %}
-          {% include_relative img/movies/popcorn.svg %}
-        </div>
-        <div class="poster-box first-poster poster">
-          <img class="poster-img" src="/img/placeholder.svg" alt="TODO Poster">
-        </div>
-        <div class="poster-box second-poster poster">
-          <img class="poster-img" src="/img/placeholder.svg" alt="TODO Poster">
-        </div>
-        <div class="poster-box third-poster poster">
-          <img class="poster-img" src="/img/placeholder.svg" alt="TODO Poster">
-        </div>
-
-      </div>
+      {%- endfor %}
+      {%- for line in (1..3) %}
+      <button class="cut cut-{{ line }}" type="button" aria-label="Cut line {{ line }}"><span class="blade"></span><span class="tape"></span><span class="tape"></span></button>
+      {%- endfor %}
     </div>
   </div>
-
-  <div class="card2 scaffold-flex scaffold-justify-center">
-    <div class="stats-container scaffold-flex">
-      <div class="statistic total-watched scaffold-flex scaffold-items-center">
-        <div class="icon-container">
-          {% include_relative img/movies/popcorn.svg %}
-          {% include_relative img/movies/film.svg %}
-        </div>
-        <div class="text-container">
-          <!-- Stats as of Dec 31th -->
-          <p class="number">0</p>
-          <p>featured films watched</p>
-        </div>
-      </div>
-      <div class="statistic rewatched scaffold-flex scaffold-items-center">
-        <div class="icon-container">
-          {% include_relative img/movies/popcorn.svg %}
-          {% include_relative img/movies/history.svg %}
-        </div>
-        <div class="text-container">
-          <p class="number">0%</p>
-          <p>were rewatches</p>
-        </div>
-      </div>
-      <div class="statistic busy-day scaffold-flex">
-        <div class="icon-container">
-          {% include_relative img/movies/popcorn.svg %}
-          {% include_relative img/movies/timer.svg %}
-        </div>
-        <div class="text-container">
-          <p class="number">TODO date</p> 
-          <p>busiest watch days with 0 movies</p>
-        </div>
-      </div>
-      <div class="statistic first-watch scaffold-flex">
-        <div class="icon-container">
-          {% include_relative img/movies/popcorn.svg %}
-          {% include_relative img/movies/ranking-star.svg %}
-        </div>
-        <div class="text-container">
-          <p class="number">TODO</p> 
-          <p>1st watched</p>
-        </div>
-      </div>
-      <div class="statistic watch-gap scaffold-flex">
-        <div class="icon-container">
-          {% include_relative img/movies/popcorn.svg %}
-          {% include_relative img/movies/gap.svg %}
-        </div>
-        <div class="text-container">
-          <p class="number">0 days</p> 
-          <p>biggest watch gap</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card3 scaffold-grid">
-    <span class="watermark no-select">2</span>
-    <span class="watermark no-select">3</span>
-    <div class="scaffold-grid-span-full sm:scaffold-grid-span-half">
-      <h2>TODO: theme</h2>
-      <h3>TODO: subtitle</h3>
-      <p>TODO: text</p>
-    </div>
-    <div class="poster-stack-wrapper scaffold-grid scaffold-grid-span-full">
-      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
-        <p class="visually-hidden">TODO movie</p>
-        <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
-        <div class="first-film">
-          {% include_relative img/movies/popcorn.svg %}
-          <img src="/img/placeholder.svg" alt="TODO Poster">
-          {% include_relative img/movies/popcorn.svg %}
-        </div>
-      </div>
-      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
-        <p class="visually-hidden">TODO movie</p>
-        <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
-        <div class="first-film">
-          {% include_relative img/movies/popcorn.svg %}
-          <img src="/img/placeholder.svg" alt="TODO Poster">
-          {% include_relative img/movies/popcorn.svg %}
-        </div>
-      </div>
-      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
-        <p class="visually-hidden">TODO movie</p>
-        <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
-        <div class="first-film">
-          {% include_relative img/movies/popcorn.svg %}
-          <img src="/img/placeholder.svg" alt="TODO Poster">
-          {% include_relative img/movies/popcorn.svg %}
-        </div>
-      </div>
-      <div class="poster-stack scaffold-grid-span-half sm:scaffold-grid-span-quarter">
-        <p class="visually-hidden">TODO movie</p>
-        <img class="sequel-poster" src="/img/placeholder.svg" alt="TODO Poster">
-        <div class="first-film">
-          {% include_relative img/movies/popcorn.svg %}
-          <img src="/img/placeholder.svg" alt="TODO Poster">
-          {% include_relative img/movies/popcorn.svg %}
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <canvas class="popcorn" aria-hidden="true"></canvas>
 </section>

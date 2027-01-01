@@ -41,9 +41,15 @@ The text is in `_includes/scaffold-css.html` and the colors are at the top of `_
 
 The slides are in `_data/tools.yml`. There are two animations, slide and wipe, set by `data-animation` in `_includes/tools.html`. The timing is at the top of `_sass/tools.scss`.
 
+## Movies
+
+The picks, stats and film count are in `_data/movies.yml`. Ripping, cutting and popcorn are in `js/movies.js`, with the settings at the top, and everything else is in `_sass/movies.scss`. The other colors, tickets, banners and popcorn folds we tried are only in debug mode.
+
+The scissors cursors in `img/movies/cursors/` are drawn after [Font Awesome Free](https://fontawesome.com/license/free)'s icon (CC BY 4.0), so keep the credit inside those files.
+
 ## Debug mode
 
-On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel, the film credit parallax, the Speaking spot sounds and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
+On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel, the film credit parallax, the Speaking spot sounds, the Movies section and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
 
 ### Keeping it off the live site
 

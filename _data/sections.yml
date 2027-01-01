@@ -29,6 +29,7 @@
 - name: Movies
   id: movies
   icon: movie
+  script: movies
   show: true
 
 - name: Film Credit

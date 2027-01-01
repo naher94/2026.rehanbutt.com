@@ -1,497 +1,469 @@
-@charset "utf-8";
-$content-padding: 1em;
-$popcorn-yellow1: #F4F8C7;
-$popcorn-yellow2: #EFE8A5;
-$popcorn-yellow3: #F6F0C9;
-$card-padding: 2em;
-$card-border-radius: $tile-radius-big;
+// Movies: tickets you can rip, a strip of stats you can cut, and popcorn.
+// Scaffold does the page width, the grids and the centering in _includes/movies.html. This file
+// draws the tickets and does all the animation it can. js/movies.js only sets these:
+//   --x, --y, --r     where a stub is
+//   --sx, --sy, --sr  where a piece of the strip is
+//   --cut             how far along a dashed line the scissors are, from 0 to 1
 
-.movies{
+// A half hole or a bitten corner, see-through up to $size
+@function bite($size, $at) {
+  @return radial-gradient(circle #{$size} at #{$at}, #0000 97%, #000);
+}
+
+.movies {
+  $neon-navy: #12172e;
+  $neon-pink: #ff4f93;
+  $neon-teal: #6fe7dd;
+
+  --bg: #{$neon-navy};
+  --head: #{$neon-pink};
+  --card: #eef0ff; // around the posters
+  --rank: #{$neon-teal}; // the stubs
+  --rank-ink: #{$neon-navy};
+  --strip: #{$neon-pink}; // the stats
+  --strip-ink: #{$neon-navy};
+  --tag: #{$neon-teal}; // the FILM LOG ticket
+  --tag-ink: #{$neon-navy};
+  --dash: #{$neon-navy};
+  --hole: 7px;
+  --corner: 22px;
+
+  position: relative;
+  overflow: hidden;
   margin-top: 10rem;
-  --card-padding: 2rem;
-  @include breakpoint(sm, down) {
-    --card-padding: 1rem;
+  padding-block: 84px 76px;
+  background: var(--bg);
+  color: var(--strip-ink);
+  font-family: $montserrat;
+  // A kernel waiting to pop, and popped while you press. The middle of each is the point.
+  cursor: url('/img/movies/cursors/kernel.svg') 16 16, pointer;
+  --popped: url(/img/movies/cursors/kernel-popped.svg);
+  &:active { cursor: var(--popped) 16 16, pointer; }
+  &.busy { user-select: none; -webkit-user-select: none; }
+  @include breakpoint(lg, down) { --corner: 18px; --hole: 5px; }
+
+  // Sizes inside scale with this, using cqi
+  .scaffold-container {
+    position: relative;
+    container-type: inline-size;
+    width: calc(100% - 40px);
+    padding-inline: 0;
   }
-  h2{
-    font-family: $montserrat;
-    font-weight: $montserrat-black;
-    text-transform: uppercase;
-    @include breakpoint(sm, down){
-      font-size: 2em;
-    }
+  h2, p, ol { margin: 0; padding: 0; }
+
+  // A ticket: four bitten corners, and a row of half holes along the top and bottom
+  .ticket {
+    mask:
+      bite(var(--hole), 50% 0) 0 0 / 24px 100% round no-repeat,
+      bite(var(--hole), 50% 100%) 0 0 / 24px 100% round no-repeat,
+      bite(var(--corner), 0 0) 0 0 / 51% 51% no-repeat,
+      bite(var(--corner), 100% 0) 100% 0 / 51% 51% no-repeat,
+      bite(var(--corner), 0 100%) 0 100% / 51% 51% no-repeat,
+      bite(var(--corner), 100% 100%) 100% 100% / 51% 51% no-repeat;
+    mask-composite: intersect, intersect, add, add, add, add;
   }
-  .card1{
-    border-radius: $card-border-radius;
-    background-color: #313131;
+
+  // The FILM LOG ticket, sized from its own font size. Its half holes are down the sides.
+  .tag {
+    position: absolute;
+    top: -52px;
+    left: -8px;
+    z-index: 1;
+    rotate: -7deg;
+    font-size: 50px;
+    line-height: 1;
+    color: var(--tag-ink);
+    filter: drop-shadow(0 5px 8px #0005);
+    --corner: 0.3em;
+    --hole: 0.1em;
+    @include breakpoint(xl) { left: -36px; }
+    @include breakpoint(md, down) { top: -60px; font-size: 40px; }
+    @include breakpoint(sm, down) { top: -62px; left: -10px; font-size: 33px; }
+  }
+  .wide-ticket {
+    --step: calc((100% - 2 * var(--corner)) / 3); // three notches, spaced evenly between the corners
+    mask:
+      bite(var(--hole), 0 50%) 0 var(--corner) / 100% var(--step) repeat-y,
+      bite(var(--hole), 100% 50%) 0 var(--corner) / 100% var(--step) repeat-y,
+      bite(var(--corner), 0 0) 0 0 / 51% 51% no-repeat,
+      bite(var(--corner), 100% 0) 100% 0 / 51% 51% no-repeat,
+      bite(var(--corner), 0 100%) 0 100% / 51% 51% no-repeat,
+      bite(var(--corner), 100% 100%) 100% 100% / 51% 51% no-repeat;
+    mask-composite: intersect, intersect, add, add, add, add;
+  }
+  .tag-paper { display: block; padding: 0.24em; background: var(--tag); }
+  // One solid shape with the name on a panel cut into it, so there are no seams
+  .tag-frame {
+    display: flex;
+    overflow: hidden;
+    padding: 0.06em 0.06em 0;
+    border-radius: 0.18em;
+    background: var(--tag-ink);
+  }
+  .tag-name {
     font-family: $big-shoulders;
-    position: relative;
-    color: $pure-white;
-    padding: var(--card-padding);
-    .top-picks{
-      gap: 1rem;
-      .picks-column{
-        width: 100%;
-        @include breakpoint(sm){
-          width: calc(100% / 3);
-        }
-        h2, .picks-list{
-          width: 100%;
-        }
-      }
-      .poster-container{
-        flex: 1 1 0;
-        min-width: 0;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(2, 1fr);
-        gap: 1rem;
-        position: relative;
-        @include breakpoint(sm, down){
-          grid-template-columns: repeat(2, 1fr);
-          grid-template-rows: repeat(3, 1fr);
-        }
-        .first-poster{
-          grid-row: 1/-1;
-          grid-column: 1/3;
-          @include breakpoint(sm, down){
-            grid-row: 1/3;
-            grid-column: 1/-1;
-          }
-        }
-        .second-poster{
-          grid-row: 1/2;
-          grid-column: 3/-1;
-          @include breakpoint(sm, down){
-            grid-row: 3/4;
-            grid-column: 1/2;
-          }
-        }
-        .third-poster{
-          grid-row: 2/-1;
-          grid-column: 3/-1;
-          @include breakpoint(sm, down){
-            grid-row: 3/4;
-            grid-column: 2/3;
-          }
-        }
-        @include breakpoint(sm, down){
-          padding-inline-start: 0;
-        }
-        .kernel-container{
-          grid-column: 1/-1;
-          grid-row: 1/-1;
-          svg{
-            position: absolute;
-            transition: $sprint;
-            &:nth-of-type(1){
-              width: 10em;
-              left: -6em;
-              top: 20%;
-              rotate: -6deg;
-            }
-            &:nth-of-type(2){
-              width: 6em;
-              top: -5em;
-              left: 8%;
-              @include breakpoint(sm, down){
-                top: -2em;
-                right: 20%;
-                left: auto;
-              }
-              path{
-                fill: $popcorn-yellow3;
-              }
-            }
-            &:nth-of-type(3){
-              width: 5em;
-              right: -4em;
-              bottom: 25%;
-              rotate: 40deg;
-              @include breakpoint(sm, down){
-                right: 1em;
-                bottom: -7%;
-              }
-              path{
-                fill: $popcorn-yellow2;
-              }
-            }
-            &:hover{
-              rotate: 10deg;
-            }
-          }
-        }
-      }
-      .poster{
-        position: relative;
-        .poster-img{
-          width: 100%;
-          height: 100%;
-          aspect-ratio: 2/3;
-        }
-        img{
-          border-radius: $tile-radius;
-          box-shadow: $centered-shadow rgba($pure-black, 0.5);
-          @include breakpoint(sm, down){
-            border-radius: 16px;
-          }
-        }
-      }
-      .poster-1{
-        &:hover{
-          .f1-gif{
-            display: block;
-          }
-        }
-        .f1-gif{
-          position: absolute;
-          top: 30%;
-          rotate: -10deg;
-          display: none;
-          z-index: 2;
-        }
-      }
-      .poster-kpop{
-        cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'  width='80' height='60' viewport='0 0 100 100' style='fill:black;font-size:30px;'><text y='50%'>🎤</text></svg>") 16 0,auto;
-      }
-      .poster-wicked{
-        cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'  width='80' height='60' viewport='0 0 100 100' style='fill:black;font-size:30px;'><text y='50%'>🪄</text></svg>") 16 0,auto;
-      }
-      .picks-list{
-        h3{
-          font-weight: $montserrat-bold;
-          font-size: 2em;
-          margin-bottom: 0.5em;
-        }
-        .list-item{
-          font-family: $montserrat;
-          font-weight: $montserrat-bold;
-          margin-block-end: 0.75em;
-          &:hover{
-            .popcorn-number{
-              rotate: 10deg;
-            }
-          }
-          p{
-            margin: 0;
-            padding: 0;
-          }
-          .popcorn-number{
-            min-height: 0;
-            position: relative;
-            width: 1.75em;
-            margin-inline-end: 0.5em;
-            aspect-ratio: 1/1;
-            color: #313131;
-            transition: $sprint;
-            p{
-              text-align: center;
-              position: absolute;
-              line-height: 1.75em;
-              font-weight: $montserrat-black;
-              top: 0;
-              bottom: 0;
-              right: 0;
-              left: 0;
-              color: $navy-black;
-              padding-inline-start: 0.1em;
-            }
-          }
-          &:nth-of-type(even){
-            svg{
-              rotate: 30deg;
-              path{
-                fill: $popcorn-yellow2;
-              }
-            }
-          }
-          &:nth-of-type(5){
-            margin-block-end: 0;
-            svg{
-              path{
-                fill: $popcorn-yellow3;
-              }
-            }
-          }
-        }
-      }
+    font-weight: $big-shoulders-black;
+    line-height: 0.92;
+    text-transform: uppercase;
+    white-space: nowrap;
+    small {
+      display: block;
+      padding: 0.5em 0 0.55em 0.24em; // the left side evens out the letter spacing
+      color: var(--tag);
+      font-family: $montserrat;
+      font-size: #{unquote('max(0.24em, 10px)')};
+      font-weight: $montserrat-bold;
+      line-height: 1;
+      letter-spacing: 0.24em;
+      text-align: center;
+      @include breakpoint(sm, down) { display: none; }
     }
   }
-  .card2{
-    background-color: #EFEFEF;
-    padding: var(--card-padding);
-    border-radius: $card-border-radius;
-    margin-block: 2em;
-    @media (prefers-color-scheme: dark) {
-      background-color: #222222;
+  .tag-title {
+    display: block;
+    padding: 0.15em 0.28em 0.1em;
+    border-radius: 0.12em 0.12em 0 0;
+    background: var(--tag);
+  }
+
+  .headline {
+    color: var(--head);
+    font-family: $big-shoulders;
+    font-size: 28.6cqi;
+    font-weight: $big-shoulders-black;
+    line-height: 0.86;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  // Two big, then three. All five in a row on a large screen, and one then pairs on a phone.
+  .picks {
+    --scaffold-col-gap: clamp(14px, 6.7cqi - 50px, 30px);
+    --scaffold-row-gap: 44px;
+    margin-top: -4.6cqi;
+    list-style: none;
+    @include breakpoint(lg) { --scaffold-cols: repeat(5, 1fr); }
+  }
+  .pick {
+    position: relative;
+    min-width: 0;
+    @include breakpoint(lg) { grid-column: auto; }
+    @include breakpoint(sm) {
+      &:nth-child(even) { margin-top: 48px; }
     }
-    @include breakpoint(sm, down){
-      margin-block: 1em;
+    @include breakpoint(sm, down) {
+      &:first-child { justify-self: center; width: 66%; }
+      &:nth-child(odd):not(:first-child) { margin-top: 28px; }
     }
-    .stats-container{
+    &:has(.torn) { z-index: 2; }
+    &:has(.held) { z-index: 3; }
+  }
+  .poster {
+    padding: 30px #{unquote('clamp(10px, 2.8cqi - 17.6px, 16px)')};
+    background: var(--card);
+    img {
+      display: block;
       width: 100%;
-      @include breakpoint(sm){
-        width: calc(100% * 10 / 12);
-      }
-      font-size: 1.35em;
-      @media (prefers-color-scheme: dark) {
-        text-shadow: 0 0 10px black;
-      }
-      @include breakpoint(sm, down) {
-        font-size: 1em;
-      }
-      .statistic{
-        flex-shrink: 0;
-        margin: 0.5em;
-        @include breakpoint(sm, down){
-          width: 100%;
-          margin-inline-start: 0;
-        }
-        &:hover{
-          .icon-container{
-            rotate: 10deg;
-          }
-        }
-        &:nth-of-type(2n){
-          .icon-container{
-            svg{
-              &:first-of-type{
-                rotate: -35deg;
-                path{
-                  fill: $popcorn-yellow3;
-                }
-              }
-            }
-          }
-        }
-        &:nth-of-type(3n){
-          .icon-container{
-            svg{
-              &:first-of-type{
-                rotate: -50deg;
-                path{
-                  fill: $popcorn-yellow2;
-                }
-              }
-            }
-          }
-        }
-        &.total-watched{
-          .icon-container{
-            svg{
-              &:last-of-type{
-                margin-left: 0.12em;
-              }
-            }
-          }
-        }
-        &.rewatched{
-          .icon-container{
-            svg{
-              &:last-of-type{
-                margin-left: 0.15em;
-                margin-bottom: 0.15em;
-              }
-            }
-          }
-        }
-        &.busy-day{
-          .icon-container{
-            svg{
-              &:last-of-type{
-                margin-bottom: 0.15em;
-              }
-            }
-          }
-        }
-        &.first-watch{
-          .icon-container{
-            svg{
-              &:last-of-type{
-                margin-left: 0.05em;
-                margin-bottom: 0.2em;
-              }
-            }
-          }
-        }
-        &.watch-gap{
-          .icon-container{
-            svg{
-              &:last-of-type{
-                margin-left: 0.15em;
-              }
-            }
-          }
-        }
-      }
-      p{
-        font-family: $montserrat;
-        margin: 0;
-        padding: 0;
-        line-height: 1;
-      }
-      .number{
-        font-weight: $montserrat-black;
-        font-size: 1.75em;
-        // @include breakpoint(sm, down) {
-        //   font-size: 1.75em;
-        // }
-      }
-      .text-container{
-        z-index: 2;
-      }
-      .sub-description{
-        margin-top: 0.25em;
-        font-size: 0.75em;
-        letter-spacing: 0.1em;
-        color: #929292;
-      }
-      .icon-container{
-        min-height: 0;
-        position: relative;
-        margin-inline-end: -0.5em;
-        aspect-ratio: 1/1;
-        display: flex;
-        justify-content: center; /* Horizontally centers */
-        align-items: center; /* Vertically centers */
-        transition: $sprint;
-        svg{
-          width: 2.5em;
-          &:first-of-type{
-            filter: drop-shadow(0 0 10px rgba(0,0,0,0.25));
-          }
-          &:last-of-type{
-            width: 1.25em;
-            position: absolute;
-            fill: #313131;
-          }
-        }
-      }
+      aspect-ratio: #{'2 / 3'};
+      object-fit: cover;
+      border-radius: 4px;
+      pointer-events: none;
     }
   }
-  .card3{
-    background-color: #313131;
-    padding: var(--card-padding);
-    border-radius: $card-border-radius;
-    color: $pure-white;
+
+  // The stub is joined to its poster until it is ripped
+  .stub {
+    display: block;
+    width: 100%;
+    margin: -1px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--rank-ink);
+    font: inherit;
+    text-align: left;
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    translate: var(--x, 0) var(--y, 0);
+    rotate: var(--r, 0deg);
+    transition: transform 0.18s ease-out, filter 0.18s;
+    user-select: none;
+    -webkit-user-select: none;
+    &:focus-visible { outline: 3px solid var(--head); outline-offset: 4px; border-radius: 12px; }
+    &.torn { filter: drop-shadow(0 4px 8px #0006); }
+    &.held { cursor: grabbing; }
+    &.held.torn { filter: drop-shadow(0 14px 16px #0008); transform: scale(1.03); }
+    @media (hover: hover) {
+      &:not(.torn):not(.held):hover { transform: translateY(4px) rotate(1.2deg); }
+    }
+  }
+  .paper {
+    min-height: 134px;
+    padding: 22px #{unquote('clamp(10px, 3.7cqi - 26px, 18px)')};
+    background: var(--rank);
+  }
+  .outline {
+    flex: 1;
+    min-width: 0;
+    border: 3px solid var(--rank-ink);
+    border-radius: 10px;
+  }
+  .rank {
+    flex: 0 0 #{unquote('clamp(38px, 7.4cqi - 35px, 54px)')};
+    border-right: 3px solid var(--rank-ink);
+    font-family: $big-shoulders;
+    font-size: #{unquote('clamp(44px, 8.4cqi - 39px, 62px)')};
+    font-weight: $big-shoulders-black;
+    line-height: 1;
+  }
+  .words {
+    min-width: 0;
+    padding: 6px 8px 6px 11px;
+    font-size: 12px;
+    font-weight: $montserrat-medium;
+    line-height: 1.25;
+    b { display: block; margin-bottom: 3px; font-size: 14px; font-weight: $montserrat-bold; }
+  }
+
+  // The stats read as one long ticket, in four pieces that stay joined until a dashed line is cut
+  .stats {
+    --scaffold-gap: 0px;
+    --margin: 18px;
+    --band: 36px; // the space for a label
+    --number: #{unquote('min(62px, 5.6cqi)')};
+    --label: clamp(10px, 1.6cqi, 15px);
+    --band-dash: 3px;
     position: relative;
-    overflow: hidden; //for the watermark elements
-    h2{
-      margin-bottom: 0;
-    }
-    h3{
-      font-family: $montserrat;
-      text-transform: uppercase;
-      font-size: 1.3em;
-      margin-bottom: 0;
-    }
-    p{
-      padding: 0;
-      margin: 0;
-      line-height: 1.25;
-    }
-    .watermark{
-      font-family: $montserrat;
-      font-weight: $montserrat-black;
-      position: absolute;
-      font-size: 50rem;
-      line-height: 0.75;
-      color: rgba($pure-white, 0.1);
-      @include breakpoint(sm, down){
-        font-size: 35rem;
-      }
-      &:first-of-type{
-        top: -5rem;
-        left: -5rem;
-      }
-      &:last-of-type{
-        bottom: -5rem;
-        right: -5rem;
-      }
-    }
-    .poster-stack-wrapper{
-      margin-block-start: 4rem;
-      @include breakpoint(sm, down){
-        gap: 3rem 0;
-        padding-bottom: 0.625rem;
-      }
-    }
-    .poster-stack{
-      min-width: 0;
-      padding-inline: 0.9375rem;
-      @include breakpoint(sm, down){
-        padding-inline: 0.625rem;
-      }
-      position: relative;
-      transition: $run;
-      &:hover{
-        .first-film{
-          top: -8rem;
-          rotate: 3deg;
-          svg{
-            transition: $run;
-            rotate: 360deg;
-            &:first-of-type{
-              z-index: -1;
-              top: -1.75rem;
-              left: -2rem;
-            }
-            &:last-of-type{
-              right: -0.5em;
-              top: 6rem;
-            }
-          }
-        }
-        &:nth-of-type(2n){
-          .first-film{
-            transform-origin: 0% 50%;
-          }
-          &:hover{
-            .first-film{
-                rotate: -3deg;
-            }
-          }
-        }
-      }
-      img{
-        border-radius: $tile-radius-medium;
-        box-shadow: $pure-black $centered-shadow;
-      }
-      .sequel-poster{
-        z-index: 3;
-        position: relative;
-      }
-      .first-film{
-        transition: $run;
-        transform-origin: 100% 50%;
-        position: absolute;
-        width: 80%;
-        top: -1.5rem;
-        z-index: 2;
-        left: 50%;
-        transform: translateX(-50%);
-        svg{
-          transition: $run;
-          position: absolute;
-          rotate: 180deg;
-          &:first-of-type{
-            width: 6rem;
-            z-index: -1;
-            top: 2rem;
-            left: 2rem;
-            path{
-              fill: $popcorn-yellow2;
-            }
-          }
-          &:last-of-type{
-            width: 5rem;
-            right: 2em;
-            top: 6rem;
-          }
-        }
-      }
-      &:nth-of-type(3),&:nth-of-type(4){
-        z-index: 3;
-      }
+    container-type: inline-size;
+    grid-auto-rows: 1fr;
+    margin-top: 76px;
+    font-size: 15px;
+    font-weight: $montserrat-semibold;
+    text-align: center;
+    @include breakpoint(md, down) {
+      --margin: 14px;
+      --band: 27px;
+      --number: #{unquote('min(62px, 10.4cqi)')};
+      --label: clamp(10px, 3.4cqi, 15px);
     }
   }
+  // Only the far ends have notches, corners and padding
+  .stat {
+    --step: calc((100% - 2 * var(--corner)) / 4); // four notches, spaced evenly between the corners
+    padding: var(--margin) var(--pr, 0px) var(--margin) var(--pl, 0px);
+    background: var(--strip);
+    mask:
+      bite(var(--left, 0px), 0 50%) 0 var(--from, var(--corner)) / 100% var(--step) repeat-y,
+      bite(var(--right, 0px), 100% 50%) 0 var(--from, var(--corner)) / 100% var(--step) repeat-y,
+      bite(var(--tl, 0px), 0 0) 0 0 / 51% 51% no-repeat,
+      bite(var(--tr, 0px), 100% 0) 100% 0 / 51% 51% no-repeat,
+      bite(var(--bl, 0px), 0 100%) 0 100% / 51% 51% no-repeat,
+      bite(var(--br, 0px), 100% 100%) 100% 100% / 51% 51% no-repeat;
+    mask-composite: intersect, intersect, add, add, add, add;
+    @include breakpoint(md) {
+      & + .stat { margin-left: -3px; } // overlap, so no line shows between joined pieces when they tilt
+      &:nth-child(1) { --left: var(--hole); --tl: var(--corner); --bl: var(--corner); --pl: var(--margin); --fl: 3px; --rtl: 10px; --rbl: 10px; }
+      &:nth-child(4) { --right: var(--hole); --tr: var(--corner); --br: var(--corner); --pr: var(--margin); --fr: 3px; --rtr: 10px; --rbr: 10px; }
+    }
+    // Two rows of two. The sides of the outline carry on through the middle line.
+    @include breakpoint(md, down) {
+      --step: calc((100% - var(--corner)) / 4);
+      &:nth-child(odd) { --left: var(--hole); --pl: var(--margin); --fl: 3px; }
+      &:nth-child(even) { --right: var(--hole); --pr: var(--margin); --fr: 3px; margin-left: -3px; }
+      &:nth-child(1) { --tl: var(--corner); --rtl: 10px; }
+      &:nth-child(2) { --tr: var(--corner); --rtr: 10px; }
+      &:nth-child(-n + 2) { --fb: 0px; --tail: var(--margin); padding-bottom: 0; }
+      &:nth-child(n + 3) {
+        --from: 0px;
+        --ft: 0px;
+        margin-top: -3px;
+        padding-top: 0;
+        b { align-content: end; } // down by its label
+      }
+      &:nth-child(3) { --bl: var(--corner); --rbl: 10px; }
+      &:nth-child(4) { --br: var(--corner); --rbr: 10px; }
+    }
+  }
+  // One outline runs across all four, so each piece draws its slice and the lines meet at the dashes
+  .stat-frame {
+    display: grid;
+    grid-template-rows: 1fr calc(var(--band) - var(--fb, 3px)) var(--tail, 0px);
+    height: 100%;
+    border: 0 solid var(--strip-ink);
+    border-width: var(--ft, 3px) var(--fr, 0px) var(--fb, 3px) var(--fl, 0px);
+    border-radius: var(--rtl, 0px) var(--rtr, 0px) var(--rbr, 0px) var(--rbl, 0px);
+    font-size: inherit;
+    line-height: inherit;
+    b {
+      display: grid;
+      align-content: center;
+      padding-top: 0.1em;
+      font-family: $big-shoulders;
+      font-size: var(--number);
+      font-weight: $big-shoulders-black;
+      line-height: 1;
+    }
+    span {
+      display: grid;
+      align-content: center;
+      font-size: var(--label);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+  }
+  .stat, .cut {
+    translate: var(--sx, 0) var(--sy, 0);
+    rotate: var(--sr, 0deg);
+    transition: translate 0.55s cubic-bezier(0.3, 1.7, 0.5, 1), rotate 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+  }
+  .hop .stat {
+    animation: movies-hop 0.6s ease-out;
+    &:nth-child(2) { animation-delay: 0.07s; }
+    &:nth-child(3) { animation-delay: 0.14s; }
+    &:nth-child(4) { animation-delay: 0.21s; }
+  }
+
+  // The dashed lines. Cut from the bottom up, unless you start at the top and drag down.
+  .cut {
+    --open: url(/img/movies/cursors/scissors-down-open.svg);
+    --shut: url(/img/movies/cursors/scissors-down-shut.svg);
+    --point: 16 24;
+    position: absolute;
+    top: -18px;
+    bottom: -18px;
+    left: 25%;
+    width: 44px;
+    margin: 0 0 0 -22px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    cursor: var(--open) var(--point), pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    &.shut { cursor: var(--shut) var(--point), pointer; }
+    &.upward {
+      --open: url(/img/movies/cursors/scissors-up-open.svg);
+      --shut: url(/img/movies/cursors/scissors-up-shut.svg);
+      --point: 16 8;
+      .blade { top: calc(100% - 18px - (100% - 36px) * var(--cut, 0)); margin-top: -8px; }
+    }
+    &.cut-2 { left: 50%; }
+    &.cut-3 { left: 75%; }
+    // The dashes, then the slit that grows over them
+    &::before, &::after { content: ''; position: absolute; left: 50%; top: 18px; bottom: 18px; width: 3px; margin-left: -1.5px; }
+    // The dashes take the ticket's color where they cross its outline
+    &::before {
+      --foot: calc(var(--margin) + var(--band-dash, var(--band)));
+      background: linear-gradient(
+        var(--dash) var(--margin),
+        var(--strip) 0 calc(var(--margin) + var(--line, 3px)),
+        var(--dash) 0 calc(100% - var(--margin) - var(--band)),
+        var(--strip) 0 calc(100% - var(--margin) - var(--band) + var(--rule, 0px)),
+        var(--dash) 0 calc(100% - var(--foot)),
+        var(--strip) 0 calc(100% - var(--margin)),
+        var(--dash) 0
+      );
+      mask: repeating-linear-gradient(#000 0 8px, #0000 8px 14px) 0 3px;
+    }
+    &::after { background: var(--dash); transform: scaleY(var(--cut, 0)); transform-origin: 50% 0; }
+    &.upward::after { transform-origin: 50% 100%; }
+    &.apart {
+      cursor: pointer;
+      &::before, &::after { opacity: 0; }
+    }
+    &:focus-visible { outline: 2px solid #fff; box-shadow: 0 0 0 5px #000; border-radius: 8px; }
+  }
+  .blade {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: calc(18px + (100% - 36px) * var(--cut, 0));
+    width: 32px;
+    height: 32px;
+    margin: -24px 0 0 -16px;
+    background: var(--open);
+    opacity: 0;
+    pointer-events: none;
+    // No cursor on a touch screen, so the scissors wait at the start of a line
+    @media (hover: none) { opacity: 1; }
+  }
+  .shut .blade { background: var(--shut); }
+  .taped .blade { opacity: 0; }
+  .cutting .blade { opacity: 1; }
+  .apart .blade { display: none; }
+  .tape {
+    position: absolute;
+    left: 50%;
+    top: 9px;
+    width: 58px;
+    height: 21px;
+    margin-left: -29px;
+    rotate: -5deg;
+    background: linear-gradient(90deg, #fff6 0 2px, #0000 2px calc(100% - 2px), #fff6 calc(100% - 2px)), #fbf1cfd9;
+    box-shadow: 0 1px 3px #0005;
+    opacity: 0;
+    scale: 1.5;
+    transition: opacity 0.15s, scale 0.2s;
+    pointer-events: none;
+    & + .tape { top: auto; bottom: 9px; rotate: 4deg; }
+    @include breakpoint(sm, down) { width: 44px; margin-left: -22px; }
+  }
+  @media (hover: hover) {
+    .apart:hover .tape { opacity: 0.45; scale: 1; }
+  }
+  .taped .tape { opacity: 1; scale: 1; }
+
+  // With two rows, the first and last lines are half as tall and the middle one runs sideways
+  @include breakpoint(md, down) {
+    .cut-1 {
+      --band-dash: 0px;
+      left: 50%;
+      bottom: calc(50% - 18px);
+      &:not(.cutting) .blade { opacity: 0; }
+    }
+    .cut.cut-3 { --line: 0px; left: 50%; top: calc(50% - 18px); }
+    .cut.cut-2 {
+      --open: url(/img/movies/cursors/scissors-right-open.svg);
+      --shut: url(/img/movies/cursors/scissors-right-shut.svg);
+      --point: 24 16;
+      inset: 50% -12px auto;
+      width: auto;
+      height: 44px;
+      margin: -22px 0 0;
+      &::before, &::after { left: 12px; right: 12px; top: 50%; bottom: auto; width: auto; height: 3px; margin: -1.5px 0 0; }
+      &::before {
+        background: linear-gradient(
+          90deg,
+          var(--dash) var(--margin),
+          var(--strip) 0 calc(var(--margin) + 3px),
+          var(--dash) 0 calc(100% - var(--margin) - 3px),
+          var(--strip) 0 calc(100% - var(--margin)),
+          var(--dash) 0
+        );
+        mask: repeating-linear-gradient(90deg, #000 0 8px, #0000 8px 14px) 3px 0;
+      }
+      &::after { transform: scaleX(var(--cut, 0)); transform-origin: 0 50%; }
+      &.upward::after { transform-origin: 100% 50%; }
+      .blade { top: 50%; left: calc(36px + (100% - 48px) * var(--cut, 0)); margin: -16px 0 0 -24px; }
+      .tape { top: 50%; left: 0; margin: -10px 0 0; rotate: 85deg; }
+      .tape + .tape { left: auto; right: 0; bottom: auto; rotate: 94deg; }
+    }
+  }
+
+  .popcorn { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stub, .stat, .cut, .tape { transition: none; }
+    .hop .stat { animation: none; }
+  }
+}
+
+@keyframes movies-hop {
+  30% { transform: translateY(-26px) rotate(-2deg); }
+  62% { transform: none; }
+  78% { transform: translateY(-7px); }
 }

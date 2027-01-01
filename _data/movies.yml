@@ -1,0 +1,33 @@
+# The Movies section, in _includes/movies.html.
+# TODO: everything here is a placeholder until the 2026 numbers are in
+
+films: "00" # TODO: films watched
+
+# In order, and there need to be five. Posters are 2:3, and go in img/movies/posters/
+picks:
+  - title: TODO movie
+    take: "TODO: a one-line take goes here"
+    poster: /img/placeholder.svg
+  - title: TODO movie
+    take: "TODO: a one-line take goes here"
+    poster: /img/placeholder.svg
+  - title: TODO movie
+    take: "TODO: a one-line take goes here"
+    poster: /img/placeholder.svg
+  - title: TODO movie
+    take: "TODO: a one-line take goes here"
+    poster: /img/placeholder.svg
+  - title: TODO movie
+    take: "TODO: a one-line take goes here"
+    poster: /img/placeholder.svg
+
+# There need to be four, and about eight characters is the most that fits
+stats:
+  - number: "00%" # TODO
+    label: were rewatches
+  - number: Jan 0 # TODO
+    label: busiest day, 0 movies # TODO
+  - number: TODO
+    label: first watched
+  - number: 00 days # TODO
+    label: biggest watch gap
