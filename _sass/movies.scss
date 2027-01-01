@@ -48,6 +48,7 @@ $movies-gap: 10rem; // the white space above and below
   // Sizes inside scale with this, using cqi
   .scaffold-container {
     position: relative;
+    isolation: isolate; // keeps the FILM LOG ticket in front of the background
     container-type: inline-size;
     width: calc(100% - 40px);
     padding-inline: 0;
@@ -69,9 +70,9 @@ $movies-gap: 10rem; // the white space above and below
   // The FILM LOG ticket, sized from its own font size. Its half holes are down the sides.
   .tag {
     position: absolute;
-    top: -52px;
+    top: -57px; // tucks its lower edge behind the number
     left: -8px;
-    z-index: 1;
+    z-index: -1; // tucked behind the headline
     rotate: -7deg;
     font-size: 50px;
     line-height: 1;
@@ -99,7 +100,7 @@ $movies-gap: 10rem; // the white space above and below
   .tag-frame {
     display: flex;
     overflow: hidden;
-    padding: 0.06em 0.06em 0;
+    padding: 0.06em;
     border-radius: 0.18em;
     background: var(--tag-ink);
   }
@@ -109,23 +110,11 @@ $movies-gap: 10rem; // the white space above and below
     line-height: 0.92;
     text-transform: uppercase;
     white-space: nowrap;
-    small {
-      display: block;
-      padding: 0.5em 0 0.55em 0.24em; // the left side evens out the letter spacing
-      color: var(--tag);
-      font-family: $montserrat;
-      font-size: #{unquote('max(0.24em, 10px)')};
-      font-weight: $montserrat-bold;
-      line-height: 1;
-      letter-spacing: 0.24em;
-      text-align: center;
-      @include breakpoint(sm, down) { display: none; }
-    }
   }
   .tag-title {
     display: block;
     padding: 0.15em 0.28em 0.1em;
-    border-radius: 0.12em 0.12em 0 0;
+    border-radius: 0.12em;
     background: var(--tag);
   }
 

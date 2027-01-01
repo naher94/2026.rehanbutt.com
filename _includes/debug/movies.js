@@ -5,7 +5,7 @@
   if (!movies) return;
   const { section, settings } = movies;
   const original = Object.assign({}, settings);
-  const defaults = { look: 'neon', ticket: 'footer', banner: 'outline', folds: 'none' };
+  const defaults = { look: 'neon', ticket: 'nofooter', banner: 'outline', folds: 'none' };
   const picked = Object.assign({}, defaults);
 
   const style = document.createElement('style');
@@ -68,7 +68,8 @@
     #debug button[aria-pressed=true] .swatch { border-color: #fff5; }
 
     /* FILM LOG tickets. They have an outline, and a year down the side. */
-    .movies .tag-year, .movies .tag-back { display: none; }
+    .movies .tag-year, .movies .tag-back, .movies .tag-name small { display: none; }
+    @media (min-width: 640px) { .movies[data-ticket] .tag-name small { display: block; font: 700 1em/1 Montserrat, sans-serif; text-align: center; } }
     .movies[data-ticket] .tag-frame { padding: 0; border: .055em solid; border-radius: .17em; background: none; }
     .movies[data-ticket] .tag-title { padding: 0; background: none; }
     .movies[data-ticket] .tag-name { padding: .13em .24em .15em; }
@@ -77,6 +78,12 @@
       font: 900 .44em/1 'Big Shoulders Display', sans-serif; letter-spacing: .07em; text-align: center; }
     .movies[data-ticket="noyear"] .tag-year { display: none; }
     .movies[data-ticket="noyear"] .tag-name { padding-inline: .3em; }
+    /* Filled footer: like the one that ships, with Admit one on a solid band under the name */
+    .movies[data-ticket="footer"] .tag-frame { padding: .06em .06em 0; border: 0; border-radius: .18em; background: var(--tag-ink); }
+    .movies[data-ticket="footer"] .tag-name { padding: 0; }
+    .movies[data-ticket="footer"] .tag-title { padding: .15em .28em .1em; border-radius: .12em .12em 0 0; background: var(--tag); }
+    .movies[data-ticket="footer"] .tag-name small { margin: 0; padding: .5em 0 .55em .24em; color: var(--tag); font-size: max(.24em, 10px); letter-spacing: .24em; }
+    .movies[data-ticket="footer"] .tag-year { display: none; }
     /* Tear-off: no frame, and a row of punched holes between the year and the name */
     .movies[data-ticket="tearoff"] .tag-paper { padding-block: .14em; --bite: #0000 92%, #000;
       mask:
@@ -109,6 +116,7 @@
   // The pieces that only some tickets need
   const span = (className, text = '') => Object.assign(document.createElement('span'), { className, textContent: text });
   section.querySelector('.tag-frame').prepend(span('tag-year', '2026'));
+  section.querySelector('.tag-name').append(Object.assign(document.createElement('small'), { textContent: 'Admit one' }));
   section.querySelector('.tag').prepend(span('tag-back wide-ticket'), span('tag-back wide-ticket'));
   const headline = section.querySelector('.headline');
   headline.dataset.text = headline.textContent;
@@ -171,7 +179,7 @@
         original: 'Original', matinee: 'Matinee', curtain: 'Red curtain', popcorn: 'Popcorn', neon: 'Neon night', technicolor: 'Technicolor', acid: 'Acid',
         glasses: '3D glasses', golden: 'Golden hour', bubblegum: 'Bubblegum clash', bars: 'Test pattern', faded: 'Faded pattern', signoff: 'Sign-off'
       }), { preview: swatch }),
-      choice('ticket', 'Film log ticket', '', { footer: 'Filled footer', noyear: 'Admit one, no year', admit: 'Admit one, 2026', tearoff: 'Tear-off', stack: 'Stack' }),
+      choice('ticket', 'Film log ticket', '', { nofooter: 'No footer', footer: 'Filled footer', noyear: 'Admit one, no year', admit: 'Admit one, 2026', tearoff: 'Tear-off', stack: 'Stack' }),
       choice('banner', 'Bottom banner', '', { band: 'Filled footers', outline: 'Outlines only', line: 'Outlines with a line' }),
       choice('folds', 'Popcorn folds', '', { three: 'Three folds', none: 'A. No folds', one: 'B. One fold', creases: 'C. Creases', soft: 'D. Soft folds', bold: 'E. Two bold' }),
       range('pull', 'Pull distance', 'How far you pull before a stub snaps off. Lower is easier.', 30, 260, ' px'),

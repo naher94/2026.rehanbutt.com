@@ -3,7 +3,7 @@
 {%- assign movies = site.data.movies -%}
 <section class="movies" id="movies" aria-label="Movies Section">
   <div class="scaffold-container">
-    <p class="tag"><span class="tag-paper wide-ticket"><span class="tag-frame"><span class="tag-name"><span class="tag-title">Film log</span> <small>Admit one</small></span></span></span></p>
+    <p class="tag"><span class="tag-paper wide-ticket"><span class="tag-frame"><span class="tag-name"><span class="tag-title">Film log</span></span></span></span></p>
     <h2 class="headline">{{ movies.films }} films</h2>
     <ol class="picks scaffold-grid">
       {%- for pick in movies.picks %}
