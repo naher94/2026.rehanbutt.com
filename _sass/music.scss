@@ -1,302 +1,337 @@
+// The music section: the top five songs as gum sticks.
+//
+// From lg up all five are in view, and the one you point at grows. --u is one unit of the
+// 1440 wide design, so the whole picture scales together. Below lg the sticks swipe
+// sideways under the title, and everything is sized from their height, --h.
+//
+// ScaffoldCSS sets the container, rows, columns and gaps (see the classes in music.html).
+
+@function u($number){
+  @return calc(#{$number} * var(--u));
+}
+@function h($number){
+  @return calc(#{$number} * var(--h));
+}
+
+// The stick you point at, or reach with the keyboard, steps forward and the rest make room
+@mixin music-grow{
+  flex-grow: 1.48;
+  .stick{
+    inset: u(-14) 0;
+  }
+  .listen{
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 .music{
-  font-family: $poppins;
-  position: relative;
-  margin-top: 10rem;
+  --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --scaffold-container-width: 100%;
+  --scaffold-container-padding: 0;
+  --scaffold-container-padding-sm: 0;
+  --music-text: #{$pure-black};
+  --minutes-bg: #f1f1f3;
+  --h: clamp(320px, 100svh - 90px, 600px);
+  container-type: inline-size;
+  margin-block: 4rem;
+  font-family: $syne;
+  font-weight: $syne-regular;
+  color: var(--music-text);
+  @media (prefers-color-scheme: dark){
+    --music-text: #{$pure-white};
+    --minutes-bg: #{$navy-black-l1};
+  }
   h2{
-    font-family: $poppins;
-    font-weight: $poppins-extrabold;
+    font-weight: $syne-extrabold;
     text-transform: uppercase;
-    line-height: 2;
-    margin-bottom: 0;
-    .vertical{
+    white-space: nowrap;
+  }
+  .scaffold-container{
+    --u: calc(min(100cqi, 1440px) / 1440);
+  }
+  @include breakpoint(lg){
+    --scaffold-container-width: 1440px;
+    .scaffold-container{
+      --scaffold-container-padding: #{u(40)};
+    }
+  }
+}
+
+:where(.music) :is(h2, h3, p, ol){
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+.sticks{
+  --scaffold-gap: 12px;
+  list-style: none;
+  li{
+    position: relative;
+    flex: none;
+    width: clamp(170px, 50cqi, 220px);
+    height: var(--h);
+  }
+}
+
+.stick{
+  --scaffold-gap: 0;
+  --pad: 16px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: var(--pad);
+  border-radius: 24px;
+  background: var(--stick);
+  &, &:hover, &:focus{
+    color: var(--stick-text);
+  }
+  &:focus-visible{
+    outline: 3px solid var(--music-text);
+    outline-offset: 3px;
+  }
+  // The cover melts into the color above it
+  img{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: h(0.4583);
+    object-fit: cover;
+    filter: none; // dark mode dims images, which would show the edge
+    mask-image: linear-gradient(transparent, rgba($pure-black, 0.2) 20%, $pure-black 58%);
+  }
+  h3{
+    position: relative;
+    width: 170px; // fixed, so titles don't wrap differently while a stick grows
+    max-width: 100%;
+    font-size: 26px;
+    font-weight: $syne-bold;
+    line-height: 1.2;
+  }
+  .artist{
+    position: relative;
+    margin-top: 4px;
+    font-size: 19px;
+    line-height: 1.26;
+  }
+  .play-count{
+    position: absolute;
+    bottom: calc(#{h(0.6084)} - 130px);
+    left: 12px;
+    font-size: 130px;
+    line-height: 1;
+  }
+  .listen{
+    display: none;
+  }
+}
+
+@include breakpoint(lg, down){
+  .music-row{
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline-start: calc(#{h(0.125)} + 56px);
+    scrollbar-width: none;
+    padding-block: 40px;
+    padding-inline-end: 16px;
+    &::-webkit-scrollbar{
+      display: none;
+    }
+  }
+
+  // MUSIC stays put while the minutes and sticks slide under it
+  .music-title{
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    flex: none;
+    width: calc(#{h(0.125)} + 32px);
+    pointer-events: none;
+    h2{
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 16px;
+      width: h(0.125);
+      height: var(--h);
       writing-mode: vertical-rl;
-      font-size: 15rem;
+      rotate: 180deg;
+      text-align: center;
+      font-size: h(0.1765);
+      line-height: h(0.125);
+    }
+  }
+
+  // Four blurs, each stronger and ending sooner than the last, over a fade to the page color.
+  // They stay hidden until you swipe, so browsers without scroll animations get a clean edge.
+  .music-blur{
+    &::before{
+      content: "";
+      position: absolute;
+      inset: -40px calc(100% - #{h(0.125)} - 20px) -40px 0;
+      background: semantic-color(page-bg);
+    }
+    &::after, i{
+      position: absolute;
+      inset-block: -40px;
+      left: calc(#{h(0.125)} + 20px);
+      opacity: 0;
+    }
+    &::after{
+      content: "";
+      width: 40px;
+      background: linear-gradient(to right, semantic-color(page-bg), transparent);
+    }
+    @each $blur, $width in (2px: 44px, 4px: 34px, 8px: 24px, 14px: 14px){
+      i:nth-child(#{index((2px 4px 8px 14px), $blur)}){
+        width: $width;
+        backdrop-filter: blur($blur);
+        mask-image: linear-gradient(to right, $pure-black 50%, transparent);
+      }
+    }
+    @supports (animation-timeline: scroll()){
+      &::after, i{
+        animation: music-blur linear both;
+        animation-timeline: scroll(nearest inline);
+        animation-range: 0 40px;
+      }
+    }
+  }
+  @keyframes music-blur{
+    to{
+      opacity: 1;
+    }
+  }
+
+  .minutes{
+    flex: none;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    height: var(--h);
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--minutes-bg);
+    line-height: 1;
+    scroll-snap-align: start;
+    .number{
+      font-size: h(0.166);
+      line-height: 0.75;
+    }
+    .label{
+      font-size: h(0.0565);
+      line-height: 1.2;
+      span{
+        display: block;
+      }
+    }
+  }
+
+  .sticks{
+    flex: none;
+    margin-inline-start: 12px;
+    li{
+      scroll-snap-align: start;
+    }
+  }
+}
+
+@include breakpoint(lg){
+  .music-row{
+    align-items: flex-end;
+    row-gap: u(48);
+  }
+  .music-blur{
+    display: none;
+  }
+  .music-title h2{
+    margin-left: u(-9);
+    font-size: u(137);
+    line-height: 0.66;
+  }
+  .minutes{
+    flex-direction: column;
+    align-items: flex-end;
+    .number{
+      margin-bottom: u(22);
+      font-size: u(92);
+      line-height: 0.8;
+    }
+    .label{
+      margin-bottom: u(-5);
+      font-size: u(24);
       line-height: 1;
     }
-    @include breakpoint(sm, down){
-      display: flex;
-      justify-content: center;
-      letter-spacing: 4rem;
-      .text-fit{
-        display: none;
-      }
-    }
-    @include breakpoint(sm){
-      .vertical{
-        display: none;
-      }
-    }
   }
-  .total-listen{
-    background-color: semantic-color(music-total-bg);
-    backdrop-filter: blur(10px);
-    padding-inline: 1em;
-    padding-block: 0.25em;
-    border: 2px solid semantic-color(music-total-border);
-    border-radius: $pill-radius;
-    display: inline-block;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 1.25em;
-    p{
-      display: inline-block;
-      padding: 0;
-      margin: 0;
-      span{
-        font-weight: $poppins-extrabold;
-      }
-    }
-    @include breakpoint(sm, down){
-      writing-mode: vertical-rl;
-      font-size: 2em;
-      top: 45%;
-      transform: translate(-50%, -45%);
-    }
-  }
-  .list-wrapper{
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    padding-inline: 2em;
-    @include breakpoint(sm, down){
-      padding-inline: 1.5em;
-      margin-block-start: -3em;
-    }
-  }
-  .song-container{
-    a, .text-container{
-      width: 100%;
-    }
-    width: 20%;
-    align-self: flex-start;
-    @include breakpoint(sm, down){
-      width: 100%;
-      &:nth-of-type(even){
-        justify-content: flex-end;
-      }
-      a{
-        width: 45%;
-      }
-    }
-    &:nth-of-type(even){
-      align-self: flex-end;
-      .text-container{
-        order: 2;
-        margin-block-start: 0.5em;
-        margin-block-end: 0;
-      }
-    }
-    &:nth-of-type(1){
-      rotate: -5deg;
-      --cd-case-color: rgba(157, 29, 134, 0.4);
-    }
-    &:nth-of-type(2){
-      rotate: -10deg;
-      --cd-case-color: rgba(154, 24, 24, 0.4);
-    }
-    &:nth-of-type(3){
-      rotate: 13deg;
-      --cd-case-color: rgba(157, 29, 134, 0.4);
 
+  .sticks{
+    --scaffold-gap: #{u(16)};
+    width: 100%;
+    li{
+      flex: 1 1 0;
+      min-width: 0;
+      height: u(776);
+      transition: flex-grow 0.4s var(--spring);
     }
-    &:nth-of-type(4){
-      rotate: 8deg;
-      --cd-case-color: rgba(29, 106, 157, 0.4);
+  }
+  .stick{
+    --pad: #{u(20)};
+    border-radius: u(28);
+    transition: inset 0.4s var(--spring);
+    img{
+      height: u(360);
     }
-    &:nth-of-type(5){
-      rotate: -16deg;
-      --cd-case-color: rgba(60, 67, 92, 0.4);
+    h3{
+      width: u(216);
+      max-width: none;
+      font-size: u(32);
     }
-    a{
-      color: semantic-color(text);
-      &:hover{
-        .cover{
-          transform: rotateY(-40deg);
-          box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.5);
-        }
-      }
+    .artist{
+      margin-top: u(6);
+      font-size: u(21);
     }
-    .text-container{
-      background-color: semantic-color(music-text-bg);
-      padding: 0.5em;
-      border-radius: 15px;
-      box-shadow: $centered-shadow rgba($pure-black, 0.25);
-      margin-block-end: 0.5em;
-      backdrop-filter: blur(10px);
-      h3{
-        font-size: 1em;
-        font-weight: $poppins-bold;
-        margin-bottom: 0;
-        margin-inline-end: 0.5em;
-      }
-      p{
-        padding: 0;
-        margin: 0;
-        font-size: 0.75em;
-      }
-      .play-count{
-        font-weight: $poppins-light;
-      }
-      svg{
-        g{
-          g{
-            fill: semantic-color(text);
-          }
-        }
-      }
+    .play-count{
+      bottom: u(270);
+      left: u(14);
+      font-size: u(196);
     }
-    .cd-case {
-      perspective: 900px;
-      -webkit-perspective: 900px;
-      box-shadow: $centered-shadow rgba($pure-black, 0.25),
-        inset 0px 0px 20px 2px rgba(0, 0, 0, 0.2),
-        inset 0px 0px 5px 1px rgba(255, 255, 255, 0.6),
-        inset 0px 0px 0px 1px rgba(255, 255, 255, 0.2);
-      padding: 0.5em;
-      padding-left: 0em;
+    .listen{
       display: flex;
-      border-radius: 15px;
-      align-items: center;
-      background-color: var(--cd-case-color);
-      // NOTE .blur-container is only needed due to a Safari bug when you use backdrop-filter / other filters on a parent element, it can break 3D transforms like rotateY() on child elements.
-      .blur-container{
-        backdrop-filter: blur(10px);
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        border-radius: 15px;
-      }
-      .cd{
-        width: calc(100% - 1.5em - 0.5em - 1em);
-        aspect-ratio: 1/1;
-        position: absolute;
-        right: 1em;
-        --diameter: 200px;
-        --c-white: #fff;
-        /* naming things is hard */
-        /* https://www.color-name.com */
-        --c-anti-flash-white: #f3f3f3;
-        --c-gainsboro: #ddd;
-        --c-mid-gray: #bbb;
-        --c-dark-gray: #aaa;
-        --c-granite-gray: #666;
-        --c-light-periwinkle: #c0c8e3;
-        --c-platinum: #e8d4e9;
-        --c-violet-100: #d9ccee;
-        --c-pink-lavender: #d7b0c5;
-        --c-languid-lavender: #cec0e3;
-        --c-violet-150: #ccbccd;
-        --c-black-shadows: #c6b1bc;
-        --c-stale-beige: #eef6d3;
-        --c-light-moss-green: #a7dda7;
-        flex: 0 0 auto;
-        border-radius: 9999px;
-        border: 5px solid var(--c-gainsboro);
-        bacground-color: var(--c-mid-gray);
-        background-image: conic-gradient(
-          var(--c-white),
-          var(--c-anti-flash-white),
-          var(--c-gainsboro),
-          var(--c-mid-gray),
-          var(--c-dark-gray),
-          var(--c-black-shadows),
-          var(--c-pink-lavender),
-          var(--c-white),
-          var(--c-stale-beige),
-          var(--c-light-moss-green),
-          var(--c-languid-lavender),
-          var(--c-platinum),
-          var(--c-pink-lavender),
-          var(--c-gainsboro),
-          var(--c-anti-flash-white),
-          var(--c-white),
-          var(--c-gainsboro),
-          var(--c-mid-gray),
-          var(--c-dark-gray),
-          var(--c-black-shadows),
-          var(--c-pink-lavender),
-          var(--c-white),
-          var(--c-stale-beige),
-          var(--c-light-moss-green),
-          var(--c-light-periwinkle),
-          var(--c-languid-lavender),
-          var(--c-platinum),
-          var(--c-pink-lavender),
-          var(--c-mid-gray),
-          var(--c-gainsboro),
-          var(--c-white)
-        );
-        animation-name: spin;
-        animation-duration: 4000ms;
-        animation-iteration-count: infinite;
-        animation-timing-function: linear;
-        &::before {
-          --diameter: 84px;
-          content: "";
-          display: block;
-          position: absolute;
-          z-index: 1;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          background: transparent;
-          height: var(--diameter);
-          width: var(--diameter);
-          border: 19px solid var(--c-granite-gray);
-          border-radius: inherit;
-          opacity: 0.8;
-          mix-blend-mode: hard-light;
-          box-sizing: border-box;
-        }
-        .center-circle{
-          width: 2em;
-          aspect-ratio: 1/1;
-          background-color: var(--cd-case-color);
-          backdrop-filter: blur(10px);
-          border-radius: 10000px;
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-        }
-        @keyframes spin {
-          0% {
-            transform: rotate(0deg);
-          }
-          100% {
-            transform: rotate(720deg);
-          }
-        }
+      gap: u(14);
+      margin-top: u(23);
+      padding: u(11) u(20);
+      border-radius: $pill-radius;
+      background: var(--stick-text);
+      color: var(--stick);
+      font-size: u(18);
+      font-weight: $syne-bold;
+      line-height: 1.33;
+      opacity: 0;
+      scale: 0.8;
+      transform-origin: left center;
+      transition: opacity 0.2s, scale 0.4s var(--spring);
+      svg{
+        height: 1em;
       }
     }
-    .cover {
-      transition: all 0.8s;
-      transform-origin: left;
-      border-radius: 5px;
-      box-shadow: 0px 0px 5px -2px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
-      background-color: black;
-      width: 100%;
-      aspect-ratio: 1/1;
-      z-index: 1;
+  }
+
+  @media (hover: hover){
+    .sticks li:hover{
+      @include music-grow;
     }
-    .spine {
-      background: linear-gradient(
-        rgba(255, 255, 255, 0.2) 0%,
-        rgba(255, 255, 255, 0.1) 100%
-      );
-      box-shadow: 1px 0 7px -1px rgba(0, 0, 0, 0.1) inset;
-      background-color: var(--cd-case-color);
-      width: 1em;
-      height: 70%;
-      margin-right: 0.5em;
-      border-radius: 0 5px 5px 0;
+  }
+  .sticks li:focus-within:has(:focus-visible){
+    @include music-grow;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sticks li, .stick, .stick .listen{
+      transition: none;
     }
   }
 }

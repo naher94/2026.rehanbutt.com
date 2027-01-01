@@ -90,9 +90,6 @@ $semantic-colors:(
     events-bg: #F1F1F1,
     events-h2: $navy-black,
     film-log-h2: #313131,
-    music-text-bg: rgba($pure-white, 0.5),
-    music-total-bg: rgba($pure-white, 0.6),
-    music-total-border: rgba($pure-black, 0.1),
     fave-border: #ccc,
     skills-accent: #e5e5e5,
     wrap-up-card-bg: $pure-white,
@@ -105,9 +102,6 @@ $semantic-colors:(
     events-bg: $navy-black,
     events-h2: $pure-white,
     film-log-h2: $pure-white,
-    music-text-bg: rgba($pure-white, 0.15),
-    music-total-bg: rgba($navy-black, 0.6),
-    music-total-border: rgba($pure-white, 0.2),
     fave-border: $navy-black-d9,
     skills-accent: $navy-black-l2,
     wrap-up-card-bg: $navy-black,
@@ -322,6 +316,7 @@ $space-grotesk-bold: 700;
 
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap');
 $syne: "Syne", sans-serif;
+$syne-regular: 400;
 $syne-bold: 700;
 $syne-extrabold: 800;
 

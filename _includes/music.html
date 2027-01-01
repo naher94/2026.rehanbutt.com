@@ -1,48 +1,30 @@
-<section class="music scaffold-container" id="music" aria-label="Music Section">
-  <h2>
-    <span class="text-fit">
-      <span><span>music</span></span>
-      <span aria-hidden="true">music</span>
-    </span>
-    <span class="vertical">music</span>
-  </h2>
-
-  <div class="total-listen">
-    <!-- Stats as of Dec 31st -->
-    <p><span>0</span>mins</p>
-    <p>of music listened to</p>
-  </div>
-  
-  <div class="list-wrapper scaffold-flex scaffold-justify-between">
-  {%- for song in site.songs -%}
-    <div class="song-container scaffold-flex">
-      {% capture song-content %}
-      <div class="text-container">
-        <div class="scaffold-flex scaffold-items-center">
+{%- comment -%} The top five songs as gum sticks, from _songs. Sizes are in _sass/music.scss. {%- endcomment -%}
+<section class="music" id="music" aria-label="Music Section">
+  <div class="scaffold-container">
+    <div class="music-row scaffold-flex scaffold-items-stretch scaffold-justify-between">
+      <div class="music-title">
+        <h2>Music</h2>
+        <div class="music-blur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      {%- comment -%} TODO: 2025's total, replace with 2026's {%- endcomment %}
+      <p class="minutes scaffold-flex scaffold-items-center scaffold-justify-between">
+        <span class="number">19,046</span>
+        <span class="label">minutes of music <span>listened to</span></span>
+      </p>
+      <ol class="sticks scaffold-flex scaffold-flex-nowrap">
+      {%- for song in site.songs %}
+        <li style="--stick: {{ song.color }}; --stick-text: {{ song.text-color }}">
+          {%- capture stick %}
+          <img src="/img/music/{{ song.album-cover }}" width="400" height="400" loading="lazy" alt="">
           <h3>{{ song.song-name }}</h3>
-          <div>
-            {%- include_relative img/music/share-arrow.svg -%}
-          </div>
-        </div>
-        <div class="scaffold-flex scaffold-justify-between">
-          <p class="artist">{{ song.artist }}</p>
-          <p class="play-count">{{ song.play-count }} plays</p>
-        </div>
-      </div>
-      <div class="cd-case">
-        <div class="blur-container"></div>
-        <div class="spine"></div>
-        <div class="cd">
-          <div class="center-circle"></div>
-        </div>
-        <div class="cover">
-          <img src="../img/music/{{ song.album-cover }}" alt="Album cover for {{ song.song-name }} by {{ song.artist }}">
-        </div>
-      </div>
-      {% endcapture %}
-      {%- include external-link.html link=song.link content=song-content css-class="scaffold-flex" -%}
+          <span class="artist">{{ song.artist }}</span>
+          <span class="listen scaffold-flex scaffold-items-center" aria-hidden="true">Listen {% include_relative img/speaking/arrow-right.svg %}</span>
+          <span class="play-count">{{ song.play-count }}<span class="visually-hidden"> plays</span></span>
+          {%- endcapture %}
+          {%- include external-link.html link=song.link content=stick css-class="stick scaffold-flex scaffold-flex-col scaffold-flex-nowrap scaffold-items-start" -%}
+        </li>
+      {%- endfor %}
+      </ol>
     </div>
-  {%- endfor -%}
   </div>
-
 </section>

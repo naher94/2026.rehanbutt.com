@@ -25,6 +25,10 @@ The video tiles are in `_data/web_tiles.yml`, and their videos go in `img/websit
 
 The words are in `_includes/speaking.html`, the photos in `img/speaking/` and the spot shapes in `_includes/speaking-spots.html`. Positions in `_sass/speaking.scss` use the numbers from the Sketch design (390 wide on phones, 1440 on desktop) and scale with the screen.
 
+## Music section
+
+Each song is a file in `_songs`, in order, with its cover in `img/music/`. `color` is picked by hand from the cover, and `text-color` needs to be readable on it. The total minutes are in `_includes/music.html`. In `_sass/music.scss`, all five sticks show from 1024px up and grow on hover; below that they swipe.
+
 ## Tools carousel
 
 The slides are in `_data/tools.yml`. There are two animations, slide and wipe, set by `data-animation` in `_includes/tools.html`. The timing is at the top of `_sass/tools.scss`.
