@@ -18,6 +18,7 @@
 - name: Speaking
   id: speaking
   icon: speaking
+  script: speaking
   show: true
 
 - name: Music

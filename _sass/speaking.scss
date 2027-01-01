@@ -333,4 +333,41 @@ $small-spots-desktop: (
       display: none;
     }
   }
+  // They look clickable because they are: js/speaking.js adds .is-popping on a click
+  @media (prefers-reduced-motion: no-preference){
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale 0.3s var(--spring), rotate 0.3s var(--spring);
+    @media (hover: hover){
+      &:hover{
+        scale: 1.12;
+        rotate: -8deg;
+      }
+    }
+    &.is-popping{
+      animation: spot-pop 0.9s;
+    }
+  }
+}
+
+// A quick swell and it's gone, a beat of nothing, then it splats back in.
+// There is no last step, so it settles into whatever it was, hovered or not.
+@keyframes spot-pop{
+  14%{
+    scale: 1.3;
+    animation-timing-function: ease-in;
+  }
+  30%, 48%{
+    scale: 0;
+    rotate: 40deg;
+    animation-timing-function: ease-out;
+  }
+  66%{
+    scale: 1.25 1.1;
+    rotate: -10deg;
+  }
+  80%{
+    scale: 0.92 1;
+    rotate: 3deg;
+  }
 }

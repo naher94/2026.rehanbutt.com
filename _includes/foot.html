@@ -13,6 +13,7 @@
 <script src="/js/app.js" type="text/javascript"></script>
 <script src="/js/water-title.js" type="text/javascript"></script>
 <script src="/js/section-links.js" type="text/javascript"></script>
+<script src="/js/fireworks.js" type="text/javascript"></script>
 <script src="/js/shape-wave.js" type="text/javascript"></script>
 <script src="/js/tools.js" type="text/javascript"></script>
 {%- assign sections = site.data.sections | where: "show", true -%}
@@ -31,6 +32,9 @@
     {% include debug/water-title.js %}
     {% include debug/tools.js %}
     {% include debug/film-credit.js %}
+    {% include debug/speaking.js %}
+    {% include debug/timeline.js %}
+    {% include debug/fireworks.js %}
   }
 </script>
 {%- endif %}

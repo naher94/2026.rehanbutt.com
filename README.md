@@ -23,7 +23,7 @@ The video tiles are in `_data/web_tiles.yml`, and their videos go in `img/websit
 
 ## Speaking section
 
-The words are in `_includes/speaking.html`, the photos in `img/speaking/` and the spot shapes in `_includes/speaking-spots.html`. Positions in `_sass/speaking.scss` use the numbers from the Sketch design (390 wide on phones, 1440 on desktop) and scale with the screen.
+The words are in `_includes/speaking.html`, the photos in `img/speaking/` and the spot shapes in `_includes/speaking-spots.html`. Positions in `_sass/speaking.scss` use the numbers from the Sketch design (390 wide on phones, 1440 on desktop) and scale with the screen. The little spots pop when clicked, with a sound made in `js/speaking.js`. There are seven to choose from at the top of that file.
 
 ## Music section
 
@@ -39,7 +39,7 @@ The slides are in `_data/tools.yml`. There are two animations, slide and wipe, s
 
 ## Debug mode
 
-On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel and the film credit parallax. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
+On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel, the film credit parallax, the Speaking spot sounds and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
 
 ### Keeping it off the live site
 

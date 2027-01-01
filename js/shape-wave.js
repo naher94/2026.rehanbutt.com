@@ -181,6 +181,12 @@
     start();
   }
 
+  // A ripple someone asked for, which also gets a sound
+  function firework(x, y) {
+    ripple(x, y, false);
+    window.fireworks.play((x / width) * 2 - 1);
+  }
+
   function showStill() {
     revealed = true;
     waves = [];
@@ -203,7 +209,7 @@
   footer.addEventListener('click', (event) => {
     if (reducedMotion.matches || event.target.closest('.key, .footer-bar')) return;
     const { x, y } = position(event);
-    ripple(x, y, false);
+    firework(x, y);
   });
 
   // The keys in "Happy ⌘N Year". Most browsers keep ⌘N, and Ctrl+N on Windows, for opening
@@ -216,7 +222,7 @@
     if (event.repeat) return;
     const keys = footer.querySelector('.keys').getBoundingClientRect();
     const { x, y } = position({ clientX: keys.left + keys.width / 2, clientY: keys.top + keys.height / 2 });
-    ripple(x, y, false);
+    firework(x, y);
   });
 
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) showStill(); });

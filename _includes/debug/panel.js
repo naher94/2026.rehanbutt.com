@@ -26,7 +26,7 @@
     #debug label { display: grid; grid-template-columns: 1fr auto; gap: 0 0.5rem; margin: 0 0 0.6rem; color: #fff; font: inherit; }
     #debug input[type=range] { grid-column: 1 / -1; width: 100%; margin: 0.2rem 0 0; accent-color: #fff; }
     #debug input[type=color] { width: 2.5rem; height: 1.5rem; padding: 0; border: 1px solid #555; background: none; }
-    #debug .buttons { display: flex; gap: 0.4rem; margin: 0.2rem 0 0.8rem; }
+    #debug .buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.2rem 0 0.8rem; }
     #debug .buttons:last-child { margin-bottom: 0; }
     #debug button { flex: 1; margin: 0; padding: 0.45rem 0.3rem; border: 1px solid #555; border-radius: 0.4rem; background: #222; color: #fff; font: inherit; cursor: pointer; }
     #debug button:hover { background: #333; }
