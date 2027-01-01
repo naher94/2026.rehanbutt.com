@@ -1,10 +1,9 @@
 ---
-# TODO: a 2025 song standing in until the 2026 top five are ready
-album-cover: "play.jpg" # square, in img/music, ideally 800px or more
-song-name: Azizam
-artist: Ed Sheeran
-play-count: 30
-link: "https://youtu.be/MI9ZpIKgyf0"
-color: "#f9cbe2" # picked from the cover
-text-color: "#1f2937"
+album-cover: "you-got-me.jpg" # square, in img/music, 1200px
+song-name: You Got Me
+artist: Dualities
+play-count: 22
+link: "https://youtu.be/PV7UJtyzarQ"
+color: "#cf9a4f" # picked from the cover
+text-color: "#231f1d"
 ---
