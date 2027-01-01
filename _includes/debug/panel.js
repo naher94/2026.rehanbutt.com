@@ -22,6 +22,12 @@
     #debug:not([open]) { width: auto; }
     #debug summary { padding: 10px 14px; font-weight: 600; cursor: pointer; }
     #debug summary:hover { background: #f4f4f4; }
+    #debug > summary { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; background: #222; color: #fff; font-size: 16px; font-weight: 700; list-style: none; }
+    #debug > summary::-webkit-details-marker { display: none; }
+    #debug > summary:hover { background: #3a3a3a; }
+    #debug > summary::after { content: ''; width: 7px; height: 7px; margin-top: 4px; border: solid; border-width: 2px 0 0 2px; rotate: 45deg; }
+    #debug[open] > summary::after { margin-top: -4px; rotate: 225deg; }
     #debug details { border-top: 1px solid #e6e6e6; }
     #debug .controls { display: grid; gap: 14px; padding: 4px 14px 14px; }
     #debug label { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; margin: 0; color: inherit; font: inherit; font-weight: 600; }
@@ -40,7 +46,8 @@
     #debug .choices.previews button:hover { background: #f1f1f1; }
     #debug .choices button[aria-pressed=true] { background: #222; color: #fff; }
     #debug :is(button, summary, input):focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
-    #debug summary:focus-visible { outline-offset: -2px; border-radius: 12px; }`;
+    #debug summary:focus-visible { outline-offset: -2px; border-radius: 12px; }
+    #debug > summary:focus-visible { outline-color: #fff; outline-offset: -4px; }`;
   document.head.append(style);
 
   function make(tag, props, ...children) {
