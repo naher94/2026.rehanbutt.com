@@ -43,11 +43,6 @@
   script: website
   show: true
 
-- name: Berry Budget
-  id: berries
-  icon: berry
-  show: true
-
 - name: Skills
   id: skills
   icon: brain

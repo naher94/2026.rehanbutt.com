@@ -43,7 +43,5 @@ collections:
     output: false
   web-stats:
     output: false
-  berries:
-    output: false
 
 exclude: [Gemfile, Gemfile.lock, README.md, vendor]
