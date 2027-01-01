@@ -308,6 +308,10 @@ $movies-gap: 10rem; // the white space above and below
       font-size: var(--number);
       font-weight: $big-shoulders-black;
       line-height: 1;
+      &.long {
+        font-size: calc(var(--number) * 0.48);
+        text-wrap: balance;
+      }
     }
     span {
       display: grid;

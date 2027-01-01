@@ -24,7 +24,7 @@
     <div class="stats scaffold-grid">
       {%- for stat in movies.stats %}
       <div class="stat scaffold-grid-span-half md:scaffold-grid-span-quarter">
-        <p class="stat-frame"><b>{{ stat.number }}</b> <span>{{ stat.label }}</span></p>
+        <p class="stat-frame"><b{% if stat.number.size > 12 %} class="long"{% endif %}>{{ stat.number }}</b> <span>{{ stat.label }}</span></p>
       </div>
       {%- endfor %}
       {%- for line in (1..3) %}
