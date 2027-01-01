@@ -5,6 +5,11 @@
     <span class="visually-hidden">Happy New Year</span>
     <span class="new-year-text" aria-hidden="true">
       <span>Happy</span>
+      {%- comment -%} TODO: show Ctrl instead of ⌘ on Windows and Linux. "Ctrl" needs a smaller size to fit the
+        key, and its letters added to the Inconsolata link in _sass/variables.scss, which only loads ⌘ and N.
+        TODO: revisit the shortcut in js/shape-wave.js, it isn't consistent across platforms. Browsers keep ⌘N,
+        and Ctrl+N on Windows, for a new window, so only Ctrl+N on a Mac is known to work. Options: N on its
+        own, or making these keys clickable. Test on Windows and iPad. {%- endcomment %}
       <span class="keys">
         <span class="key"><span class="command">⌘</span></span>
         <span class="key">N</span>

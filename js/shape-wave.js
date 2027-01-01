@@ -1,6 +1,7 @@
 /*
  * Field of small shapes behind the footer. They swell around the pointer, and a
- * ring ripples out when the footer scrolls into view or its background is clicked.
+ * ring ripples out when the footer scrolls into view, its background is clicked, or
+ * ⌘N or Ctrl+N is pressed.
  *
  * Based on "Shape Wave" by Stijn Van Minnebruggen (MIT)
  * https://codepen.io/donotfold/pen/yyapzOP
@@ -29,6 +30,7 @@
   let pointer = { x: 0, y: 0, activity: 0 };
   let revealed = false;  // the edges only fill in once the first ripple has passed them
   let visible = false;
+  let inView = false;    // enough of the footer to react to the keyboard
   let frame = 0, lastTime = 0;
 
   const smoothstep = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
@@ -204,6 +206,19 @@
     ripple(x, y, false);
   });
 
+  // The keys in "Happy ⌘N Year". Most browsers keep ⌘N, and Ctrl+N on Windows, for opening
+  // a new window and never tell the page, so Ctrl+N on a Mac is the dependable one.
+  document.addEventListener('keydown', (event) => {
+    if (!inView || reducedMotion.matches || event.key.toLowerCase() !== 'n') return;
+    if (event.metaKey === event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    const keys = footer.querySelector('.keys').getBoundingClientRect();
+    const { x, y } = position({ clientX: keys.left + keys.width / 2, clientY: keys.top + keys.height / 2 });
+    ripple(x, y, false);
+  });
+
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) showStill(); });
 
   if (reducedMotion.matches) revealed = true;
@@ -213,8 +228,9 @@
   new IntersectionObserver((entries) => {
     const entry = entries[entries.length - 1];
     visible = entry.isIntersecting;
+    inView = entry.intersectionRatio >= 0.25;
     if (!visible || reducedMotion.matches) return;
-    if (!revealed && !waves.length && entry.intersectionRatio >= 0.25) {
+    if (!revealed && !waves.length && inView) {
       ripple(width / 2, height / 2, true);
     } else {
       start();
