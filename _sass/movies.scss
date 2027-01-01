@@ -19,7 +19,6 @@ $movies-gap: 10rem; // the white space above and below
 
   --bg: #{$neon-navy};
   --head: #{$neon-pink};
-  --card: #eef0ff; // around the posters
   --rank: #{$neon-teal}; // the stubs
   --rank-ink: #{$neon-navy};
   --strip: #{$neon-pink}; // the stats
@@ -147,21 +146,66 @@ $movies-gap: 10rem; // the white space above and below
     @include breakpoint(sm, down) {
       &:first-child { justify-self: center; width: 66%; }
       &:nth-child(odd):not(:first-child) { margin-top: 28px; }
+      &:not(:first-child) { --title: #{unquote('min(21px, 5.5cqi)')}; } // two to a row
     }
     &:has(.torn) { z-index: 2; }
     &:has(.held) { z-index: 3; }
   }
+  .tinted { --rank: var(--poster-color); --rank-ink: var(--poster-ink); }
+  // The whole poster sits inside a colored line. Around it is a soft, dark mirror of its own edges.
   .poster {
-    padding: 30px #{unquote('clamp(10px, 2.8cqi - 17.6px, 16px)')};
-    background: var(--card);
+    --ix: #{unquote('calc(clamp(10px, 2.8cqi - 17.6px, 16px) + 2px)')}; // in line with the stub's outline
+    --iy: 33px;
+    position: relative;
+    padding: var(--iy) var(--ix);
+    background: #0a0a1e;
     img {
       display: block;
+      position: relative;
       width: 100%;
       aspect-ratio: #{'2 / 3'};
       object-fit: cover;
-      border-radius: 4px;
+      outline: 3px solid var(--rank);
+      outline-offset: -3px;
+      border-radius: 10px;
       pointer-events: none;
     }
+  }
+  // The mirror is the poster tiled in three layers: flipped both ways at the corners, sideways at
+  // the sides, and upside down above and below. It waits until it is near the screen to load.
+  .mirror {
+    --over: 12px; // past the ticket's edge, so the blur does not fade there
+    --w: calc(100% - 2 * (var(--ix) + var(--over)));
+    --h: calc(100% - 2 * (var(--iy) + var(--over)));
+    position: absolute;
+    inset: calc(-1 * var(--over));
+    content-visibility: auto;
+    pointer-events: none;
+    span, span::before, span::after { position: absolute; background: var(--poster) 50% 50%; }
+    span { inset: 0; background-size: var(--w) var(--h); scale: -1 -1; filter: blur(4px) #{unquote('brightness(0.65)')}; }
+    span::before { content: ''; inset: calc(var(--iy) + var(--over)) 0; background-size: var(--w) 100%; scale: 1 -1; }
+    span::after { content: ''; inset: 0 calc(var(--ix) + var(--over)); background-size: 100% var(--h); scale: -1 1; }
+  }
+  // A faint light edge that follows the notches, so a dark ticket stands out from the background
+  .poster::after, .paper::after {
+    $hole: calc(var(--hole) + 2px);
+    $corner: calc(var(--corner) + 2px);
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 0, #fff $hole, #0000 0) 0 0 / 24px 100% round no-repeat,
+      radial-gradient(circle at 50% 100%, #fff $hole, #0000 0) 0 0 / 24px 100% round no-repeat,
+      radial-gradient(circle at 0 0, #fff $corner, #0000 0) 0 0 / 50% 50% no-repeat,
+      radial-gradient(circle at 100% 0, #fff $corner, #0000 0) 100% 0 / 50% 50% no-repeat,
+      radial-gradient(circle at 0 100%, #fff $corner, #0000 0) 0 100% / 50% 50% no-repeat,
+      radial-gradient(circle at 100% 100%, #fff $corner, #0000 0) 100% 100% / 50% 50% no-repeat,
+      linear-gradient(#fff, #fff) 0 0 / 100% 2px no-repeat,
+      linear-gradient(#fff, #fff) 0 100% / 100% 2px no-repeat,
+      linear-gradient(#fff, #fff) 0 0 / 2px 100% no-repeat,
+      linear-gradient(#fff, #fff) 100% 0 / 2px 100% no-repeat;
   }
 
   // The stub is joined to its poster until it is ripped
@@ -193,6 +237,7 @@ $movies-gap: 10rem; // the white space above and below
     }
   }
   .paper {
+    position: relative;
     min-height: 134px;
     padding: 22px #{unquote('clamp(10px, 3.7cqi - 26px, 18px)')};
     background: var(--rank);
@@ -214,10 +259,12 @@ $movies-gap: 10rem; // the white space above and below
   .words {
     min-width: 0;
     padding: 6px 8px 6px 11px;
-    font-size: 12px;
-    font-weight: $montserrat-medium;
-    line-height: 1.25;
-    b { display: block; margin-bottom: 3px; font-size: 14px; font-weight: $montserrat-bold; }
+    font-family: $big-shoulders;
+    font-size: var(--title, clamp(21px, 1.92cqi, 23px)); // a ten-letter word like Impossible still fits
+    font-weight: $big-shoulders-black;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
   }
 
   // The stats read as one long ticket, in four pieces that stay joined until a dashed line is cut

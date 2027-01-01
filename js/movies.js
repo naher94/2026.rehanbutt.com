@@ -152,11 +152,10 @@
     if (kernels.length > MOST) kernels.splice(0, kernels.length - MOST);
     run();
   }
-  function fleck(x, y, paper) {
+  function fleck(x, y, from, paper) {
     if (still.matches) return;
-    const look = getComputedStyle(section);
-    const colors = paper ? [look.getPropertyValue(paper), look.getPropertyValue(paper)] : [look.getPropertyValue('--rank'), look.getPropertyValue('--card')];
-    for (let i = 0; i < 3; i++) flecks.push({ x, y, vx: random(-70, 70), vy: random(-90, 30), age: 0, color: colors[i % 2], size: random(2, 4.5), r: random(0, 7) });
+    const color = getComputedStyle(from).getPropertyValue(paper); // each ticket can have its own
+    for (let i = 0; i < 3; i++) flecks.push({ x, y, vx: random(-70, 70), vy: random(-90, 30), age: 0, color, size: random(2, 4.5), r: random(0, 7) });
   }
   function moveKernel(k, dt) {
     if ((k.wait -= dt) > 0) return true;
@@ -234,7 +233,7 @@
     if (count > s.count) {
       const at = seam(s);
       tick();
-      fleck(at.x - s.side * (at.w / 2 - at.w * count / TEARS), at.y);
+      fleck(at.x - s.side * (at.w / 2 - at.w * count / TEARS), at.y, s.el, '--rank');
       run();
     }
     s.count = count;
@@ -457,7 +456,7 @@
       snip();
       l.el.classList.toggle('shut', snips % 2 === 1);
       const at = spot(l, cut);
-      fleck(at.x, at.y, '--strip');
+      fleck(at.x, at.y, section, '--strip');
       run();
     }
     l.snips = snips;

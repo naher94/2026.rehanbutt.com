@@ -5,7 +5,7 @@
   if (!movies) return;
   const { section, settings } = movies;
   const original = Object.assign({}, settings);
-  const defaults = { look: 'neon', ticket: 'nofooter', banner: 'outline', folds: 'none', tint: 'look', hail: 'h2' };
+  const defaults = { look: 'neon', ticket: 'nofooter', banner: 'outline', folds: 'none', tint: 'stub', art: 'round', hail: 'h2' };
   const picked = Object.assign({}, defaults);
 
   const style = document.createElement('style');
@@ -112,31 +112,62 @@
     .movies[data-banner="line"] .stat-frame { b { padding-bottom: .2em; } span { border-top: 3px solid var(--strip-ink); } }
     .movies:is([data-banner="band"], [data-banner="line"]) .stat b { align-content: center; }`;
   style.textContent += `
-    /* Ticket colors picked from each poster, in _data/movies.yml. Picks without one keep the look's color. */
-    .movies[data-tint] .pick[data-tinted] { --rank: var(--poster-color); --rank-ink: var(--poster-ink); }
-    .movies[data-tint="whole"] .pick[data-tinted] { --card: var(--poster-color); }
+    /* Ticket colors. Each poster's own color ships, and here it also wins over the looks above. */
+    .movies:not([data-tint]) .pick.tinted, .movies[data-tint="whole"] .pick.tinted { --rank: var(--poster-color); --rank-ink: var(--poster-ink); }
+    .movies[data-tint="look"] .pick:where(.tinted) { --rank: inherit; --rank-ink: inherit; }
+    .movies[data-tint="whole"] .pick.tinted { --card: var(--poster-color); }
+
+    /* The first poster style, a plain pale frame. The rounded line, Ic in Sketch, is the one that ships. */
+    .movies[data-art="frame"] {
+      .poster { --ix: clamp(10px, 2.8cqi - 17.6px, 16px); --iy: 30px; background: var(--card, #eef0ff); }
+      .poster img { outline: 0; border-radius: 4px; }
+      .mirror, .poster::after, .paper::after { display: none; }
+    }
+    /* I2c: an even offset of the ticket's outline, without the small holes. The corners curve
+       around the same points as the ticket's own. The top and bottom get a little extra, because the
+       holes there make the gap look smaller than it is. */
+    .poster-line { display: none; }
+    .movies[data-art="notch"] {
+      .poster { --ix: calc(clamp(10px, 2.8cqi - 17.6px, 16px) + 3px); --iy: calc(var(--ix) + var(--hole) / 2 + .5px); --curve: calc(var(--corner) + var(--ix)); }
+      .poster > img { outline: 0; --left: calc(-1 * var(--ix)); --right: calc(100% + var(--ix)); --top: calc(-1 * var(--iy)); --bottom: calc(100% + var(--iy)); --cut: #0000 calc(var(--curve) - .5px), #000 var(--curve); border-radius: 0;
+        mask:
+          radial-gradient(circle at var(--left) var(--top), var(--cut)) 0 0 / 51% 51% no-repeat,
+          radial-gradient(circle at var(--right) var(--top), var(--cut)) 100% 0 / 51% 51% no-repeat,
+          radial-gradient(circle at var(--left) var(--bottom), var(--cut)) 0 100% / 51% 51% no-repeat,
+          radial-gradient(circle at var(--right) var(--bottom), var(--cut)) 100% 100% / 51% 51% no-repeat; }
+      /* The straight parts are a border, and the corners are discs with their middles cut out */
+      .poster-line { display: block; position: absolute; box-sizing: border-box; pointer-events: none; --gx: calc(var(--ix) - 1.5px); --gy: calc(var(--iy) - 1.5px); inset: var(--gy) var(--gx); border: 3px solid var(--rank);
+        --left: calc(-1 * var(--gx)); --right: calc(100% + var(--gx)); --top: calc(-1 * var(--gy)); --bottom: calc(100% + var(--gy));
+        --disc: var(--rank) calc(var(--curve) + 1.25px), #0000 calc(var(--curve) + 1.75px);
+        --cut: #0000 calc(var(--curve) - 1.75px), #000 calc(var(--curve) - 1.25px);
+        background:
+          radial-gradient(circle at var(--left) var(--top), var(--disc)) 0 0 / 50% 50% no-repeat border-box,
+          radial-gradient(circle at var(--right) var(--top), var(--disc)) 100% 0 / 50% 50% no-repeat border-box,
+          radial-gradient(circle at var(--left) var(--bottom), var(--disc)) 0 100% / 50% 50% no-repeat border-box,
+          radial-gradient(circle at var(--right) var(--bottom), var(--disc)) 100% 100% / 50% 50% no-repeat border-box;
+        mask:
+          radial-gradient(circle at var(--left) var(--top), var(--cut)) 0 0 / 51% 51% no-repeat,
+          radial-gradient(circle at var(--right) var(--top), var(--cut)) 100% 0 / 51% 51% no-repeat,
+          radial-gradient(circle at var(--left) var(--bottom), var(--cut)) 0 100% / 51% 51% no-repeat,
+          radial-gradient(circle at var(--right) var(--bottom), var(--cut)) 100% 100% / 51% 51% no-repeat; }
+    }
   `;
   document.head.append(style);
 
+  const span = (className, text = '') => Object.assign(document.createElement('span'), { className, textContent: text });
   const picks = section.querySelectorAll('.pick');
-  function tintPick(pick, color, ink) {
-    if (!color) return;
-    pick.dataset.tinted = '';
-    pick.style.setProperty('--poster-color', color);
-    pick.style.setProperty('--poster-ink', ink);
-  }
-  const posterColors = [{% for pick in site.data.movies.picks %}[{{ pick.color | jsonify }}, {{ pick.text-color | jsonify }}]{% unless forloop.last %}, {% endunless %}{% endfor %}];
-  posterColors.forEach((colors, i) => tintPick(picks[i], ...colors));
+  picks.forEach((pick) => pick.querySelector('.poster').append(span('poster-line'))); // for I2c
 
   // The two Project Hail Mary posters to choose from
   const HAIL = { h2: ['#d08bf1', '#1d0b33'], h1: ['#ce8e4f', '#1a0f08'] };
   function setHail(name) {
-    picks[0].querySelector('img').src = `/img/movies/posters/project-hail-mary-${name}.jpg`;
-    tintPick(picks[0], ...HAIL[name]);
+    const src = `/img/movies/posters/project-hail-mary-${name}.jpg`;
+    const [color, ink] = HAIL[name];
+    picks[0].querySelector('img').src = src;
+    Object.entries({ '--poster': `url('${src}')`, '--poster-color': color, '--poster-ink': ink }).forEach(([key, value]) => picks[0].style.setProperty(key, value));
   }
 
   // The pieces that only some tickets need
-  const span = (className, text = '') => Object.assign(document.createElement('span'), { className, textContent: text });
   section.querySelector('.tag-frame').prepend(span('tag-year', '2026'));
   section.querySelector('.tag-name').append(Object.assign(document.createElement('small'), { textContent: 'Admit one' }));
   section.querySelector('.tag').prepend(span('tag-back wide-ticket'), span('tag-back wide-ticket'));
@@ -202,7 +233,8 @@
         original: 'Original', matinee: 'Matinee', curtain: 'Red curtain', popcorn: 'Popcorn', neon: 'Neon night', technicolor: 'Technicolor', acid: 'Acid',
         glasses: '3D glasses', golden: 'Golden hour', bubblegum: 'Bubblegum clash', bars: 'Test pattern', faded: 'Faded pattern', signoff: 'Sign-off'
       }), { preview: swatch }),
-      choice('tint', 'Poster ticket color', 'Colors picked from each poster. Picks without a poster yet keep the color above.', { look: 'From the colors above', stub: 'Stub from the poster', whole: 'Whole ticket from the poster' }),
+      choice('art', 'Poster style', 'From Sketch.', { round: 'Ic. Rounded line', notch: 'I2c. Notched line', frame: 'Pale frame' }),
+      choice('tint', 'Poster ticket color', 'Colors picked from each poster. Picks without a poster yet keep the color above. Whole ticket is for the pale frame.', { stub: 'Stub from the poster', whole: 'Whole ticket from the poster', look: 'From the colors above' }),
       choice('hail', 'Project Hail Mary poster', '', { h1: 'H1. Ryan Gosling', h2: 'H2. Red spacesuit' }),
       choice('ticket', 'Film log ticket', '', { nofooter: 'No footer', footer: 'Filled footer', noyear: 'Admit one, no year', admit: 'Admit one, 2026', tearoff: 'Tear-off', stack: 'Stack' }),
       choice('banner', 'Bottom banner', '', { band: 'Filled footers', outline: 'Outlines only', line: 'Outlines with a line' }),
@@ -226,7 +258,7 @@
       Object.entries(defaults).forEach(([key, value]) => choose(key, value));
     },
     copy() {
-      const looks = `colors ${picked.look}, ticket ${picked.ticket}, banner ${picked.banner}, folds ${picked.folds}, ticket color ${picked.tint}, Hail Mary poster ${picked.hail}`;
+      const looks = `colors ${picked.look}, ticket ${picked.ticket}, banner ${picked.banner}, folds ${picked.folds}, poster ${picked.art}, ticket color ${picked.tint}, Hail Mary poster ${picked.hail}`;
       const lines = Object.entries(settings).map(([key, value]) => `    ${key}: ${value}`);
       return `  // Look: ${looks}\n  const SETTINGS = {\n${lines.join(',\n')}\n  };`;
     }

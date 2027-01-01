@@ -4,25 +4,21 @@
 films: 59 # every watch counts, rewatches too
 
 # In order, and there need to be five. Posters are 2:3, and go in img/movies/posters/
+# Without a color and a text-color, a ticket is teal
 picks:
   - title: Project Hail Mary
-    take: "TODO: a one-line take goes here"
     poster: /img/movies/posters/project-hail-mary-h2.jpg # TODO: pick this or project-hail-mary-h1.jpg, and delete the other
-    color: "#d08bf1" # picked from the poster, only used by the debug controls for now
+    color: "#d08bf1" # picked from the poster, for the stub and the line around the art
     text-color: "#1d0b33"
   - title: Ray Gunn
-    take: "TODO: a one-line take goes here"
     poster: /img/movies/posters/ray-gunn.jpg
     color: "#eeb130"
     text-color: "#10242b"
   - title: TODO movie
-    take: "TODO: a one-line take goes here"
     poster: /img/placeholder.svg
   - title: TODO movie
-    take: "TODO: a one-line take goes here"
     poster: /img/placeholder.svg
   - title: TODO movie
-    take: "TODO: a one-line take goes here"
     poster: /img/placeholder.svg
 
 # There need to be four. About eight characters fit at full size, and anything over 12 is set
