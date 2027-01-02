@@ -13,6 +13,7 @@
 - name: Travel
   id: travel
   icon: plane
+  script: travel
   show: true
 
 - name: Speaking

@@ -1,66 +1,72 @@
+{%- comment -%} The cities and numbers are in _data/travel.yml. Opening a city is all CSS
+  (_sass/travel.scss). js/travel.js only takes turns opening them. {%- endcomment -%}
+{%- assign travel = site.data.travel -%}
 <section class="travel" id="travel" aria-label="Travel Section">
   <div class="scaffold-container">
-    <div class="overview scaffold-grid">
-      <div class="stat-wrapper scaffold-flex scaffold-grid-span-full sm:scaffold-grid-span-third">
-        <h2>Travel Log</h2>
-        <div class="stats scaffold-self-end">
-          {% assign array-list = "(0D 0H|Flight Time),(0 mi|Miles Flown),(0x|Times around the Globe),(0 mi|Miles Driven)" | remove: "(" | remove: ")" | split: ',' %}
-          {% for item in array-list %}
-          {% assign each = item | split: '|' %}
-          <div class="line-item scaffold-flex scaffold-justify-between">
-            <div class="value">{{each[0]}}</div>
-            <div class="label">{{each[1]}}</div>
+    <ul class="cities scaffold-flex scaffold-flex-col scaffold-flex-nowrap">
+      {%- for city in travel.cities %}
+      {%- comment -%} Used twice: in the pill on desktop, and under the city on phones {%- endcomment -%}
+      {%- capture stack %}
+        <span class="stack">
+          {%- if city.photos %}
+          {%- for photo in city.photos limit: 3 %}
+          <img src="/img/travel/{{ photo }}" alt="" loading="lazy">
+          {%- endfor %}
+          {%- else %}
+          {%- assign parts = "10%,90%,50%" | split: "," %}
+          {%- for part in parts %}
+          {%- if city.photo %}
+          <img src="/img/travel/{{ city.photo }}" alt="" loading="lazy" style="object-position: {{ part }} 50%">
+          {%- else %}
+          <span style="filter: hue-rotate({{ forloop.index0 | times: 55 }}deg)"></span>
+          {%- endif %}
+          {%- endfor %}
+          {%- endif %}
+        </span>
+      {%- endcapture %}
+      <li class="stop">
+        <details name="cities">
+          <summary class="place{% cycle '', ' right' %}" style="--w: {{ city.code-width }};{% if city.name-color %} --ink: {{ city.name-color }};{% endif %}">
+            <span class="code" aria-hidden="true">{{ city.code }}</span>
+            <span class="pill">
+              {%- if city.photo %}
+              <img src="/img/travel/{{ city.photo }}" alt="" loading="lazy" style="object-position: 50% {{ city.focus | default: '50%' }}">
+              {%- endif %}
+              <span class="city">{{ city.name }}</span>
+              <span class="code" aria-hidden="true">{{ city.code }}</span>
+              <span class="plus"></span>
+            </span>
+            <span class="pop scaffold-flex scaffold-flex-nowrap scaffold-items-center">
+              <span class="words"><strong>{{ city.name }}</strong> {{ city.story }}</span>
+              {{ stack }}
+            </span>
+          </summary>
+          <div class="drawer">
+            <h3>{{ city.name }}</h3>
+            <p class="when">{{ city.when }}</p>
+            <p>{{ city.story }}</p>
+            {{ stack }}
           </div>
-          {% endfor %}
-        </div>
+        </details>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="log">
+      <div class="scaffold-flex scaffold-items-center scaffold-justify-between">
+        <h2>Travel log</h2>
+        {% include external-link.html link="https://rehanbutt.com/photography" content="Explore photos →" css-class="photos-link" %}
       </div>
-      <div class="travel-card us-card scaffold-grid-span-full sm:scaffold-grid-span-third">
-        <h3>TODO country</h3>
-        <div class="tag-wrapper">
-        {%- assign city-array = "TODO city, TODO city" | split:',' -%}
-        {%- for city in city-array -%}
-          <div class="city-tag">{{city}}</div>
-        {%- endfor -%}
-        </div>
-      </div>
-      <div class="card-stack scaffold-flex scaffold-grid-span-full sm:scaffold-grid-span-third">
-        
-        <div class="travel-card canada-card scaffold-flex">
-          <div>
-            <h3>TODO country</h3>
-            <div class="tag-wrapper">
-              <div class="city-tag">TODO city</div>
-            </div>
-          </div>
-          <div class="scaffold-self-end">
-            <a href="https://rehanbutt.com/resources" target="_blank" rel="noopener">
-              <div class="tag">
-                {% include_relative img/travel/utensils.svg %}
-                Recommended Eateries
-                {% include_relative img/travel/arrow-right.svg %}
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="travel-card japan-card scaffold-flex">
-          <div>
-            <h3>TODO country</h3>
-            <div class="tag-wrapper">
-              <div class="city-tag">TODO city</div>
-            </div>
-          </div>
-          <div class="scaffold-self-end">
-            <a href="https://rehanbutt.com/photography" target="_blank" rel="noopener">
-              <div class="tag">
-                {% include_relative img/travel/camera.svg %}
-                Explore Photos
-                {% include_relative img/travel/arrow-right.svg %}
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
+      <ul class="miles scaffold-grid">
+        {%- for item in travel.miles %}
+        {%- capture icon %}img/travel/{{ item.icon }}.svg{% endcapture %}
+        <li class="{% if item.battery %}battery {% endif %}scaffold-flex scaffold-flex-nowrap scaffold-items-center scaffold-grid-span-full lg:scaffold-grid-span-third" style="--fill: {{ item.color }}"><strong>{{ item.number }}</strong> {{ item.label }} {% include_relative {{ icon }} %}</li>
+        {%- endfor %}
+      </ul>
+      <dl class="stats lg:scaffold-flex">
+        {%- for stat in travel.stats %}
+        <div class="scaffold-flex scaffold-justify-between lg:scaffold-flex-col"><dt>{{ stat.label }}</dt><dd>{{ stat.number }}</dd></div>
+        {%- endfor %}
+      </dl>
     </div>
   </div>
 </section>

@@ -1,136 +1,453 @@
+// The Travel section: a row for each city, which opens to show its story and photos.
+//
+// Scaffold does the page width, the column of cities and the year's totals (see the classes in
+// travel.html). The pills, the photos and all of the motion are here. js/travel.js only moves the
+// .auto class from city to city, and everything that class does is below.
+
 .travel{
-  --mobile-overlap: -10em;
-  margin-top: 2rem;
-  margin-bottom: 10rem;
-  @include breakpoint(sm, down) {
-    margin-top: 3rem;
-    margin-bottom: 5rem;
-    padding-right: 0.625rem;
-    padding-left: 0.625rem;
+  // "Copy settings" in the debug panel gives you replacements for these
+  --speed: 450ms;
+  --blur: 5px;
+  --peek: 0.5; // how far the photos rise past the pill, as a share of its height
+  --dim: 0.3; // how much an open photo darkens, so the white letters stand out
+  --gap: 22px; // between cities
+  --faded: 0.5; // how visible the other cities stay while one is open
+  --empty-open: #4a5be0; // an open pill with no photo
+
+  --empty: #d6defd; // a closed one
+  --text: #{$pure-black};
+  --ink: #000; // city names, which sit on the pill, so they're the same in dark mode
+  --row: 16.5; // the size of the letters, as a percentage of the list's width
+  --tuck: 0.77; // and how much they shrink when the pill opens
+  --round: 9em;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  margin-block: 2rem 10rem;
+  overflow-x: clip; // the fanned out photos reach past the edge on phones
+  color: var(--text);
+  font-family: $syne;
+  font-variant-numeric: lining-nums;
+  @media (prefers-color-scheme: dark){
+    --text: #{$pure-white};
   }
-  font-family: $poppins;
-  font-weight: $poppins-regular;
-  h2, h3{
-    font-family: $poppins;
-    font-weight: $poppins-bold;
-    font-size: 2em;
+  @include breakpoint(lg){
+    --row: 12.5;
+  }
+  @include breakpoint(sm, down){
+    --gap: 14px;
+    margin-block: 26rem 5rem; // the Events tiles hang about 22rem below their section on phones
+  }
+  h2, h3, p, ul, dl, dd{
+    margin: 0;
+    font-family: inherit;
+  }
+  ul{
+    list-style: none;
+  }
+  h2, h3, strong, dd{
+    font-weight: $syne-extrabold;
+  }
+  .scaffold-container{
+    container-type: inline-size;
+  }
+}
+
+// The cities. Everything in a row is sized from its font size, which follows the page's width.
+.travel .cities{
+  margin-block: calc(var(--gap) / -2);
+
+  .place{
+    // Where the pill starts. 1em is --row percent of the row, and percentages don't animate on resize
+    --start: calc((var(--w) + 0.13) * var(--row) * 1%);
+    // Keeps words clear of the letters
+    --clear: calc(var(--w) * var(--tuck) * 1em + 0.5em);
+    display: block;
+    height: calc(0.69em + var(--gap));
+    border-block: calc(var(--gap) / 2) solid #0000; // part of the row, so there are no dead spots between cities
+    position: relative;
+    box-sizing: border-box; // <details> doesn't pass the page's box sizing down
+    font-size: calc(var(--row) * 1cqi);
+    line-height: 1;
+    list-style: none;
+    outline: none;
+    cursor: pointer;
+    transition: opacity var(--speed);
+    &::-webkit-details-marker{
+      display: none;
+    }
+    &:focus-visible::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--round);
+      outline: 3px solid #1a73e8;
+      outline-offset: 3px;
+    }
+  }
+
+  // The code is drawn twice: in the text color on the page, and in white inside the pill.
+  // As the pill opens over the first one, its edge turns the letters white.
+  .code{
+    position: absolute;
+    top: 50%;
+    left: -0.04em;
+    font-weight: $syne-extrabold;
+    line-height: 0;
+    white-space: nowrap;
+    transform-origin: left;
+    transition: transform var(--speed) var(--ease);
+  }
+  .pill{
+    position: absolute;
+    inset: 0;
+    background: var(--empty);
+    clip-path: inset(0 0 0 var(--start) round var(--round));
+    overflow: clip; // the blurred photo is a little bigger than the pill, and would widen the page
+    transition: clip-path var(--speed) var(--ease), background var(--speed);
+    .code{
+      color: $pure-white;
+    }
+    img{
+      position: absolute;
+      inset: -12px;
+      width: calc(100% + 24px);
+      max-width: none;
+      height: calc(100% + 24px);
+      object-fit: cover;
+      filter: blur(var(--blur)) brightness(1);
+      transition: filter var(--speed);
+    }
+  }
+  .city{
+    position: absolute;
+    top: 50%;
+    left: calc(var(--start) + 0.84em);
+    color: var(--ink);
+    line-height: 0;
+    white-space: nowrap;
+    transition: opacity calc(var(--speed) / 2);
+    font-size: 0.345em;
+  }
+  .right{
+    .code{
+      right: -0.05em;
+      left: auto;
+      transform-origin: right;
+    }
+    .pill{
+      clip-path: inset(0 var(--start) 0 0 round var(--round));
+    }
+    .city{
+      right: calc(var(--start) + 0.84em);
+      left: auto;
+    }
+  }
+
+  // The stack of photos, which fans out as the city opens
+  .stack{
+    display: block;
+    position: relative;
+    > *{
+      position: absolute;
+      border: 7px solid $pure-white;
+      border-radius: 4px;
+      background: var(--empty-open) padding-box;
+      object-fit: cover;
+      box-shadow: 0 3px 14px #0004;
+    }
+  }
+
+  // Desktop: the story and photos are in the pill
+  .pop{
+    --scaffold-gap: 28px;
+    position: absolute;
+    inset: 0;
+    padding: 0 0.3em 0 var(--clear);
     color: $pure-white;
-  }
-  .travel-card{
-    background-color: rebeccapurple;
-    border-radius: $tile-radius-medium;
-    padding: 1rem;
-    box-shadow: 0px 2px 12px -6px rgba(0, 0, 0, 0.5);
-    background-size: cover;
-    background-position: center;
-    @include breakpoint(sm, down){
-      aspect-ratio: 5/3;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--speed), visibility var(--speed);
+    // The pill's bottom edge, rounded ends included, cuts the photos off. Nothing stops them at the top.
+    clip-path: inset(-3em 0 0 round 0 0 0.345em 0.345em);
+    @include breakpoint(lg, down){
+      display: none;
     }
-    &.us-card{
-      background-color: rgb(81, 198, 218);
-      background-image: url('/img/placeholder.svg'); // TODO: photo
-      background-blend-mode: multiply;
-      @include breakpoint(sm, down){
-        margin-top: 1.25rem; //0.625rem*2
-        margin-bottom: 1.25rem; //0.625rem*2
-        aspect-ratio: 3/4;
+    .words{
+      flex: 1;
+      min-width: 0;
+      font-size: clamp(13px, 1.3cqi, 15px);
+      line-height: 1.35;
+      text-wrap: pretty;
+    }
+    strong{
+      display: block;
+      font-weight: $syne-bold;
+      font-size: 1.2em;
+      line-height: 1.2;
+    }
+    .stack{
+      --tall: calc(0.69em * (1 + var(--peek)));
+      flex: none;
+      align-self: flex-end;
+      width: unquote('min(330px, 28cqi)');
+      height: var(--tall);
+      pointer-events: none; // so they never get in the way of the row they cover
+      > *{
+        top: 0;
+        left: 21%;
+        width: 58%;
+        height: calc(var(--tall) + 0.17em);
+        border-width: 6px;
+        translate: 0 110%;
+        transition: rotate var(--speed) var(--spring), translate var(--speed) var(--spring);
+        &:nth-child(1){ --turn: -10deg; --move: -32% 0.13em; }
+        &:nth-child(2){ --turn: 9deg; --move: 32% 0.1em; }
+        &:nth-child(3){ --turn: -2deg; --move: 0 0.02em; }
       }
     }
-    &.canada-card{
-      background-color: color-mix(in srgb, #ca3737 90%, $pure-white 10%);
-      background-image: url('/img/placeholder.svg'); // TODO: photo
-      background-blend-mode: multiply;
+  }
+  .right .pop{
+    flex-direction: row-reverse;
+    padding: 0 var(--clear) 0 0.3em;
+  }
+
+  // Phones and tablets: a plus shows there's more, and it opens under the city
+  .plus{
+    position: absolute;
+    top: 50%;
+    right: 0.3em;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    color: var(--ink);
+    transition: rotate var(--speed) var(--ease);
+    &::before, &::after{
+      content: '';
+      position: absolute;
+      inset: 6px 0;
+      border-radius: 2px;
+      background: currentColor;
     }
-    &.japan-card{
-      background-color: rgb(156, 111, 200);
-      background-image: url('/img/placeholder.svg'); // TODO: photo
-      background-blend-mode: multiply;
+    &::after{
+      rotate: 90deg;
     }
-    a{
-      font-size: 1rem;
-      &:hover{
-        .tag{
-          background-color: rgba($pure-black, 0.25);
+    @include breakpoint(sm, down){
+      right: 13px;
+      scale: 0.85;
+    }
+    @include breakpoint(lg){
+      display: none;
+    }
+  }
+  .right .plus{
+    right: auto;
+    left: 0.3em;
+    @include breakpoint(sm, down){
+      left: 11px;
+    }
+  }
+  .drawer{
+    padding: 14px 0 26px;
+    @include breakpoint(lg){
+      display: none;
+    }
+    h3{
+      font-size: unquote('min(24px, 7cqi)');
+      line-height: 33px;
+    }
+    p{
+      max-width: 420px;
+      margin-bottom: 30px;
+      font-size: 19px;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    .when{
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+    .stack{
+      height: 264px;
+      max-width: 348px;
+      margin-inline: 12px;
+      > *{
+        top: 12px;
+        left: 16%;
+        width: 68%;
+        height: 196px;
+        rotate: var(--turn);
+        translate: var(--move);
+        &:nth-child(1){ --turn: -9deg; --move: -19% 8px; }
+        &:nth-child(2){ --turn: 8deg; --move: 19% 4px; }
+        &:nth-child(3){ --turn: -2deg; --move: 0 14px; }
+      }
+    }
+  }
+  details{
+    interpolate-size: allow-keywords;
+    &::details-content{
+      height: 0;
+      overflow-y: clip; // only this way, so the photos aren't cut off at the sides
+      transition: height var(--speed) var(--ease), content-visibility var(--speed) allow-discrete;
+    }
+    &[open]::details-content{
+      height: auto;
+    }
+  }
+}
+
+// An open city. $on is what opens it
+@mixin open-city($on){
+  .travel .cities{
+    .place#{$on}{
+      .pill{
+        background: var(--empty-open);
+        clip-path: inset(0 round var(--round));
+        img{
+          filter: blur(0) brightness(calc(1 - var(--dim)));
         }
       }
-      .tag{
-        display: inline-block;
-        background-color: rgba($pure-black, 0.5);
-        backdrop-filter: blur(10px);
-        border-radius: $tile-radius;
-        padding: 0.25em 0.5em;
+      .code{
+        transform: translateX(0.22em) scale(var(--tuck));
+      }
+      .city{
+        opacity: 0;
+      }
+      .plus{
         color: $pure-white;
-        transition: $sprint;
-        svg{
-          width: 12px;
-          height: 12px;
-          &:first-of-type{
-            margin-inline-end: 0.15rem;
-          }
-          &:last-of-type{
-            margin-inline-start: 0.15rem;
-          }
-          path{
-            fill: $pure-white;
-          }
+        rotate: 45deg;
+      }
+    }
+    .right#{$on} .code{
+      transform: translateX(-0.22em) scale(var(--tuck));
+    }
+    &:has(.place#{$on}) .place:not(#{$on}){
+      opacity: var(--faded);
+    }
+    @include breakpoint(lg){
+      .stop:has(.place#{$on}){
+        position: relative;
+        z-index: 2; // the photos rise over the row above
+      }
+      .place#{$on}{
+        .pill img{
+          filter: blur(var(--blur)) brightness(calc(0.8 - var(--dim))); // stays soft behind the story
         }
-        #camera-icon{
-          width: 14px;
-          height: 14px;
+        .pop{
+          opacity: 1;
+          visibility: visible;
+          .stack > *{
+            rotate: var(--turn);
+            translate: var(--move);
+          }
         }
       }
     }
   }
-  .overview{
-    background-color: #1E1E1E;
-    --card-gap: 1.875rem;
-    @include breakpoint(sm, down){
-      --card-gap: 1.25rem;
+}
+// With a mouse and room for it, that's pointing at it or tabbing to it, and a click keeps it open.
+// Everywhere else it's a tap.
+@media (hover: hover) and (min-width: map-get($breakpoints, lg)){
+  @include open-city(':where(:hover, :focus-visible, .auto, .cities:not(:hover) [open] > .place)');
+}
+@media (hover: none), (max-width: map-get($breakpoints, lg) - 1px){
+  @include open-city(':where(.auto, [open] > .place)');
+}
+
+// The year's totals
+.travel .log{
+  margin-top: 64px;
+  h2{
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .photos-link{
+    color: inherit;
+    font-size: 20px;
+    &:hover{
+      text-decoration: underline;
     }
-    column-gap: var(--card-gap);
-    // The panel sits slightly wider than the container
-    margin-inline: calc(var(--card-gap) / -2);
-    padding-inline: calc(0.9375rem + var(--card-gap) / 2);
-    padding-block: calc(0.9375rem * 2);
-    border-radius: 50px;
   }
-  .card-stack{
-    row-gap: var(--card-gap);
-  }
-  .stats, .card-stack > div, .card-stack .travel-card > div{
-    width: 100%;
-  }
-  .stat-wrapper{
-    min-height: 30rem;
-    @include breakpoint(sm, down) {
-      min-height: initial;
+  .miles{
+    --scaffold-gap: 12px;
+    margin-top: 20px;
+    @include breakpoint(lg){
+      --scaffold-gap: 16px;
+    }
+    li{
+      --scaffold-gap: 8px;
+      position: relative;
+      height: 64px;
+      padding-inline: 24px;
+      border-radius: 32px;
+      background: var(--fill);
+      color: $pure-white;
+      font-size: unquote('min(16px, 5cqi)');
+    }
+    strong{
+      margin-right: auto;
+      font-size: unquote('min(26px, 13.3cqi - 20px)');
+      white-space: nowrap;
+    }
+    svg{
+      flex: none;
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+    @media (prefers-color-scheme: dark){
+      li{
+        box-shadow: inset 0 0 0 1px rgba($pure-white, 0.25); // the black one would vanish
+      }
+    }
+    .battery{
+      $shell: #1f9d5b;
+      margin-right: 12px;
+      padding-inline: 21px 15px;
+      border: 3px solid $shell;
+      box-shadow: inset 0 0 0 3px #dff7e8;
+      color: $pure-black;
+      &::after{
+        content: '';
+        position: absolute;
+        right: -15px;
+        width: 10px;
+        height: 22px;
+        border-radius: 0 6px 6px 0;
+        background: $shell;
+      }
     }
   }
   .stats{
-    .line-item{
-      color: $pure-white;
-      border-bottom: 1px solid rgba($pure-white, 0.25);
-      padding-block: 0.25rem;
-      .value{
-        font-weight: $poppins-bold;
+    margin-top: 24px;
+    font-size: 20px;
+    > div{
+      padding-block: 9px;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    }
+    @include breakpoint(lg){
+      --scaffold-gap: 16px;
+      > div{
+        --scaffold-gap: 0;
+        flex: 1;
+        padding-block: 12px 0;
+        border: 0;
+        border-top: 2px solid;
+        font-size: 16px;
       }
-      .label{
-        color: rgba($pure-white, 0.5);
+      dt{
+        order: 1; // numbers on top
+      }
+      dd{
+        font-size: 26px;
+        line-height: 1.2;
       }
     }
   }
-  .tag-wrapper{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25em;
-    .city-tag{
-      display: inline-block;
-      padding: 0.25em 0.5em;
-      border-radius: $tile-radius;
-      backdrop-filter: blur(20px);
-      font-size: 1rem;
-      color: $pure-white;
-      background-color: rgba(150, 150, 150, 0.25);
-    }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .travel .cities *, .travel .cities ::details-content{
+    transition: none !important;
   }
 }

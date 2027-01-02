@@ -1,0 +1,78 @@
+# The Travel section, in _includes/travel.html.
+# TODO: the cities still need stories and photos, and the numbers below need a last check
+
+# In order, top to bottom. They alternate sides, starting on the left.
+#   code-width: how wide the code is in Syne ExtraBold, in em, so the pill starts right after it
+#   photo:      fills the pill, in img/travel/. Without one, it's a plain color
+#   focus:      how far down the photo to look, as the pill is a thin slice of it
+#   name-color: the city's name, on the photo. Black without one
+#   when:       the month, and how you got there
+#   story:      two or three lines, for the open city
+#   photos:     three for the stack. Without them, it's parts of the photo above
+cities:
+  - name: Los Angeles
+    code: LA
+    code-width: 2.11
+    photo: los-angeles.jpg
+    focus: 88%
+    name-color: "#fff"
+    when: TODO month · flew or drove
+    story: "TODO: two or three lines about Los Angeles. What you did, who you saw, and the part you still talk about."
+  - name: New York
+    code: NYC
+    code-width: 3.62
+    when: TODO month · flew or drove
+    story: "TODO: two or three lines about New York. What you did, who you saw, and the part you still talk about."
+  - name: Washington DC
+    code: DC
+    code-width: 2.62
+    photo: washington-dc.jpg
+    focus: 50%
+    name-color: "#fff"
+    when: TODO month · flew or drove
+    story: "TODO: two or three lines about Washington DC. What you did, who you saw, and the part you still talk about."
+  - name: San Francisco
+    code: SF
+    code-width: 2.19
+    photo: san-francisco.jpg
+    focus: 50%
+    when: TODO month · flew or drove
+    story: "TODO: two or three lines about San Francisco. What you did, who you saw, and the part you still talk about."
+  - name: San Diego
+    code: SD
+    code-width: 2.36
+    when: TODO month · flew or drove
+    story: "TODO: two or three lines about San Diego. What you did, who you saw, and the part you still talk about."
+  - name: Cleveland
+    code: CLE
+    code-width: 3.4
+    when: TODO month · flew or drove
+    story: "TODO: two or three lines about Cleveland. What you did, who you saw, and the part you still talk about."
+
+# The three big pills. icon is a file in img/travel/
+miles:
+  - number: "8,799"
+    label: miles driven
+    icon: car
+    color: "#1b1b22"
+  - number: 3.0 MWh
+    label: charged
+    icon: bolt
+    color: "#6fe0a0"
+    battery: true # draws the pill as a battery
+  - number: "16,617"
+    label: miles flown
+    icon: plane
+    color: "#1f5fbf"
+
+stats:
+  - number: 10
+    label: Flights
+  - number: 1D 17H
+    label: Flight time
+  - number: 7
+    label: Airports
+  - number: 2
+    label: Airlines
+  - number: 0.7x
+    label: Around the globe

@@ -21,6 +21,10 @@ The water effect is set at the top of `js/water-title.js`. For a new year, chang
 
 The video tiles are in `_data/web_tiles.yml`, and their videos go in `img/website/`. The stats are in `_web-stats`, where `shape` is `square`, `wide` or `tall`. In the paragraph, `rebus.html` puts a picture from `img/website/icons/` in front of a word.
 
+## Travel section
+
+The cities, stories and numbers are in `_data/travel.yml`, and the photos go in `img/travel/`. On desktop a city opens when you point at it, and they take turns on their own, timed at the top of `js/travel.js`. On phones you tap. The speed, blur and other settings are at the top of `_sass/travel.scss`.
+
 ## Speaking section
 
 The words are in `_includes/speaking.html`, the photos in `img/speaking/` and the spot shapes in `_includes/speaking-spots.html`. Positions in `_sass/speaking.scss` use the numbers from the Sketch design (390 wide on phones, 1440 on desktop) and scale with the screen. The little spots pop when clicked, with a sound made in `js/speaking.js`. There are seven to choose from at the top of that file.
@@ -49,7 +53,7 @@ The scissors cursors in `img/movies/cursors/` are drawn after [Font Awesome Free
 
 ## Debug mode
 
-On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel, the film credit parallax, the Speaking spot sounds, the Movies section and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
+On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel, the film credit parallax, the Travel section, the Speaking spot sounds, the Movies section and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
 
 ### Keeping it off the live site
 
@@ -69,4 +73,4 @@ To remove debug mode for good, delete `_includes/debug/` and the block at the en
 2. Set `show: true` for the section in `_data/sections.yml`. The same file sets the order of the page.
 3. Link to the section from the header paragraph in `_includes/header.html`, using `section-link.html`. Shapes for those links go in `img/header/shapes/`.
 
-Find what's left with `grep -rn -e TODO -e placeholder _data _includes _songs _fave-things _skills _web-stats _sass/travel.scss`.
+Find what's left with `grep -rn -e TODO -e placeholder _data _includes _songs _fave-things _skills _web-stats`.
