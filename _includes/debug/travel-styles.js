@@ -111,11 +111,17 @@
       `<g transform="rotate(${tilt} 105 ${y + 68})">${box(105 - wide / 2, y + 54, wide, 28, 14, fill(INK))}${words(label, 105, y + 73, 'lab', 'text-anchor="middle" fill="#fff"')}</g>`, 7.5];
   }
 
-  // 6
+  // 6, in two versions
+  {% include debug/travel-comic.js %}
+  function outOfTheBox(kind, number, label) {
+    const [left, w, art] = comicArt[kind];
+    return [w, 205, art(...number.split(' ').concat('').slice(0, 2), label), left, 150];
+  }
   function comic(kind, number, label, index) {
     const w = [170, 205, 165, 175, 215, 240][index];
     const [color, second] = [['#12b5ff', '#0a86d6'], ['#ffe600', '#ffb300'], ['#ff6a1f', '#ffb400'], ['#ff5fae', '#ffb8dc'], ['#8a5cff', '#5f2bd9'], ['#1fdc74', '#b9ff5c']][index];
     const lean = [index ? 14 : 0, index < 5 ? 14 : 0];
+    const middle = (text, at, y, size) => word(text, at, y, size, 0, 'num'); // with a shadow
     const panel = [[lean[0], 0], [w + lean[1], 0], [w - lean[1], 150], [-lean[0], 150]];
     const x = w / 2;
     const dots = index % 2 ? rays(x, 75, 12, second) : list(12, (row) => list(Math.ceil(w / 11) + 4, (i) => oval((-14 + i * 11 + (row % 2) * 5.5).toFixed(1), 148 - row * 9.5, (5.2 - row * 0.42).toFixed(2), (5.2 - row * 0.42).toFixed(2), fill(second))));
@@ -188,10 +194,12 @@
   const row = document.createElement('div');
   row.className = 'look-stats';
   function drawStats(look) {
-    const cells = data.map(([kind, number, label], index) => [kind, number, label, ...draw[look](kind, number, label, index)]);
-    row.innerHTML = cells.map(([kind, number, label, w, h, art, left = 0], i) => {
+    const drawing = look === 'comic' && comicStats.get() === 'out' ? outOfTheBox : draw[look];
+    const cells = data.map(([kind, number, label], index) => [kind, number, label, ...drawing(kind, number, label, index)]);
+    row.innerHTML = cells.map(([kind, number, label, w, h, art, left = 0, top = 0], i) => {
       const pair = w + cells[i % 2 ? i - 1 : i + 1][3]; // phones have two to a row, at the same height
-      return `<svg class="${kind}" viewBox="${left} 0 ${w} ${h}" style="--wide:${w};--share:${(w / pair - 0.005).toFixed(3)}" role="img" aria-label="${number} ${label}">${art}</svg>`;
+      const three = cells.slice(i - i % 3, i - i % 3 + 3).reduce((sum, cell) => sum + cell[3], 0); // tablets have three, in Comic
+      return `<svg class="${kind}" viewBox="${left} ${top} ${w} ${h}" style="--wide:${w};--share:${(w / pair - 0.005).toFixed(3)};--third:${(w / three - 0.005).toFixed(3)}" role="img" aria-label="${number} ${label}">${art}</svg>`;
     }).join('');
     section.querySelector('.log').append(row);
   }
@@ -270,7 +278,18 @@
   }
 
   const START = 'comic';
-  let look = START;
+  let look = '';
+  const COMIC = 'debug-travel-comic-stats';
+  const comicStats = {
+    names: { normal: 'Normal', out: 'Out of the box' },
+    get: () => section.dataset.comicStats,
+    set(value) {
+      section.dataset.comicStats = comicStats.names[value] ? value : 'out';
+      sessionStorage.setItem(COMIC, comicStats.get());
+      if (look === 'comic') drawStats(look);
+    }
+  };
+
   function set(value) {
     look = names[value] ? value : 'current';
     sessionStorage.setItem(STORE, look); // kept when live reload refreshes the page
@@ -280,6 +299,7 @@
     section.dataset.look = look;
     drawStats(look);
   }
+  comicStats.set(sessionStorage.getItem(COMIC));
   set(sessionStorage.getItem(STORE) || START);
 
   // Comic's dots and rays on an open city
@@ -292,5 +312,5 @@
     }
   };
   halftone.set(sessionStorage.getItem(HALFTONE) || 'on');
-  window.travelLooks = { names, start: START, preview, get: () => look, set, halftone };
+  window.travelLooks = { names, start: START, preview, get: () => look, set, halftone, comicStats };
 })();

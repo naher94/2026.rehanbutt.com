@@ -5,7 +5,8 @@
 //     { type: 'range', label, min, max, step, get, set, unit }
 //     { type: 'color', label, get, set }
 //     { type: 'choice', options: { value: label }, get, set }, with an optional label,
-//       and preview(value), which returns a small picture for that option's button
+//       preview(value), which returns a small picture for that option's button,
+//       and when(), to only show it while that's true
 //     Any of them can have help, a line that says what it does
 //   actions: { label: function }. Give the function a text() if its label changes
 //   reset: puts the original values back
@@ -120,13 +121,15 @@
     controls.forEach((control) => {
       const help = control.help ? [make('small', { textContent: control.help })] : [];
       if (control.type === 'choice') {
-        if (control.label) body.append(make('p', { className: 'heading' }, control.label, ...help));
-        body.append(make('div', { className: `choices${control.preview ? ' previews' : ''}${Object.keys(control.options).length === 3 ? ' thirds' : ''}` }, ...Object.entries(control.options).map(([value, label]) => {
+        const heading = control.label ? [make('p', { className: 'heading' }, control.label, ...help)] : [];
+        const choices = make('div', { className: `choices${control.preview ? ' previews' : ''}${Object.keys(control.options).length === 3 ? ' thirds' : ''}` }, ...Object.entries(control.options).map(([value, label]) => {
           const option = button(label, () => control.set(value));
           if (control.preview) option.prepend(control.preview(value));
           updates.push(() => option.setAttribute('aria-pressed', control.get() === value));
           return option;
-        })));
+        }));
+        body.append(...heading, choices);
+        if (control.when) updates.push(() => [...heading, choices].forEach((part) => { part.style.display = control.when() ? '' : 'none'; }));
         return;
       }
       const { type, label, min, max, step, unit = '' } = control;

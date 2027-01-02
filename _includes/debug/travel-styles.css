@@ -256,7 +256,24 @@
   .miles li:last-child { background: #12b5ff radial-gradient(circle, #0a86d6 30%, #0000 34%) 0 0 / 11px 11px; }
   .miles strong { paint-order: stroke fill; -webkit-text-stroke: 7px #1d1c21; color: #fff; text-shadow: 3px 3px 0 #1d1c21; }
   .look-stats { gap: 24px 0; margin-top: 40px; }
-  .look-stats .num { fill: #fff; stroke: #1d1c21; stroke-width: 10; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(5px 5px 0 #1d1c21); }
+  /* Out of the box needs room for the art that goes past the panels: above, below, and on the right */
+  &[data-comic-stats=out] {
+    .look-stats { --bolt: 8vw; gap: 23vw 12px; margin-top: 26vw; padding-right: 4vw; }
+    .charged { margin-right: var(--bolt); }
+    .look-stats :is(.globe, .charged) { flex-basis: calc((100% - 12px - var(--bolt)) * var(--share)); }
+    @media (min-width: 640px) {
+      .look-stats { --bolt: 4vw; gap: 15vw 20px; margin-top: 15vw; padding-right: 5vw; }
+      .look-stats svg { flex-basis: calc((100% - 40px) * var(--third)); }
+      .look-stats :is(.airlines, .globe, .charged) { flex-basis: calc((100% - 40px - var(--bolt)) * var(--third)); }
+    }
+    @media (min-width: 1024px) {
+      .look-stats { --bolt: clamp(0px, 62px - (100vw - 1200px) / 2, 48px); gap: 25px; margin-top: 110px; padding-right: 0; }
+      .look-stats svg[class] { flex-basis: 0; }
+    }
+  }
+  .look-stats .num { fill: #fff; stroke: #1d1c21; stroke-width: 10; stroke-linejoin: round; paint-order: stroke; }
+  .look-stats .sound { stroke-width: 7; }
+  .look-stats .shade { fill: #1d1c21; }
 }
 
 /* ---- 7. Liquid: the lines in the title, over color ---- */
