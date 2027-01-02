@@ -253,37 +253,11 @@
     outline-offset: 4px;
     border-radius: 50%;
   }
-  // The arrow from the headings on rehanbutt.com. On hover it springs forward
-  // and a second arrowhead pops out in front.
-  .arrows{
-    display: inline-block;
-    position: relative;
-    margin-inline-start: 0.15em;
-    font-size: 0.8em;
-    vertical-align: -0.125em;
-  }
-  .arrows svg{
-    display: block;
-    height: 1em;
-    transition: translate 0.3s var(--spring), opacity 0.3s var(--spring);
-    + svg{
-      position: absolute;
-      top: 0;
-      left: 100%;
-      translate: -0.5em;
-      opacity: 0;
-    }
-  }
+  @include arrows;
   @mixin pop{
     scale: 1.08;
     rotate: -4deg;
-    .arrows svg{
-      translate: 0.15em;
-      + svg{
-        translate: 0.05em;
-        opacity: 1;
-      }
-    }
+    @include arrows-pop;
   }
   @media (hover: hover){
     &:hover{
@@ -294,9 +268,7 @@
     @include pop;
   }
   @media (prefers-reduced-motion: reduce){
-    &, .arrows svg{
-      transition: none;
-    }
+    transition: none;
   }
   @include breakpoint(md){
     @include place(40, 1390, 276, 114);

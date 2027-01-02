@@ -193,13 +193,15 @@
       outline: 3px solid var(--badge);
       outline-offset: 3px;
     }
-  }
-  .arrow{
-    display: inline-block;
-    transition: translate 0.3s var(--spring);
-  }
-  .explore:hover .arrow, .explore:focus-visible .arrow{
-    translate: 0.3em;
+    @include arrows;
+    @media (hover: hover){
+      &:hover{
+        @include arrows-pop;
+      }
+    }
+    &:focus-visible{
+      @include arrows-pop;
+    }
   }
 
   // ---- Mute, which js/events.js shows
@@ -245,7 +247,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce){
-    .pop, li:hover .pop, .arrow{
+    .pop, li:hover .pop{
       transition: none;
     }
   }

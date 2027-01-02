@@ -29,7 +29,8 @@
         <button class="mute" type="button" aria-label="Mute the tag sounds" aria-pressed="false" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
         </button>
-        {% include external-link.html link="https://rehanbutt.com/resources/collection/conferences" content='Explore my conference recommendations <span class="arrow" aria-hidden="true">→</span>' css-class="explore" %}
+        {%- capture explore %}Explore my conference recommendations <span class="arrows">{% include_relative img/speaking/arrow-right.svg %}{% include_relative img/speaking/angle-right.svg %}</span>{% endcapture %}
+        {% include external-link.html link="https://rehanbutt.com/resources/collection/conferences" content=explore css-class="explore" %}
       </div>
     </div>
   </div>
