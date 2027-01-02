@@ -11,7 +11,7 @@
   --peek: 0.5; // how far the photos rise past the pill, as a share of its height
   --dim: 0.3; // how much an open photo darkens, so the white letters stand out
   --gap: 22px; // between cities
-  --faded: 0.5; // how visible the other cities stay while one is open
+  --faded: 1; // how visible the other cities stay while one is open. 1 is no fade
   --empty-open: #4a5be0; // an open pill with no photo
 
   --empty: #d6defd; // a closed one
