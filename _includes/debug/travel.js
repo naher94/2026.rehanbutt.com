@@ -4,6 +4,7 @@
   const tour = window.travelTour;
   if (!tour) return;
   const { settings } = tour;
+  const looks = window.travelLooks; // travel-styles.js
   const original = Object.assign({}, settings);
   const section = document.querySelector('.travel');
   const read = (name) => getComputedStyle(section).getPropertyValue(name).trim();
@@ -21,6 +22,7 @@
     id: 'travel',
     title: 'Travel',
     controls: [
+      { type: 'choice', label: 'Style', help: 'From Sketch, and only in here so far.', options: looks.names, get: looks.get, set: looks.set, preview: looks.preview },
       {
         type: 'choice', label: 'Cities open on their own', help: 'Until you point at one. Never on phones.', options: { on: 'On', off: 'Off' },
         get: () => (settings.auto ? 'on' : 'off'),
@@ -42,10 +44,12 @@
     reset() {
       Object.assign(settings, original);
       names.forEach((name) => section.style.removeProperty(name));
+      looks.set('current');
       tour.restart();
     },
     copy() {
-      return `// js/travel.js\n  const SETTINGS = {\n    auto: ${settings.auto},\n    seconds: ${settings.seconds} // on each city\n  };\n\n// _sass/travel.scss\n${names.map((name) => `  ${name}: ${read(name)};`).join('\n')}`;
+      const note = looks.get() === 'current' ? '' : `// Style: ${looks.names[looks.get()]}, which still needs building for the site\n\n`;
+      return `${note}// js/travel.js\n  const SETTINGS = {\n    auto: ${settings.auto},\n    seconds: ${settings.seconds} // on each city\n  };\n\n// _sass/travel.scss\n${names.map((name) => `  ${name}: ${read(name)};`).join('\n')}`;
     }
   });
 })();

@@ -45,8 +45,22 @@
     #debug .choices.previews button { justify-content: flex-start; background: none; text-align: left; }
     #debug .choices.previews button:hover { background: #f1f1f1; }
     #debug .choices button[aria-pressed=true] { background: #222; color: #fff; }
+    #debug[data-side=left] { right: auto; left: 12px; }
+    /* What usually sits at the bottom left swaps over */
+    body:has(#debug[data-side=left]) .collect-buttons { right: 12px; left: auto; justify-content: flex-end; }
+    @media (min-width: 768px) { body:has(#debug[data-side=left]) #timeline { right: 12px; left: auto; } }
+    #debug .more { flex: none; display: grid; place-items: center; width: 28px; height: 24px; margin: -4px 0 -4px auto; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; }
+    #debug .more:hover, #debug:has(.menu:popover-open) .more { background: #fff3; }
+    #debug:not([open]) .more { display: none; }
+    #debug .menu, #debug .menu button { box-sizing: border-box; }
+    #debug .menu { inset: auto; width: 170px; margin: 0; padding: 6px; border: 0; border-radius: 10px; background: #fff; color: #222; box-shadow: 0 4px 20px #0006; font: 13px/1.3 system-ui, sans-serif; }
+    #debug .menu p { margin: 4px 8px 6px; color: #5c5c5c; font: inherit; font-size: 12px; }
+    #debug .menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; border-radius: 6px; background: none; text-align: left; }
+    #debug .menu button:hover { background: #f1f1f1; }
+    #debug .menu button[aria-pressed=true]::after { content: '✓'; margin-left: auto; font-weight: 700; }
     #debug :is(button, summary, input):focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
     #debug summary:focus-visible { outline-offset: -2px; border-radius: 12px; }
+    #debug .more:focus-visible { outline-color: #fff; }
     #debug > summary:focus-visible { outline-color: #fff; outline-offset: -4px; }`;
   document.head.append(style);
 
@@ -58,6 +72,32 @@
 
   const panel = make('details', { id: 'debug', open: state.open }, make('summary', { textContent: 'Debug' }));
   document.body.append(panel);
+
+  // The menu in the header picks which corner the panel sits in. The browser opens and closes it
+  const SIDE = 'debug-side';
+  const corner = (x) => `<svg width="20" height="15" viewBox="0 0 20 15" aria-hidden="true"><rect x=".75" y=".75" width="18.5" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="${x}" y="6" width="6" height="6" rx="1" fill="currentColor"/></svg>`;
+  const menu = make('div', { id: 'debug-menu', className: 'menu', popover: 'auto' }, make('p', { textContent: 'Panel position' }));
+  const more = make('button', { type: 'button', className: 'more', title: 'Panel position', popoverTargetElement: menu,
+    innerHTML: '<svg width="16" height="4" viewBox="0 0 16 4" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="2"/><circle cx="8" cy="2" r="2"/><circle cx="14" cy="2" r="2"/></svg>' });
+  more.setAttribute('aria-label', 'Panel position');
+  const sides = Object.entries({ right: ['Bottom right', 11], left: ['Bottom left', 3] }).map(([side, [label, x]]) => {
+    const option = make('button', { type: 'button', innerHTML: `${corner(x)}${label}` });
+    option.addEventListener('click', () => { place(side); menu.hidePopover(); });
+    menu.append(option);
+    return [side, option];
+  });
+  function place(side) {
+    panel.dataset.side = side;
+    localStorage.setItem(SIDE, side);
+    sides.forEach(([name, option]) => option.setAttribute('aria-pressed', name === side));
+  }
+  place(localStorage.getItem(SIDE) === 'left' ? 'left' : 'right');
+  menu.addEventListener('beforetoggle', () => {
+    const { right, bottom } = more.getBoundingClientRect();
+    Object.assign(menu.style, { left: `${right - 170}px`, top: `${bottom + 8}px` });
+  });
+  panel.querySelector('summary').append(more);
+  panel.append(menu);
 
   // Live reload refreshes the page on every edit, so what was open is kept
   panel.addEventListener('toggle', ({ target }) => {

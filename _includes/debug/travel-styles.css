@@ -1,0 +1,318 @@
+/* The Travel styles from Sketch, for the switch in the debug panel. Debug only: this never ships.
+   travel-styles.js puts this on the page, so don't use backticks or backslashes in here.
+   It also draws the stats.
+
+   --open goes from 0 to 1 as a city opens, and everything that moves is worked out from it. */
+@property --open { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+@media (hover: hover) and (min-width: 1024px) {
+  .travel[data-look] .place:where(:hover, :focus-visible, .auto, .cities:not(:hover) [open] > .place) { --open: 1; }
+}
+@media (hover: none), (max-width: 1023px) {
+  .travel[data-look] .place:where(.auto, [open] > .place) { --open: 1; }
+}
+
+/* The pictures on the Style buttons */
+#debug .choices button:has(.look-icon) { flex-wrap: wrap; gap: 4px; padding: 5px 5px 6px; justify-content: center; }
+#debug .look-icon { flex: 0 0 100%; width: 100%; height: auto; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px #0000001a; }
+#debug .look-icon text { font: 800 19px 'Syne', sans-serif; }
+
+/* ---- What they all share. The pill's box really moves here, so it can have edges and shadows ---- */
+.travel[data-look] {
+  --night: #1d1c21;
+  --name: #000;
+  --deepen: 0.55; /* how dark an open pill with no photo gets, behind the white story */
+  --bright: 0.65; /* a closed photo, behind a white name */
+}
+.travel[data-look] .cities .place { transition: opacity var(--speed), --open var(--speed) var(--ease); }
+.travel[data-look] .cities .place:where(:has(.pill img)) { --name: #fff; }
+.travel[data-look] .cities .place .pill {
+  --s: calc((var(--w) + 0.13) * var(--row) * 1cqi * (1 - var(--open)));
+  --shade: rgb(10 10 20 / calc(var(--open) * var(--deepen)));
+  --fill: linear-gradient(var(--c), var(--c));
+  inset: 0 0 0 var(--s);
+  isolation: isolate;
+  border-radius: var(--round);
+  background: linear-gradient(var(--shade), var(--shade)), var(--fill);
+  clip-path: none;
+  transition: none;
+}
+.travel[data-look] .cities .right .pill { inset: 0 var(--s) 0 0; }
+.travel[data-look] .cities .place .pill img {
+  left: calc(-1 * var(--s) - 12px);
+  width: calc(100cqi + 24px);
+  filter: blur(var(--blur)) brightness(calc(var(--bright) + (0.8 - var(--dim) - var(--bright)) * var(--open)));
+  transition: none;
+}
+.travel[data-look] .cities .right .pill img { left: -12px; }
+.travel[data-look] .cities .pill::before, .travel[data-look] .cities .pill::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; }
+.travel[data-look] .cities .pill .code { display: none; }
+.travel[data-look] .cities .place .city { left: 0.84em; z-index: 2; color: var(--name); }
+.travel[data-look] .cities .right .city { right: 0.84em; left: auto; }
+.travel[data-look] .cities .plus { z-index: 2; }
+.travel[data-look] .cities .place .plus { color: color-mix(in srgb, #fff calc(var(--open) * 100%), var(--name)); }
+.travel[data-look] .cities .place > .code { z-index: 1; paint-order: stroke fill; -webkit-text-stroke: var(--line, 0) var(--edge, #000); color: color-mix(in srgb, var(--lit, #fff) calc(var(--open) * 100%), var(--letter)); }
+.travel[data-look] .cities .pop { z-index: 2; }
+@media (max-width: 1023px) {
+  .travel[data-look] .cities .place .pill img { filter: blur(calc(var(--blur) * (1 - var(--open)))) brightness(calc(var(--bright) + (1 - var(--dim) - var(--bright)) * var(--open))); }
+}
+
+/* The totals: two long pills, then a row of six */
+.travel[data-look] .log .stats, .travel[data-look] .miles .battery { display: none; }
+.travel[data-look] .miles { grid-template-columns: 1fr; }
+.travel[data-look] .miles li { grid-column: auto; }
+.look-stats { display: flex; flex-wrap: wrap; gap: 14px 12px; margin-top: 24px; }
+.look-stats svg { display: block; flex: var(--wide) 1 calc((100% - 12px) * var(--share)); width: 0; min-width: 0; height: auto; overflow: visible; }
+.look-stats text { font-family: 'Syne', sans-serif; font-size: 16px; }
+.look-stats .num { font-weight: 800; }
+@media (min-width: 1024px) {
+  .travel[data-look] .miles { grid-template-columns: 1fr 1fr; }
+  .look-stats { flex-wrap: nowrap; }
+  .look-stats svg { flex-basis: 0; }
+}
+
+/* ---- 1 to 4 share their colors and the shapes of their stats ---- */
+.travel:is([data-look=candy], [data-look=stickers], [data-look=night], [data-look=line]) {
+  .stop:nth-child(1) { --c: #ff9db5; --d: #c2264f; --deep: #3a1722; }
+  .stop:nth-child(2) { --c: #ffc940; --d: #b86a00; --deep: #2b2714; }
+  .stop:nth-child(3) { --c: #bbaaff; --d: #5f45c9; --deep: #231c42; }
+  .stop:nth-child(4) { --c: #8cc2ff; --d: #1b60bb; --deep: #14253a; }
+  .stop:nth-child(5) { --c: #ffb36b; --d: #b4520a; --deep: #33210f; }
+  .stop:nth-child(6) { --c: #6ee5a4; --d: #1f9d5b; --deep: #10301f; }
+  .place { --letter: var(--c); }
+
+  .flights { --c: #8cc2ff; --d: #1b60bb; --pale: #dcebff; --mark: #0b2f63; --deep: #14253a; }
+  .time { --c: #1d1c21; --d: #1d1c21; --pale: #1d1c21; --flap: #3a3843; --num: #ffd84d; --lab: #fff; }
+  .airports { --c: #4a4854; --d: #1d1c21; --pale: #fff; --num: #ffc940; --lab: #fff; --paint: #fff; --light: #ffc940; }
+  .airlines { --c: #ff9db5; --d: #1d1c21; --pale: #fff; --mark: #14275f; --two: #7fa0ff; --stripe: #fff; }
+  .globe { --c: #bbaaff; --d: #5f45c9; --pale: #ebe6ff; --mark: #2f1f80; --world: #fff; --ring: #ebe6ff; }
+  .charged { --c: #6ee5a4; --d: #1f9d5b; --pale: #dff7e8; --mark: #000; }
+
+  .outer { fill: var(--pale); stroke: var(--d); stroke-width: 3; }
+  .inner { fill: var(--c); }
+  .num { fill: var(--num, #000); font-size: 26px; }
+  .lab { fill: var(--lab, #000); }
+  .mark { fill: var(--mark); }
+  .edge { fill: var(--d); }
+  .flap { fill: var(--flap); }
+  .split { fill: var(--split, #1d1c21); }
+  .paint { fill: var(--paint); }
+  .light { fill: var(--light); }
+  .two { fill: var(--two); }
+  .stripe { fill: var(--stripe); }
+  .world { fill: var(--world); stroke: var(--mark); stroke-width: 2; }
+  .lines { fill: none; stroke: var(--mark); stroke-width: 1.5; }
+  .ring { fill: none; stroke: var(--ring); stroke-width: 4; }
+  .far { fill: none; stroke: var(--d); stroke-width: 4; }
+}
+
+/* 1. Candy */
+.travel[data-look=candy] {
+  .place { --line: 0.055em; --edge: var(--d); }
+  .pill::after { content: ''; box-shadow: inset 0 0 0 max(2px, 0.02em) var(--d), inset 0 0 0 max(4px, 0.041em) #ffffffd9; }
+  .miles li { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--fill) 75%, #000), inset 0 0 0 6px color-mix(in srgb, var(--fill) 20%, #fff); }
+}
+
+/* 2. Stickers */
+.travel[data-look=stickers] {
+  .place { --line: 0.096em; --edge: #fff; }
+  .place > .code { filter: drop-shadow(0 0.02em 0.03em #0006); rotate: calc(var(--tilt) * (1 - var(--open))); }
+  .stop:nth-child(3n + 1) { --tilt: -2deg; }
+  .stop:nth-child(3n + 2) { --tilt: 2deg; }
+  .stop:nth-child(3n) { --tilt: -1.5deg; }
+  .place[class] .pill { box-shadow: 0 4px 10px #00000052; }
+  .pill::after { content: ''; box-shadow: inset 0 0 0 max(4px, 0.048em) #fff; }
+  .miles li { border: 6px solid #fff; box-shadow: 0 4px 10px #00000052; }
+  .look-stats {
+    --pale: #fff;
+    svg { --pale: #fff; --d: #fff; filter: drop-shadow(0 3px 4px #0005); }
+    .globe { --d: #5f45c9; }
+    .globe .outer { stroke: #fff; }
+    .flights .edge { fill: #1b60bb; }
+    .charged .edge { fill: #1f9d5b; stroke: #fff; stroke-width: 4; paint-order: stroke; }
+    svg:nth-child(1) { rotate: -2.5deg; }
+    svg:nth-child(2) { rotate: 1.5deg; }
+    svg:nth-child(3) { rotate: -1.5deg; }
+    svg:nth-child(4) { rotate: 2deg; }
+    svg:nth-child(5) { rotate: -2deg; }
+    svg:nth-child(6) { rotate: 1.5deg; }
+  }
+}
+
+/* 3. Night */
+.travel[data-look=night] {
+  --name: #fff;
+  --bright: 0.45;
+  .place { --line: 0.055em; --edge: var(--c); --letter: var(--deep); --lit: var(--c); }
+  .place[class] .pill { --fill: linear-gradient(var(--deep), var(--deep)); }
+  .pill::after { content: ''; box-shadow: inset 0 0 0 max(2px, 0.02em) var(--c); }
+  .miles li { --glow: #ffd84d; background: #2b2714; box-shadow: inset 0 0 0 2.5px var(--glow); }
+  .miles li:last-child { --glow: #8cc2ff; background: #14253a; }
+  .miles :is(strong, svg) { color: var(--glow); }
+  .look-stats {
+    .flights { --glow: #8cc2ff; --tint: #14253a; }
+    .time { --glow: #ffd84d; --tint: #1d1c21; --flap: #2b2714; }
+    .airports { --glow: #ffa24d; --tint: #33210f; }
+    .airlines { --glow: #ff9db5; --tint: #3a1722; --two: #1a2754; --stripe: #1d1c21; }
+    .globe { --glow: #bbaaff; --tint: #231c42; --world: #1d1c21; --ring: #4b3f80; }
+    .charged { --glow: #6ee5a4; --tint: #10301f; }
+    svg { --c: var(--tint); --d: var(--glow); --pale: #1d1c21; --num: var(--glow); --lab: #fff; --mark: var(--glow); --light: var(--glow); }
+    .airlines { --mark: #9db8ff; }
+  }
+}
+
+/* 4. Line */
+.travel[data-look=line] {
+  --deepen: 0.8;
+  .place.place { --name: #000; --letter: #fff; --line: 0.041em; --edge: #1d1c21; }
+  .place > .code { text-shadow: 0.048em 0.048em 0 color-mix(in srgb, transparent calc(var(--open) * 100%), var(--c)); }
+  .place[class] .pill { --fill: linear-gradient(#fff, #fff); box-shadow: 0.048em 0.048em 0 var(--c); }
+  .place[class] .pill img { opacity: var(--open); } /* only the open one shows its photo */
+  .pill::after { content: ''; box-shadow: inset 0 0 0 max(2px, 0.02em) #1d1c21; }
+  .miles li { border: 3px solid #1d1c21; background: #fff; box-shadow: 6px 6px 0 #ffd84d; color: #000; }
+  .miles li:last-child { box-shadow: 6px 6px 0 #8cc2ff; }
+  .look-stats {
+    svg { --d: #1d1c21; --pale: #fff; --num: #000; --lab: #000; --mark: #1d1c21; --paint: #1d1c21; --light: #1d1c21; --world: #fff; --ring: #dddce2; --split: none; --flap: #fff; --two: #1d1c21; --stripe: none; filter: drop-shadow(5px 5px 0 var(--pop)); }
+    .flights { --pop: #8cc2ff; }
+    .time { --pop: #ffd84d; }
+    .airports { --pop: #ffa24d; }
+    .airlines { --pop: #ff9db5; --mark: #fff; }
+    .globe { --pop: #bbaaff; }
+    .charged { --pop: #6ee5a4; }
+    .inner { display: none; }
+    .flap { stroke: #1d1c21; stroke-width: 2; }
+  }
+}
+
+/* ---- 5. Psychedelic. travel-styles.js draws the wavy rings, and cuts the pill to fit them ---- */
+.travel[data-look=psychedelic] {
+  --deepen: 0.75;
+  .stop:nth-child(1) { --r1: #ff4fa3; --r2: #2f6bff; --r3: #ffc9de; --c: #fff; --name: #1d1c21; }
+  .stop:nth-child(2) { --r1: #1d1c21; --r2: #ff5a1f; --r3: #ffe600; --c: #1d1c21; --name: #ffe600; }
+  .stop:nth-child(3) { --r1: #5f2bff; --r2: #00e0c6; --r3: #ff5fd2; --c: #fff; --name: #1d1c21; }
+  .stop:nth-child(4) { --r1: #1b60ff; --r2: #ffe600; --r3: #ff4fa3; --c: #fff; --name: #1d1c21; }
+  .stop:nth-child(5) { --r1: #ff7a00; --r2: #7b2ff7; --r3: #b8ff3c; --c: #1d1c21; --name: #b8ff3c; }
+  .stop:nth-child(6) { --r1: #00a854; --r2: #d4ff3a; --r3: #1d1c21; --c: #d4ff3a; --name: #1d1c21; }
+  .place.place { --name: inherit; --letter: var(--c); --line: 0.055em; --edge: var(--r3); }
+  .place.place:has(.pill img) { --name: #fff; }
+  .place[class] .pill { border-radius: 0; }
+  .rings { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; }
+  .rings path:nth-child(1) { fill: var(--r1); }
+  .rings path:nth-child(2) { fill: var(--r2); }
+  .rings path:nth-child(3) { fill: var(--r3); }
+  .place > .code::before, .place > .code::after { content: attr(data-code); position: absolute; left: 0; z-index: -1; -webkit-text-stroke: 0.11em var(--r2); opacity: calc(1 - var(--open)); }
+  .place > .code::after { z-index: -2; -webkit-text-stroke: 0.165em var(--r1); }
+  .miles li { background: #1d1c21; box-shadow: inset 0 0 0 4px #ff7a00, inset 0 0 0 8px #7b2ff7, inset 0 0 0 12px #b8ff3c; color: #b8ff3c; }
+  .miles li:last-child { background: #fff; box-shadow: inset 0 0 0 4px #1b60ff, inset 0 0 0 8px #ffe600, inset 0 0 0 12px #ff4fa3; color: #1d1c21; }
+  .look-stats { gap: 0; }
+}
+
+/* ---- 6. Comic ---- */
+.travel[data-look=comic] {
+  --bright: 1;
+  .stop:nth-child(1) { --c: #ff5fae; --c2: #ffb8dc; --tip: -1.5deg; }
+  .stop:nth-child(2) { --c: #ffe600; --c2: #ffb300; --tip: 1.5deg; }
+  .stop:nth-child(3) { --c: #8a5cff; --c2: #5f2bd9; --tip: -1deg; }
+  .stop:nth-child(4) { --c: #12b5ff; --c2: #0a86d6; --tip: -1.5deg; }
+  .stop:nth-child(5) { --c: #ff6a1f; --c2: #ffb400; --tip: 1.5deg; }
+  .stop:nth-child(6) { --c: #1fdc74; --c2: #b9ff5c; --tip: -1.5deg; }
+  .place.place { --name: #000; --letter: var(--c); --line: 0.068em; --edge: #1d1c21; }
+  .place > .code { text-shadow: 0.041em 0.041em 0 #1d1c21; }
+  .place { --sl: 0.18em; --sr: calc(0.18em * var(--open)); --b: max(2.5px, 0.027em); }
+  .right { --sl: calc(0.18em * var(--open)); --sr: 0.18em; }
+  .place[class] .pill { border-radius: 0; clip-path: polygon(var(--sl) 0, 100% 0, calc(100% - var(--sr)) 100%, 0 100%); }
+  /* Dots that shrink as they rise, or rays */
+  .pill::before { content: ''; z-index: 0; background: var(--c2); mask: var(--dots) 0 100% / auto 100% repeat-x; opacity: calc(1 - var(--open)); }
+  .stop:nth-child(5) .pill::before { mask: none; background: repeating-conic-gradient(at 82% 50%, var(--c2) 0 11.25deg, #0000 0 22.5deg); }
+  .place:has(.pill img) .pill::before { display: none; }
+  .pill::after { content: ''; background: #1d1c21;
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      calc(var(--sl) + var(--b)) var(--b), calc(100% - var(--b) * 1.2) var(--b), calc(100% - var(--sr) - var(--b)) calc(100% - var(--b)), calc(var(--b) * 1.2) calc(100% - var(--b)), calc(var(--sl) + var(--b)) var(--b)); }
+  .place[class] .city { left: 0.5em; padding: 0.1em 0.3em 0.12em; border: max(2.5px, 0.08em) solid #1d1c21; background: #fff; line-height: 1.1; translate: 0 -50%; rotate: var(--tip); }
+  .right[class] .city { right: 0.5em; left: auto; }
+  .pop { clip-path: inset(-3em 0 0); }
+  .cities .place .plus[class] { width: 22px; height: 22px; margin-top: -11px; background: #1d1c21; color: #fff; }
+  .plus::before, .plus::after { inset: 10px 4px; }
+  @media (max-width: 1023px) { .place .plus { rotate: none; } }
+  .miles li { border: 4px solid #1d1c21; border-radius: 0; background: repeating-conic-gradient(at 50% 50%, #ffb300 0 11.25deg, #ffe600 0 22.5deg); color: #000; font-weight: 700; }
+  .miles li:last-child { background: #12b5ff radial-gradient(circle, #0a86d6 30%, #0000 34%) 0 0 / 11px 11px; }
+  .miles strong { paint-order: stroke fill; -webkit-text-stroke: 7px #1d1c21; color: #fff; text-shadow: 3px 3px 0 #1d1c21; }
+  .look-stats { gap: 24px 0; margin-top: 40px; }
+  .look-stats .num { fill: #fff; stroke: #1d1c21; stroke-width: 10; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(5px 5px 0 #1d1c21); }
+}
+
+/* ---- 7. Liquid: the lines in the title, over color ---- */
+.travel[data-look=liquid] {
+  --bright: 0.95;
+  .stop:nth-child(1) { --c: #ff6fc8; --c2: #4f8bff; --flow-at: 0px 0px; }
+  .stop:nth-child(2) { --c: #ffe600; --c2: #ff5a1f; --flow-at: -300px -40px; }
+  .stop:nth-child(3) { --c: #a86bff; --c2: #00e0c6; --flow-at: -700px -90px; }
+  .stop:nth-child(4) { --c: #00d0ff; --c2: #3a5dff; --flow-at: -150px -130px; }
+  .stop:nth-child(5) { --c: #ff9a00; --c2: #ff2e93; --flow-at: -500px -20px; }
+  .stop:nth-child(6) { --c: #c8ff3c; --c2: #00cf85; --flow-at: -900px -70px; }
+  .place.place { --name: #fff; }
+  .place[class] .pill { --fill: linear-gradient(110deg, var(--c), var(--c2)); border-radius: 0.345em 0.345em 0.345em 0.09em; }
+  .right[class] .pill { border-radius: 0.345em 0.09em 0.345em 0.345em; }
+  .stop:nth-child(3n + 1) .pill { border-radius: 0.345em 0.345em 0.09em 0.345em; }
+  .pill::before { content: ''; background: var(--flow) var(--flow-at); opacity: calc(1 - var(--open)); }
+  .city { paint-order: stroke fill; -webkit-text-stroke: 0.22em #1d1c21; }
+  /* The real text is the outline. A copy on top is filled with the lines */
+  .place.place > .code { color: #1d1c21; -webkit-text-stroke: 0.06em color-mix(in srgb, #fff calc(var(--open) * 100%), #1d1c21); }
+  .place > .code::before { content: attr(data-code); position: absolute; inset: -0.5em -0.05em; padding: 0.5em 0.05em; background: var(--flow) var(--flow-at), linear-gradient(110deg, var(--c), var(--c2)); background-clip: text; -webkit-background-clip: text; color: #0000; -webkit-text-stroke: 0; }
+  .miles li { background: var(--flow) -200px -60px, linear-gradient(110deg, #ffe600, #ff5a1f); }
+  .miles li:last-child { background: var(--flow) -600px -30px, linear-gradient(110deg, #00d0ff, #3a5dff); }
+  .miles li { paint-order: stroke fill; -webkit-text-stroke: 6px #1d1c21; }
+  .miles svg { stroke: #1d1c21; stroke-width: 20px; paint-order: stroke; overflow: visible; }
+  .look-stats .num { fill: #fff; stroke: #1d1c21; stroke-width: 14; stroke-linejoin: round; paint-order: stroke; }
+}
+
+/* ---- 8. Travel posters, from the Movies section ---- */
+.travel[data-look=posters] {
+  --text: #fff;
+  --bright: 0.5;
+  --hole: 0.038em;
+  --corner: 0.11em;
+  padding-block: 90px 100px;
+  background: #12172e;
+  .stop:nth-child(1) { --c: #cf8df0; }
+  .stop:nth-child(2) { --c: #f0ab3c; }
+  .stop:nth-child(3) { --c: #9fb2ff; }
+  .stop:nth-child(4) { --c: #6fe7dd; }
+  .stop:nth-child(5) { --c: #ff4f93; }
+  .stop:nth-child(6) { --c: #8dff8a; }
+  .stop:nth-child(1) .place { --w: 0.72 !important; }
+  .stop:nth-child(2) .place { --w: 1.22 !important; }
+  .stop:nth-child(3) .place { --w: 0.78 !important; }
+  .stop:nth-child(4) .place { --w: 0.72 !important; }
+  .stop:nth-child(5) .place { --w: 0.79 !important; }
+  .stop:nth-child(6) .place { --w: 1.08 !important; }
+  .place { --name: #12172e; --letter: var(--c); --lit: var(--c); }
+  .code, .city, .words strong, .drawer h3, .title, .miles strong { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; }
+  .place > .code { font-size: 0.87em; }
+  .city { font-size: 0.4em; }
+  .words strong { color: var(--c); font-size: 1.6em; line-height: 1; }
+  .place[class] .pill, .miles li { border-radius: 0; }
+  .place[class] .pill, .miles li, .title {
+    --step: calc((100% - 2 * var(--corner)) / 3);
+    mask:
+      radial-gradient(circle var(--hole) at 0 50%, #0000 97%, #000) 0 var(--corner) / 100% var(--step) repeat-y,
+      radial-gradient(circle var(--hole) at 100% 50%, #0000 97%, #000) 0 var(--corner) / 100% var(--step) repeat-y,
+      radial-gradient(circle var(--corner) at 0 0, #0000 97%, #000) 0 0 / 51% 51% no-repeat,
+      radial-gradient(circle var(--corner) at 100% 0, #0000 97%, #000) 100% 0 / 51% 51% no-repeat,
+      radial-gradient(circle var(--corner) at 0 100%, #0000 97%, #000) 0 100% / 51% 51% no-repeat,
+      radial-gradient(circle var(--corner) at 100% 100%, #0000 97%, #000) 100% 100% / 51% 51% no-repeat;
+    mask-composite: intersect, intersect, add, add, add, add;
+  }
+  .cities .pill[class]::after { content: ''; inset: 0.075em 0.09em; border: max(2px, 0.02em) solid var(--name); border-radius: 0.068em; }
+  .cities .place:has(.pill img) .pill[class]::after { border-color: var(--c); }
+  .pop { clip-path: inset(-3em 0 0); }
+  .title { --hole: 4px; width: fit-content; --corner: 10px; padding: 14px 24px; rotate: -4deg; background: #6fe7dd; color: #12172e; font-size: 38px; line-height: 1; outline: 3px solid #12172e; outline-offset: -11px; }
+  .miles li { --hole: 5px; --corner: 14px; height: 76px; padding-inline: 32px; background: #ff4f93; color: #12172e; font-family: 'Montserrat', sans-serif; font-weight: 600; box-shadow: none; outline: 3px solid #12172e; outline-offset: -12px; }
+  .miles li:last-child { background: #6fe7dd; }
+  .miles strong { font-size: 40px; }
+  .look-stats { row-gap: 18px; margin-top: 40px; }
+  .look-stats text { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; fill: #12172e; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel[data-look] .cities .place { transition: none; }
+}

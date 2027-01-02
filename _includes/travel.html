@@ -3,6 +3,7 @@
 {%- assign travel = site.data.travel -%}
 <section class="travel" id="travel" aria-label="Travel Section">
   <div class="scaffold-container">
+    <h2 class="title">Travel log</h2>
     <ul class="cities scaffold-flex scaffold-flex-col scaffold-flex-nowrap">
       {%- for city in travel.cities %}
       {%- comment -%} Used twice: in the pill on desktop, and under the city on phones {%- endcomment -%}
@@ -52,10 +53,6 @@
       {%- endfor %}
     </ul>
     <div class="log">
-      <div class="scaffold-flex scaffold-items-center scaffold-justify-between">
-        <h2>Travel log</h2>
-        {% include external-link.html link="https://rehanbutt.com/photography" content="Explore photos →" css-class="photos-link" %}
-      </div>
       <ul class="miles scaffold-grid">
         {%- for item in travel.miles %}
         {%- capture icon %}img/travel/{{ item.icon }}.svg{% endcapture %}

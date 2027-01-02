@@ -27,7 +27,7 @@ The video tiles are in `_data/web_tiles.yml`, and their videos go in `img/websit
 
 ## Travel section
 
-The cities, stories and numbers are in `_data/travel.yml`, and the photos go in `img/travel/`. On desktop a city opens when you point at it, and they take turns on their own, timed at the top of `js/travel.js`. On phones you tap. The speed, blur and other settings are at the top of `_sass/travel.scss`.
+The cities, stories and numbers are in `_data/travel.yml`, and the photos go in `img/travel/`. On desktop a city opens when you point at it, and they take turns on their own, timed at the top of `js/travel.js`. On phones you tap. The speed, blur and other settings are at the top of `_sass/travel.scss`. The debug panel has a Style switch with the eight looks from Sketch. They're only in `_includes/debug/travel-styles.css` and `travel-styles.js`, so they never reach the live site.
 
 ## Speaking section
 
@@ -57,7 +57,7 @@ The scissors cursors in `img/movies/cursors/` are drawn after [Font Awesome Free
 
 ## Debug mode
 
-On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the intro paragraph, the Tools carousel, the film credit parallax, the Travel section, the Speaking spot sounds, the Movies section and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
+On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the intro paragraph, the Tools carousel, the film credit parallax, the Travel section, the Speaking spot sounds, the Movies section and the footer sounds. The menu in its header moves it to the bottom left or right. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
 
 ### Keeping it off the live site
 

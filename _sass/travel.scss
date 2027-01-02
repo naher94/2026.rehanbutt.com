@@ -354,23 +354,21 @@
   @include open-city(':where(.auto, [open] > .place)');
 }
 
-// The year's totals
+// Above the cities
+.travel .title{
+  margin-bottom: 28px;
+  font-size: 30px;
+  line-height: 1.1;
+  @include breakpoint(lg){
+    margin-bottom: 40px;
+  }
+}
+
+// The year's totals, below them
 .travel .log{
-  margin-top: 64px;
-  h2{
-    font-size: 30px;
-    line-height: 1.1;
-  }
-  .photos-link{
-    color: inherit;
-    font-size: 20px;
-    &:hover{
-      text-decoration: underline;
-    }
-  }
+  margin-top: 48px;
   .miles{
     --scaffold-gap: 12px;
-    margin-top: 20px;
     @include breakpoint(lg){
       --scaffold-gap: 16px;
     }
