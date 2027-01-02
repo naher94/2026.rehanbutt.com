@@ -216,7 +216,31 @@
     milesRow.innerHTML = out ? miles.map((cell) => svg([...cell, ...outOfTheBox(...cell)], ';--share:1')).join('') : '';
     section.querySelector('.log').append(...(out ? [milesRow] : []), row);
     if (!out) milesRow.remove();
+    watchCells();
   }
+
+  // Out of the box's small motions are CSS, on a cell with .play. Pointing at a cell starts it, and it
+  // finishes the lap it's on when you leave. Without a mouse, each one plays once as it scrolls into view
+  const mouse = window.matchMedia('(hover: hover)');
+  const pointedAt = (cell) => mouse.matches && cell.matches(':hover');
+  const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting && !mouse.matches) target.classList.add('play');
+  }), { threshold: 0.9 });
+  function watchCells() {
+    seen.disconnect();
+    section.querySelectorAll('.look-stats svg').forEach((cell) => seen.observe(cell));
+  }
+  [row, milesRow].forEach((part) => {
+    part.addEventListener('mouseover', ({ target }) => { if (mouse.matches) target.closest('svg')?.classList.add('play'); });
+    part.addEventListener('mouseout', ({ target, relatedTarget }) => {
+      const cell = target.closest('svg');
+      if (cell && !cell.contains(relatedTarget) && !cell.getAnimations({ subtree: true }).length) cell.classList.remove('play');
+    });
+    ['animationiteration', 'animationend'].forEach((event) => part.addEventListener(event, ({ target }) => {
+      const cell = target.closest('svg');
+      if (!pointedAt(cell)) cell.classList.remove('play');
+    }));
+  });
 
   // 5's wavy rings follow the pill as it opens
   const pills = [...section.querySelectorAll('.pill')];
@@ -336,5 +360,15 @@
     }
   };
   halftone.set(sessionStorage.getItem(HALFTONE) || 'on');
-  window.travelLooks = { names, start: START, preview, get: () => look, set, halftone, comicStats };
+  // The small motions in Out of the box
+  const MOTION = 'debug-travel-motion';
+  const motion = {
+    get: () => section.dataset.motion,
+    set(value) {
+      section.dataset.motion = value;
+      sessionStorage.setItem(MOTION, value);
+    }
+  };
+  motion.set(sessionStorage.getItem(MOTION) || 'on');
+  window.travelLooks = { names, start: START, preview, get: () => look, set, halftone, comicStats, motion };
 })();

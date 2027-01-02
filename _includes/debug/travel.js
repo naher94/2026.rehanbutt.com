@@ -25,6 +25,7 @@
     controls: [
       { type: 'choice', label: 'Style', help: 'From Sketch, and only in here so far.', options: looks.names, get: looks.get, set: looks.set, preview: looks.preview },
       { type: 'choice', label: 'Comic stats', options: looks.comicStats.names, get: looks.comicStats.get, set: looks.comicStats.set, preview: looks.preview, when: comic },
+      { type: 'choice', label: 'Motion on hover', help: 'Miles driven, Miles flown, Flight time and Around the globe so far. On phones they play once as you scroll to them.', when: () => comic() && looks.comicStats.get() === 'out', options: { on: 'On', off: 'Off' }, get: looks.motion.get, set: looks.motion.set },
       { type: 'choice', label: 'Halftone on open cities', when: comic, options: { on: 'On', off: 'Off' }, get: looks.halftone.get, set: looks.halftone.set },
       {
         type: 'choice', label: 'Cities open on their own', help: 'Until you point at one. On phones, a tap picks the city to carry on from.', options: { on: 'On', off: 'Off' },
@@ -50,6 +51,7 @@
       looks.set(looks.start);
       looks.comicStats.set('out');
       looks.halftone.set('on');
+      looks.motion.set('on');
       tour.restart();
     },
     copy() {
