@@ -269,7 +269,8 @@
     return icon.content.firstChild;
   }
 
-  let look = 'current';
+  const START = 'comic';
+  let look = START;
   function set(value) {
     look = names[value] ? value : 'current';
     sessionStorage.setItem(STORE, look); // kept when live reload refreshes the page
@@ -279,7 +280,7 @@
     section.dataset.look = look;
     drawStats(look);
   }
-  set(sessionStorage.getItem(STORE));
+  set(sessionStorage.getItem(STORE) || START);
 
   // Comic's dots and rays on an open city
   const HALFTONE = 'debug-travel-halftone';
@@ -291,5 +292,5 @@
     }
   };
   halftone.set(sessionStorage.getItem(HALFTONE) || 'on');
-  window.travelLooks = { names, preview, get: () => look, set, halftone };
+  window.travelLooks = { names, start: START, preview, get: () => look, set, halftone };
 })();

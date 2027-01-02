@@ -45,7 +45,7 @@
     reset() {
       Object.assign(settings, original);
       names.forEach((name) => section.style.removeProperty(name));
-      looks.set('current');
+      looks.set(looks.start);
       looks.halftone.set('on');
       tour.restart();
     },
