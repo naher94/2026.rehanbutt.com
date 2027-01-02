@@ -305,10 +305,12 @@
       /* The plane eases down toward the runway and back up, while the stripes come toward you from the horizon */
       &.airports .plane { animation: comic-land var(--loop) infinite; transform-origin: 640px 146px; }
       .stripes { animation: comic-runway var(--loop) linear infinite; transform-origin: 630px 231px; }
-      /* A bead runs around the ring. There are two in step, one behind the planet and one in front that only shows once it's clear of the planet */
-      .bead { animation: comic-front var(--loop) steps(1) infinite; }
-      .behind { visibility: visible; animation: none; }
-      .bead path { animation: comic-bead var(--loop) linear infinite; }
+      /* A bead on the ring: it pops out from behind the planet, pulls back, whips across the front and slips
+         away again. There are two in step, and the front one's path is only the part that's clear of the planet */
+      &.globe { --loop: 4s; }
+      .bead { visibility: visible; --from: 20.1px; }
+      .behind { --from: 0px; }
+      .bead path { animation: comic-bead var(--loop) infinite, comic-stretch var(--loop) infinite; }
       /* The alarm buzzes once, in a few small jumps, like drawn frames */
       &.time { --loop: 0.8s; }
       .clock { animation: comic-shake var(--loop) steps(1); transform-origin: 420px 318px; }
@@ -369,9 +371,20 @@
   93.75% { scale: 7.314; }
   100% { scale: 8.352; }
 }
-/* The bead is a dash with round ends and no length, on a path that starts behind the planet */
-@keyframes comic-bead { to { stroke-dashoffset: -100; } }
-@keyframes comic-front { 20.1% { visibility: visible; } 79.9% { visibility: hidden; } }
+/* The bead is a dash with round ends and no length. 0 is behind the planet, 25 the far left and 75 the far right */
+@keyframes comic-bead {
+  0% { stroke-dashoffset: var(--from); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  22% { stroke-dashoffset: calc(var(--from) - 31px); animation-timing-function: ease-in-out; }
+  38% { stroke-dashoffset: calc(var(--from) - 25px); animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1); }
+  62% { stroke-dashoffset: calc(var(--from) - 74px); animation-timing-function: ease-in-out; }
+  74% { stroke-dashoffset: calc(var(--from) - 70px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5); }
+  100% { stroke-dashoffset: calc(var(--from) - 100px); }
+}
+/* It gets longer while it's going fast */
+@keyframes comic-stretch {
+  0%, 40%, 58%, 100% { stroke-dasharray: 0.1 300; animation-timing-function: ease-in-out; }
+  47% { stroke-dasharray: 9 300; animation-timing-function: ease-in-out; }
+}
 @keyframes comic-shake {
   0%, 25%, 50% { rotate: -1.5deg; }
   12.5%, 37.5%, 62.5% { rotate: 1.5deg; }
