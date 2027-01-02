@@ -27,7 +27,7 @@
       { type: 'choice', label: 'Comic stats', options: looks.comicStats.names, get: looks.comicStats.get, set: looks.comicStats.set, preview: looks.preview, when: comic },
       { type: 'choice', label: 'Halftone on open cities', when: comic, options: { on: 'On', off: 'Off' }, get: looks.halftone.get, set: looks.halftone.set },
       {
-        type: 'choice', label: 'Cities open on their own', help: 'Until you point at one. Never on phones.', options: { on: 'On', off: 'Off' },
+        type: 'choice', label: 'Cities open on their own', help: 'Until you point at one. On phones, a tap picks the city to carry on from.', options: { on: 'On', off: 'Off' },
         get: () => (settings.auto ? 'on' : 'off'),
         set: (value) => { settings.auto = value === 'on'; tour.restart(); }
       },
