@@ -28,6 +28,11 @@
     ['charged', battery.querySelector('strong').textContent, 'charged']
   ];
 
+  const miles = [...section.querySelectorAll('.miles li:not(.battery)')].map((item, i) => {
+    const number = item.querySelector('strong').textContent;
+    return [['driven', 'flown'][i], number, item.textContent.replace(number, '').trim()];
+  });
+
   // ---- Drawing ----
   const INK = '#1d1c21';
   const NAVY = '#12172e';
@@ -44,8 +49,8 @@
   const PLANE = 'm52.6 20.94c3.73 0 10.22 3.16 10.22 6.98 0 3.93-6.49 6.98-10.22 6.98h-12.72l-10.96 19.18c-.62 1.08-1.78 1.76-3.03 1.76h-6.13c-1.16 0-2-1.11-1.68-2.22l5.35-18.72h-11.22l-4.71 6.28c-.33.44-.85.7-1.4.7h-4.58c-.84 0-1.53-.69-1.53-1.62l.06-.33 3.43-12.01-3.43-12.01-.06-.42c0-.84.69-1.53 1.53-1.53h4.58c.55 0 1.07.26 1.4.7l4.71 6.28h11.22l-5.35-18.72c-.32-1.11.52-2.22 1.68-2.22h6.13c1.25 0 2.41.67 3.03 1.76l10.96 19.18z';
   const plane = (x, y, size, turn, look, edge) => icon(PLANE, x, y, [31.4, 62.8], [27.9, 57.8], size, size * 0.93, turn, look, edge);
   const bolt = (x, y, w, h, turn, look, edge) => icon('M37 2L10 37H29L25 62L54 25H34Z', x, y, [32, 44], [32, 60], w, h, turn, look, edge);
-  const rays = (x, y, count, color) => list(count, (i) => {
-    const at = (angle) => [x + 240 * Math.cos(angle), y + 240 * Math.sin(angle)];
+  const rays = (x, y, count, color, reach = 240) => list(count, (i) => {
+    const at = (angle) => [x + reach * Math.cos(angle), y + reach * Math.sin(angle)];
     return poly([[x, y], at(i * 2 * Math.PI / count), at((i * 2 + 1) * Math.PI / count)], fill(color));
   });
   // Cuts a drawing to a shape
@@ -114,8 +119,8 @@
   // 6, in two versions
   {% include debug/travel-comic.js %}
   function outOfTheBox(kind, number, label) {
-    const [left, w, art] = comicArt[kind];
-    return [w, 205, art(...number.split(' ').concat('').slice(0, 2), label), left, 150];
+    const [left, w, art, top = 150, h = 205] = comicArt[kind];
+    return [w, h, art(...number.split(' ').concat('').slice(0, 2), label), left, top];
   }
   function comic(kind, number, label, index) {
     const w = [170, 205, 165, 175, 215, 240][index];
@@ -192,16 +197,25 @@
 
   const draw = { candy: classic, stickers: classic, night: classic, line: classic, psychedelic, comic, liquid, posters };
   const row = document.createElement('div');
+  const milesRow = document.createElement('div');
   row.className = 'look-stats';
+  milesRow.className = 'look-stats look-miles';
+  const svg = ([kind, number, label, w, h, art, left = 0, top = 0], more = '') =>
+    `<svg class="${kind}" viewBox="${left} ${top} ${w} ${h}" style="--wide:${w}${more}" role="img" aria-label="${number} ${label}">${art}</svg>`;
   function drawStats(look) {
-    const drawing = look === 'comic' && comicStats.get() === 'out' ? outOfTheBox : draw[look];
+    const out = look === 'comic' && comicStats.get() === 'out';
+    const drawing = out ? outOfTheBox : draw[look];
     const cells = data.map(([kind, number, label], index) => [kind, number, label, ...drawing(kind, number, label, index)]);
-    row.innerHTML = cells.map(([kind, number, label, w, h, art, left = 0, top = 0], i) => {
+    row.innerHTML = cells.map((cell, i) => {
+      const w = cell[3];
       const pair = w + cells[i % 2 ? i - 1 : i + 1][3]; // phones have two to a row, at the same height
-      const three = cells.slice(i - i % 3, i - i % 3 + 3).reduce((sum, cell) => sum + cell[3], 0); // tablets have three, in Comic
-      return `<svg class="${kind}" viewBox="${left} ${top} ${w} ${h}" style="--wide:${w};--share:${(w / pair - 0.005).toFixed(3)};--third:${(w / three - 0.005).toFixed(3)}" role="img" aria-label="${number} ${label}">${art}</svg>`;
+      const three = cells.slice(i - i % 3, i - i % 3 + 3).reduce((sum, { 3: wide }) => sum + wide, 0); // tablets have three, in Comic
+      return svg(cell, `;--share:${(w / pair - 0.005).toFixed(3)};--third:${(w / three - 0.005).toFixed(3)}`);
     }).join('');
-    section.querySelector('.log').append(row);
+    // Out of the box draws the miles too, in place of the two pills
+    milesRow.innerHTML = out ? miles.map((cell) => svg([...cell, ...outOfTheBox(...cell)], ';--share:1')).join('') : '';
+    section.querySelector('.log').append(...(out ? [milesRow] : []), row);
+    if (!out) milesRow.remove();
   }
 
   // 5's wavy rings follow the pill as it opens
@@ -254,7 +268,16 @@
     const letters = (look, x = 6) => `<text x="${x}" y="25" stroke-linejoin="round" paint-order="stroke" ${look}>LA</text>`;
     const pill = (look, x = 50, y = 9) => box(x, y, 40, 18, 9, look);
     const outlined = (inside, color, width) => `fill="${inside}" stroke="${color}" stroke-width="${width}"`;
+    // Comic's two kinds of stats: a strip, or panels with gaps and the art popping out
+    const inked = (inside) => `fill="${inside}" stroke="${INK}"`; // plane and bolt set their own width
+    const panels = (gap) => [['#12b5ff', 6, 30, 0, 6], ['#ffe600', 30, 60, 6, 6], ['#ff5fae', 60, 84, 6, 0]].map(([color, left, right, a, b], i) => {
+      const x = i * gap + (gap ? 0 : 3);
+      const points = [[left + a + x, 9], [right + b + x, 9], [right - b / 2 + x, 30], [left - a / 2 + x, 30]];
+      return poly(points, outlined(color, INK, 2));
+    }).join('');
     const draws = {
+      normal: () => panels(0) + plane(22, 19, 15, -24, inked('#fff'), 1.5) + oval(49, 19.5, 6.5, 6.5, outlined('#fff', INK, 2)) + bolt(78, 19.5, 9, 14, 10, inked('#fff'), 1.5),
+      out: () => `<g transform="translate(5 3) scale(.84)">${panels(8)}${plane(27, 12, 24, -42, inked('#fff'), 1.8)}${oval(56, 17, 10, 10, outlined('#fff', INK, 2))}${shape('M56 11V17H61', outlined('none', INK, 2))}${bolt(95, 16, 17, 34, 10, inked('#8ff3ff'), 1.8)}</g>`,
       current: () => letters(fill(INK)) + pill(fill('#d6defd')),
       candy: () => letters(outlined('#ff9db5', '#c2264f', 3)) + pill(outlined('#ffc940', '#b86a00', 1.5)) + box(52, 11, 36, 14, 7, outlined('none', '#fff', 1.5)),
       stickers: () => box(0, 0, 96, 36, 0, fill('#dfe3ea')) + `<g style="filter:drop-shadow(0 1px 1px #0006)"><g transform="rotate(-4 24 18)">${letters(outlined('#8cc2ff', '#fff', 5))}</g>${pill(outlined('#ffb36b', '#fff', 2.5))}</g>`,
@@ -294,6 +317,7 @@
     look = names[value] ? value : 'current';
     sessionStorage.setItem(STORE, look); // kept when live reload refreshes the page
     row.remove();
+    milesRow.remove();
     rings(look === 'psychedelic');
     if (look === 'current') { delete section.dataset.look; return; }
     section.dataset.look = look;

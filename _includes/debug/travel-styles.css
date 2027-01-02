@@ -258,18 +258,29 @@
   .look-stats { gap: 24px 0; margin-top: 40px; }
   /* Out of the box needs room for the art that goes past the panels: above, below, and on the right */
   &[data-comic-stats=out] {
-    .look-stats { --bolt: 8vw; gap: 23vw 12px; margin-top: 26vw; padding-right: 4vw; }
+    .look-stats { --bolt: 8vw; gap: 23vw 12px; margin-top: 18vw; padding-right: 4vw; }
     .charged { margin-right: var(--bolt); }
     .look-stats :is(.globe, .charged) { flex-basis: calc((100% - 12px - var(--bolt)) * var(--share)); }
     @media (min-width: 640px) {
-      .look-stats { --bolt: 4vw; gap: 15vw 20px; margin-top: 15vw; padding-right: 5vw; }
+      .look-stats { --bolt: 4vw; gap: 15vw 20px; margin-top: 14vw; padding-right: 5vw; }
       .look-stats svg { flex-basis: calc((100% - 40px) * var(--third)); }
       .look-stats :is(.airlines, .globe, .charged) { flex-basis: calc((100% - 40px - var(--bolt)) * var(--third)); }
     }
     @media (min-width: 1024px) {
-      .look-stats { --bolt: clamp(0px, 62px - (100vw - 1200px) / 2, 48px); gap: 25px; margin-top: 110px; padding-right: 0; }
+      .look-stats { --bolt: clamp(0px, 62px - (100vw - 1200px) / 2, 48px); gap: 25px; margin-top: 69px; padding-right: 0; }
       .look-stats svg[class] { flex-basis: 0; }
     }
+    /* The miles: side by side on desktop, and one to a row below that, pulled in so nothing is cut off */
+    .miles { display: none; }
+    .look-miles.look-stats { row-gap: 12vw; margin-top: 90px; padding: 0; }
+    .driven { z-index: 1; } /* the car goes over the next panel */
+    @media (max-width: 1023px) {
+      .look-miles.look-stats { margin-top: 12vw; }
+      .look-miles.look-stats svg { flex-basis: 100%; }
+      .driven { margin-right: 2vw; }
+      .flown { margin-left: 2.5vw; }
+    }
+    @media (max-width: 639px) { .caption { scale: 1.6; } }
   }
   .look-stats .num { fill: #fff; stroke: #1d1c21; stroke-width: 10; stroke-linejoin: round; paint-order: stroke; }
   .look-stats .sound { stroke-width: 7; }

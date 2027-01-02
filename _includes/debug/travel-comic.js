@@ -1,5 +1,6 @@
   // The Comic stats, from "Stats set 6, comic, out of the box, wider gaps" in Sketch. Each one has its
-  // left edge, its width, and its drawing. The art is meant to go past those edges.
+  // left edge, its width, and its drawing, then its top and height if they differ from the stats. The
+  // art is meant to go past those edges. The two miles cells at the end are from "with miles".
   const dots = (x0, y0, x1, y1, color, step, big, small, across) => {
     let d = '';
     for (let y = y0, row = 0; y <= y1; y += step * 0.86, row++) {
@@ -224,5 +225,89 @@
       ${word(first, 1166, 254.9, 58, -4, 'num')}
       ${word(rest, 1168, 296.2, 34, -4, 'num')}
       ${word('ZAP!', 1214, 139.5, 32, -12, 'num sound', '#ff5fae')}
-      ${word(label, 1106, 353.8, 16, 2, 'lab')}`]
+      ${word(label, 1106, 353.8, 16, 2, 'lab')}`],
+    driven: [0, 637, (first, rest, label) => `
+      <path d="M6 15L658 3L624 159L6 153Z" fill="${INK}"/>
+      <path d="M0 8L652 -4L618 152L0 146Z" fill="#ffe600"/>
+      <g>
+      <clipPath id="comic-101"><path d="M0 8L652 -4L618 152L0 146Z"/></clipPath>
+      <g clip-path="url(#comic-101)">
+      ${rays(520, 96, 22, '#ffb300', 720)}
+      <path d="M0 104Q70 62 150 92Q230 52 320 90Q400 58 480 88Q560 60 660 92V160H0Z" fill="#1fdc74" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      ${dots(0, 70, 660, 125, '#0fa955', 9, 4.4, 0.3)}
+      <path d="M-4 116H660V160H-4Z" fill="#4a4854" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M20 131H60L56 138H16ZM98 131H138L134 138H94ZM176 131H216L212 138H172ZM254 131H294L290 138H250ZM332 131H372L368 138H328ZM410 131H450L446 138H406ZM488 131H528L524 138H484ZM566 131H606L602 138H562Z" fill="#fff"/></g></g>
+      <path d="M0 8L652 -4L618 152L0 146Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="miter" stroke-linecap="round"/>
+      <g>
+      <path d="M393 135.2A8.4 8.4 0 0 1 382.3 145.6A9.4 9.4 0 0 1 365.5 146.8A8.7 8.7 0 0 1 352.5 138.2A7.6 7.6 0 0 1 351 124.8A8.4 8.4 0 0 1 361.7 114.4A9.4 9.4 0 0 1 378.5 113.2A8.7 8.7 0 0 1 391.5 121.8A7.6 7.6 0 0 1 393 135.2Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M356.3 144.5A5.7 5.7 0 0 1 349 151.6A6.4 6.4 0 0 1 337.6 152.5A5.9 5.9 0 0 1 328.7 146.6A5.2 5.2 0 0 1 327.7 137.5A5.7 5.7 0 0 1 335 130.4A6.4 6.4 0 0 1 346.4 129.5A5.9 5.9 0 0 1 355.3 135.4A5.2 5.2 0 0 1 356.3 144.5Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M412.3 146.5A5.7 5.7 0 0 1 405 153.6A6.4 6.4 0 0 1 393.6 154.5A5.9 5.9 0 0 1 384.7 148.6A5.2 5.2 0 0 1 383.7 139.5A5.7 5.7 0 0 1 391 132.4A6.4 6.4 0 0 1 402.4 131.5A5.9 5.9 0 0 1 411.3 137.4A5.2 5.2 0 0 1 412.3 146.5Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g transform="translate(516 76) rotate(-7) scale(1.06)">
+      <path d="M-34 -88H8V-64H-34Z" fill="#8a5cff" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-22 -88V-95H-4V-88" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M10 -82H40V-64H10Z" fill="#5ff0dc" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-24 -88V-64M-2 -88V-64M25 -82V-64" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-128 20Q-130 -6 -106 -13L-78 -20L-42 -56Q-35 -63 -24 -63H22Q36 -63 46 -55L84 -20L114 -13Q132 -8 132 12V26Q132 38 120 38H-116Q-128 38 -128 28Z" fill="${INK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="translate(6 7)"/>
+      <path d="M-128 20Q-130 -6 -106 -13L-78 -20L-42 -56Q-35 -63 -24 -63H22Q36 -63 46 -55L84 -20L114 -13Q132 -8 132 12V26Q132 38 120 38H-116Q-128 38 -128 28Z" fill="#ff2e63"/>
+      <g>
+      <clipPath id="comic-103"><path d="M-128 20Q-130 -6 -106 -13L-78 -20L-42 -56Q-35 -63 -24 -63H22Q36 -63 46 -55L84 -20L114 -13Q132 -8 132 12V26Q132 38 120 38H-116Q-128 38 -128 28Z"/></clipPath>
+      <g clip-path="url(#comic-103)">
+      <path d="M-140 14H140V44H-140Z" fill="#c4123f"/>
+      ${dots(-130, -20, 134, 16, '#c4123f', 8, 3.6, 0.2)}
+      <path d="M-100 -8H60L54 -3H-106Z" fill="#fff"/></g></g>
+      <path d="M-62 -20L-34 -49Q-30 -53 -24 -53H-6V-20ZM4 -20V-53H21Q31 -53 38 -47L66 -20Z" fill="#bfe3f7" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-44 -24L-22 -49H-14L-36 -24ZM12 -24L34 -46L40 -41L24 -24Z" fill="#fff"/>
+      <path d="M-1 -18V34M-22 -4H-10" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-128 20Q-130 -6 -106 -13L-78 -20L-42 -56Q-35 -63 -24 -63H22Q36 -63 46 -55L84 -20L114 -13Q132 -8 132 12V26Q132 38 120 38H-116Q-128 38 -128 28Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M116 -8Q130 -4 130 8H112Z" fill="#ffe600" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-127 -2H-114V10H-128Z" fill="#ff6a1f" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-102 36A26 26 0 1 1 -50 36A26 26 0 1 1 -102 36Z" fill="${INK}"/>
+      <path d="M-91 36A15 15 0 1 1 -61 36A15 15 0 1 1 -91 36Z" fill="#fff"/>
+      <path d="M-91 36H-61M-76 21V51M-86.6 25.4L-65.4 46.6M-65.4 25.4L-86.6 46.6" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-80 36A4 4 0 1 1 -72 36A4 4 0 1 1 -80 36Z" fill="${INK}"/>
+      <path d="M54 36A26 26 0 1 1 106 36A26 26 0 1 1 54 36Z" fill="${INK}"/>
+      <path d="M65 36A15 15 0 1 1 95 36A15 15 0 1 1 65 36Z" fill="#fff"/>
+      <path d="M65 36H95M80 21V51M69.4 25.4L90.6 46.6M90.6 25.4L69.4 46.6" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M76 36A4 4 0 1 1 84 36A4 4 0 1 1 76 36Z" fill="${INK}"/></g></g>
+      ${word(first, 188, 103.4, 76, -4, 'num')}
+      ${word('VROOM!', 356, 11.7, 27, -9, 'num sound', '#ff2e63')}
+      <g class="caption" style="transform-origin:0px 150px">
+      <g transform="rotate(-3 62 150)">
+      <path d="M5.0 140H127.0V169H5.0Z" fill="${INK}"/>
+      <path d="M1.0 135H123.0V164H1.0Z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="miter" stroke-linecap="round"/></g>
+      ${word(label, 62, 155.8, 16, -3, 'lab')}</g>`, 0, 155],
+    flown: [665, 645, (first, rest, label) => `
+      <path d="M688 4L1316 15L1316 151L654 161Z" fill="${INK}"/>
+      <path d="M682 -3L1310 8L1310 144L648 154Z" fill="#12b5ff"/>
+      <g>
+      <clipPath id="comic-102"><path d="M682 -3L1310 8L1310 144L648 154Z"/></clipPath>
+      <g clip-path="url(#comic-102)">
+      ${dots(650, 40, 1315, 156, '#0a86d6', 9, 4.6, 0.6)}
+      <path d="M1100.2 156.8A16.5 16.5 0 0 1 1076 173.7A25.8 25.8 0 0 1 1030.8 183.1A29 29 0 0 1 979.1 182A24.3 24.3 0 0 1 937.1 170.8A14.5 14.5 0 0 1 918.3 152.9A12 12 0 0 1 928.6 134.1A21.6 21.6 0 0 1 964.8 120.4A28.4 28.4 0 0 1 1015.3 116.1A27.6 27.6 0 0 1 1064.1 122.5A19.7 19.7 0 0 1 1095.7 137.7A11 11 0 0 1 1100.2 156.8Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M1328.9 140.9A16.3 16.3 0 0 1 1303.9 156A23.2 23.2 0 0 1 1263 162A23.3 23.3 0 0 1 1221.7 156.5A16.7 16.7 0 0 1 1195.7 141.7A10.4 10.4 0 0 1 1195.1 123.1A16.3 16.3 0 0 1 1220.1 108A23.2 23.2 0 0 1 1261 102A23.3 23.3 0 0 1 1302.3 107.5A16.7 16.7 0 0 1 1328.3 122.3A10.4 10.4 0 0 1 1328.9 140.9Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M958.7 17.8A10.9 10.9 0 0 1 942.7 28.9A19.1 19.1 0 0 1 909 34A20 20 0 0 1 873.5 30.6A13 13 0 0 1 852.7 20.4A7.2 7.2 0 0 1 856.4 8.2A15.6 15.6 0 0 1 882.8 -0.4A20.6 20.6 0 0 1 919.6 -1.3A17.3 17.3 0 0 1 949.6 5.9A8.4 8.4 0 0 1 958.7 17.8Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+      <path d="M682 -3L1310 8L1310 144L648 154Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="miter" stroke-linecap="round"/>
+      <g>
+      <path d="M896 170C984 162 1062 122 1120 62L1140 92C1076 152 1000 188 902 194Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M914 182C994 172 1068 136 1128 78" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <g transform="translate(1188 36) rotate(-28) scale(3.376) translate(-31.4 -27.9)">
+      <path d="${PLANE}" fill="${INK}" stroke="${INK}" stroke-width="2.96" stroke-linejoin="round" transform="translate(0.89 1.48) "/>
+      <path d="${PLANE}" fill="${INK}" stroke="${INK}" stroke-width="2.96" stroke-linejoin="round"/>
+      <path d="${PLANE}" fill="#fff"/>
+      <g>
+      <clipPath id="comic-104"><path d="${PLANE}"/></clipPath>
+      <g clip-path="url(#comic-104)">
+      <path d="M0 29.5H64V60H0Z" fill="#bfe3f7"/>
+      <path d="M14 0H36L33 7H12Z" fill="#ff2e63"/>
+      <path d="M12 49H33L36 56H14Z" fill="#ff2e63"/>
+      <path d="M0 12H7L10.5 27.9L7 44H0Z" fill="#ff2e63"/></g></g>
+      <path d="M53 24.2C56 24.6 58.6 26 59.4 27.9C58 28.6 55 28.8 52 28.4Z" fill="${INK}"/>
+      <path d="M18.9 26.2A1.1 1.1 0 1 1 21.1 26.2A1.1 1.1 0 1 1 18.9 26.2ZM23.9 26.2A1.1 1.1 0 1 1 26.1 26.2A1.1 1.1 0 1 1 23.9 26.2ZM28.9 26.2A1.1 1.1 0 1 1 31.1 26.2A1.1 1.1 0 1 1 28.9 26.2ZM33.9 26.2A1.1 1.1 0 1 1 36.1 26.2A1.1 1.1 0 1 1 33.9 26.2ZM38.9 26.2A1.1 1.1 0 1 1 41.1 26.2A1.1 1.1 0 1 1 38.9 26.2ZM43.9 26.2A1.1 1.1 0 1 1 46.1 26.2A1.1 1.1 0 1 1 43.9 26.2Z" fill="${INK}"/></g></g>
+      ${word(first, 872, 102.6, 74, -4, 'num')}
+      ${word('NYOOM!', 996, 5.4, 26, -9, 'num sound', '#ffe600')}
+      <g class="caption" style="transform-origin:665px 157px">
+      <g transform="rotate(-2 722 157)">
+      <path d="M669.0 147H783.0V176H669.0Z" fill="${INK}"/>
+      <path d="M665.0 142H779.0V171H665.0Z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="miter" stroke-linecap="round"/></g>
+      ${word(label, 722, 162.8, 16, -2, 'lab')}</g>`, 0, 155]
   };
