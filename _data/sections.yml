@@ -8,6 +8,7 @@
 - name: Industry Events
   id: events
   icon: calendar
+  script: events
   show: true
 
 - name: Travel

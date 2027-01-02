@@ -1,0 +1,66 @@
+# The tags in the Industry events card, in order. See _includes/events.html
+#
+# name:    the words on the tag
+# logo:    a file in img/events/logos/. One that uses currentColor takes the tag's color
+# by:      optional, who runs it, read out by screen readers in place of the logo
+# color:   the words, and the logo if it can be tinted
+# pop:     a file in img/events/pops/, which pops out from behind the tag on hover. The sound
+#          has the same name, in js/events.js, so a new picture needs a new sound there too
+# tilt:    how far the tag leans, in degrees
+# speaker: optional, true adds the Speaker badge
+
+# TODO: replace some of the little pictures that peek out (pop)
+
+- name: AI Summit
+  by: Disney's
+  logo: disney
+  color: "#3b2bff"
+  pop: robot
+  tilt: -2
+
+- name: UXDX NYC
+  logo: uxdx
+  color: "#ff6a2b"
+  pop: apple
+  tilt: 3
+
+- name: Disgraph
+  by: Disney's
+  logo: disney
+  color: "#ff2e88"
+  pop: bars
+  tilt: -2
+  speaker: true
+
+- name: CONFIG
+  logo: figma
+  color: "#8a4dff"
+  pop: fig
+  tilt: 2.5
+
+- name: DesignCon
+  by: Disney's
+  logo: disney
+  color: "#f0a400"
+  pop: pencil
+  tilt: -3
+
+- name: SIGGRAPH
+  logo: siggraph
+  color: "#00a3ad"
+  pop: teapot
+  tilt: 2
+
+- name: Open Source Days
+  logo: open-source-days
+  color: "#17b45f"
+  pop: sun
+  tilt: -1.5
+
+- name: Design Summit
+  by: Disney's
+  logo: disney
+  color: "#8a2be2"
+  pop: mountain
+  tilt: 2
+  speaker: true

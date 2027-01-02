@@ -1,48 +1,35 @@
+{%- comment -%} The events are in _data/events.yml. The shimmy and the pictures that pop out are all CSS,
+  in _sass/events.scss. js/events.js only adds the sounds, and shows the mute button. {%- endcomment -%}
 <section class="events" id="events" aria-label="Events Section">
   <div class="scaffold-container">
-    <div class="content-area">
-      <div class="text-container">
-        <div class="header-container">
-          <h2>Industry events</h2>
-        </div>
-        <div class="description-container">
-          <p>TODO: events intro</p>
-        </div>
-        <div class="link-container">
-          {% capture collection-cta-content %}
-          <div class="collection-cta scaffold-flex scaffold-items-center scaffold-justify-between">
-            <div class="copy-area">
-              Explore my conference recommendations
-            </div>
-            <div>
-              {% include_relative img/events/arrow-right.svg %}
-            </div>
-          </div>
-          {% endcapture %}
-          {%- include external-link.html link="https://rehanbutt.com/resources/collection/conferences" content=collection-cta-content css-class="scaffold-flex scaffold-justify-center" -%}
-        </div>
+    <div class="stage">
+      <div class="heading">
+        <h2>Industry events</h2>
+        <p class="headline">Knowledge acquired. <br>Network deepened.</p>
+        <p class="intro">Eight industry events this year, each one good for new ideas and new people.</p>
       </div>
-      <div class="bubbles-left">
-        <div class="bubble bubble__large">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-        <div class="bubble bubble__medium">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-        <div class="bubble bubble__small">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-      </div>
-      <div class="bubbles-right">
-        <div class="bubble bubble__large">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-        <div class="bubble bubble__medium">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
-        <div class="bubble bubble__small">
-          {%- include_relative img/placeholder.svg -%}
-        </div>
+      <div class="card">
+        <ul class="scaffold-flex scaffold-flex-wrap scaffold-justify-center">
+          {%- for event in site.data.events %}
+          {%- capture logo %}img/events/logos/{{ event.logo }}.svg{% endcapture %}
+          <li data-sound="{{ event.pop }}" style="--color: {{ event.color }}; --tilt: {{ event.tilt }}deg">
+            <div class="tag">
+              <img class="pop" src="/img/events/pops/{{ event.pop }}.svg" alt="">
+              <div class="face scaffold-flex scaffold-flex-nowrap scaffold-items-center">
+                <span class="logo scaffold-flex scaffold-items-center scaffold-justify-center" aria-hidden="true">{% include_relative {{ logo }} %}</span>
+                <span>{% if event.by %}<span class="visually-hidden">{{ event.by }} </span>{% endif %}{{ event.name }}</span>
+              </div>
+              {%- if event.speaker %}
+              <span class="speaker">Speaker</span>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+        <button class="mute" type="button" aria-label="Mute the tag sounds" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+        {% include external-link.html link="https://rehanbutt.com/resources/collection/conferences" content='Explore my conference recommendations <span class="arrow" aria-hidden="true">→</span>' css-class="explore" %}
       </div>
     </div>
   </div>

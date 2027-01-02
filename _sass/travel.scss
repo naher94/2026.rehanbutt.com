@@ -35,7 +35,7 @@
   }
   @include breakpoint(sm, down){
     --gap: 14px;
-    margin-block: 26rem 5rem; // the Events tiles hang about 22rem below their section on phones
+    margin-block: 2rem 5rem;
   }
   h2, h3, p, ul, dl, dd{
     margin: 0;
