@@ -280,5 +280,16 @@
     drawStats(look);
   }
   set(sessionStorage.getItem(STORE));
-  window.travelLooks = { names, preview, get: () => look, set };
+
+  // Comic's dots and rays on an open city
+  const HALFTONE = 'debug-travel-halftone';
+  const halftone = {
+    get: () => section.dataset.halftone,
+    set(value) {
+      section.dataset.halftone = value;
+      sessionStorage.setItem(HALFTONE, value);
+    }
+  };
+  halftone.set(sessionStorage.getItem(HALFTONE) || 'on');
+  window.travelLooks = { names, preview, get: () => look, set, halftone };
 })();
