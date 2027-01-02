@@ -1,6 +1,7 @@
 .events {
   margin-top: 20rem;
   margin-block-end: 15rem;
+  overflow-x: clip; // the big tiles run past the sides on smaller screens, and would widen the page
   color: semantic-color(events-h2);
   font-family: $poppins;
   @include breakpoint(sm, down) {
