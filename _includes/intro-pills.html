@@ -1,0 +1,5 @@
+{%- comment -%} The first intro: plain text, with a little shape that pops out at each link. header.html picks
+  between this and intro-rebus.html. {%- endcomment %}
+  <p class="intro"{% if intro != "pills" %} hidden{% endif %}>
+    As {{ site.year }} comes to a close, I am taking a few moments to reflect on the experiences that shaped this year. I spoke at several {% include section-link.html id="speaking" text="industry-leading conferences" %}, sharing ideas that sparked conversations and connection. I also earned my fourth film credit with {% include section-link.html id="film-credit" text="Hexed" sparkles=true %}, shipped exciting new software products, and captured some of my favorite {% include section-link.html id="travel" text="travel photos" %} yet. Making {{ site.year }} a year of creative growth and forward momentum.
+  </p>

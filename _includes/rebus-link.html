@@ -1,0 +1,17 @@
+{%- comment -%}
+  A link in the rebus intro: stickers, then the words in their section's lettering.
+
+  id:   the section it jumps to, as in _data/sections.yml
+  text: the words. Split them with a | to give each part its own look
+  art:  the stickers, from intro-rebus.html
+
+  Shows plain text while the section is hidden.
+{%- endcomment -%}
+{%- assign target = site.data.sections | where: "id", include.id | first -%}
+{%- assign parts = include.text | split: "|" -%}
+{%- assign words = parts | join: " " -%}
+{%- if target.show -%}
+<a class="rebus-link" href="#{{ include.id }}" data-section="{{ include.id }}"{% if parts.size > 1 %} aria-label="{{ words }}"{% endif %}>{{ include.art }}{% for part in parts %}<span class="lettering lettering-{{ include.id }}{% if parts.size > 1 %}-{{ forloop.index }}{% endif %}">{{ part }}</span>{% endfor %}</a>
+{%- else -%}
+{{ words }}
+{%- endif -%}

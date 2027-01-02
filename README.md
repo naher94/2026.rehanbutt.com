@@ -17,6 +17,10 @@ Layout uses a local copy of [Scaffold CSS](https://github.com/naher94/scaffoldcs
 
 The water effect is set at the top of `js/water-title.js`. For a new year, change the words in `_includes/header.html`.
 
+## Intro paragraph
+
+The words are in `_includes/intro-rebus.html`, where each link wears its section's lettering with a sticker stuck to it. The look is in `_sass/rebus.scss` and the timing at the top of `js/intro.js`. The plainer first version is in `_includes/intro-pills.html`. To go back to it, change `intro` to `"pills"` in `_includes/header.html`.
+
 ## Website section
 
 The video tiles are in `_data/web_tiles.yml`, and their videos go in `img/website/`. The stats are in `_web-stats`, where `shape` is `square`, `wide` or `tall`. In the paragraph, `rebus.html` puts a picture from `img/website/icons/` in front of a word.
@@ -53,7 +57,7 @@ The scissors cursors in `img/movies/cursors/` are drawn after [Font Awesome Free
 
 ## Debug mode
 
-On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the Tools carousel, the film credit parallax, the Travel section, the Speaking spot sounds, the Movies section and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
+On your local site, add `?debug` to the address for a panel of live controls, with a segment each for the water title, the intro paragraph, the Tools carousel, the film credit parallax, the Travel section, the Speaking spot sounds, the Movies section and the footer sounds. "Show layers" in the footer sounds opens a timeline of what each one is made of. "Copy settings" gives you the values to paste into the code. To add a segment, write a file in `_includes/debug/` like the existing ones and include it at the end of `_includes/foot.html`.
 
 ### Keeping it off the live site
 

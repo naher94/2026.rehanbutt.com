@@ -1,0 +1,349 @@
+// The intro paragraph as a rebus: each link wears its section's lettering, with a sticker stuck to
+// its edge. It's all inline text, so there is nothing for Scaffold to lay out.
+//
+// js/intro.js adds .is-waiting before something pops in, and .is-playing while it does its trick.
+// Everything those look like is here.
+
+.rebus-intro{
+  // "Copy settings" in the debug panel gives you replacements for these
+  --size: 42; // the text in px on a wide screen. Smaller screens scale it down
+  --lead: 1.85; // line spacing
+  --sticker: 1.7; // how big the stickers are
+  --lettering: 1.05; // how big the lettering is
+  --lap: 0.5; // how far a sticker covers its label. The word stays clear
+  --air: 0.16; // the gap after a loose sticker
+  --tilt: 5; // degrees. They lean left and right in turn
+
+  --fs: clamp(20px, var(--size) / 14.4 * 1vw, var(--size) * 1px);
+  --spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+  margin-block: 0;
+  font-size: var(--fs);
+  line-height: var(--lead);
+  text-wrap: pretty;
+
+  .keep, .rebus-link{
+    white-space: nowrap;
+  }
+  .rebus-link{
+    margin-right: calc(var(--fs) * 0.06);
+    color: inherit;
+    text-decoration: none;
+    &:hover, &:focus{
+      color: inherit;
+    }
+    &:focus-visible{
+      border-radius: 8px;
+      outline: 3px solid #1e9bf5;
+      outline-offset: 4px;
+    }
+  }
+}
+
+// Stickers. Inside one, 1.2em is its height
+.rebus-intro .sticker{
+  --h: calc(var(--fs) * 1.2 * var(--sticker));
+  --lean: 1;
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  width: calc(var(--h) * var(--shape, 1)); // --shape is width over height
+  height: var(--h);
+  // Taller than the line, so it hangs out evenly and doesn't push the lines apart
+  margin-block: unquote('min(0px, var(--fs) * 0.43 - var(--h) / 2)') calc(var(--fs) * 0.32 - var(--h) / 2);
+  font-size: calc(var(--h) / 1.2);
+  vertical-align: baseline;
+  transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1), margin 0.4s;
+
+  .art{
+    position: absolute;
+    inset: 0;
+    rotate: calc(var(--tilt) * var(--lean) * 1deg);
+    transform-origin: 50% 80%;
+    filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 7px #0004);
+    transition: scale 0.5s var(--spring), opacity 0.2s;
+  }
+  img, svg{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+  }
+  svg{
+    overflow: visible;
+  }
+
+  &.is-waiting{
+    width: 0;
+    margin-inline: 0;
+    .art{
+      scale: 0;
+      opacity: 0;
+    }
+  }
+}
+.rebus-intro .keep .sticker:not(.is-waiting){
+  margin-right: calc(var(--fs) * var(--air));
+}
+.rebus-intro .rebus-link .sticker:first-child:not(.is-waiting){
+  margin-left: calc(var(--fs) * 0.12);
+}
+.rebus-intro{
+  .sticker-cauldron, .sticker-blocks, .sticker-station, .sticker-album, .sticker-poster{
+    --lean: -1;
+  }
+  .sticker-stage, .sticker-station{ --shape: 0.86; }
+  .sticker-castle{ --shape: 0.87; }
+  .sticker-poster{ --shape: 0.7; }
+  .sticker-cauldron{ --shape: 1.1; }
+  .sticker-blocks{ --shape: 1.5; }
+
+  .sticker-photo img{
+    box-sizing: border-box;
+    border: 0.05em solid #fff;
+    border-bottom-width: 0.17em;
+  }
+  .sticker-stage img{ object-position: 50% 18%; }
+  .sticker-station:not(.is-waiting){ margin-left: calc(var(--h) * -0.3); }
+  .sticker-poster img{
+    box-sizing: border-box;
+    border: 0.05em solid #fff;
+  }
+  .sticker-pongo img{ object-fit: contain; }
+  .sticker-album{
+    img{ border-radius: 0.1em; }
+    .disc{
+      position: absolute;
+      inset: 0.03em;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #ffc531 0 7%, #ff4f93 7.5% 34%, #0000 34.5%),
+        repeating-radial-gradient(circle, #16161c 0 5%, #33333f 5% 7%);
+    }
+  }
+  .sticker-blocks{
+    .art{
+      overflow: hidden;
+      border-radius: 0.2em;
+      background: #0f2d17;
+    }
+    i{
+      position: absolute;
+      &:nth-child(1){ inset: 0 36% 50% 0; background: #93cf3d; }
+      &:nth-child(2){ inset: 0 0 50% 64%; background: #1d4423; }
+      &:nth-child(3){ inset: 50% 65% 0 0; background: #dcecc0; }
+    }
+  }
+}
+
+// Lettering. Each link looks like its own section
+.rebus-intro .lettering{
+  --lean: 1;
+  --letters: calc(var(--fs) * var(--lettering));
+  display: inline-block;
+  padding: var(--pad-top, 0) var(--pad-right, 0) var(--pad-bottom, 0) var(--pad-left, 0);
+  rotate: calc(var(--tilt) * var(--lean) * 0.4deg);
+  transform-origin: 50% 80%;
+  line-height: 1;
+  // Plain text, until it pops
+  &.is-waiting{
+    all: unset;
+    display: inline-block;
+    text-decoration: underline dotted 4px;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  }
+}
+.rebus-intro .sticker + .lettering:not(.is-waiting){
+  margin-left: calc(var(--fs) * var(--lap) * -1);
+  padding-left: calc(var(--fs) * (var(--lap) + var(--clear, 0.32)));
+}
+.rebus-intro{
+  .lettering-speaking{
+    --lean: -1;
+    --clear: 0.5;
+    --pad-top: 0.1em;
+    --pad-right: 0.6em;
+    --pad-bottom: 0.16em;
+    border-radius: 46% 54% 42% 58% / 62% 48% 58% 46%;
+    background: #000;
+    color: #fff;
+    font-family: $caveat-brush;
+    font-weight: $caveat-brush-regular;
+    font-size: calc(var(--letters) * 1.18);
+    @media (prefers-color-scheme: dark){ // the same swap as the section's spots
+      background: #f4f5f0;
+      color: #000;
+    }
+  }
+  .lettering-film-credit{
+    --pad-top: 0.26em;
+    --pad-right: 1.1em;
+    --pad-bottom: 0.24em;
+    border-radius: 0.3em;
+    background:
+      radial-gradient(circle at 92% 20%, #0000 0.22em, #ffd96b 0.23em 0.36em, #0000 0.37em),
+      linear-gradient(120deg, #2b1150, #7a1f8a);
+    color: #ffe3a3;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: calc(var(--letters) * 0.86);
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 0.4em #ff9be0;
+    text-transform: uppercase;
+  }
+  .lettering-scaffold-css-1{
+    --pad-top: 0.14em;
+    --pad-right: 0.32em;
+    --pad-bottom: 0.22em;
+    background: #93cf3d;
+    color: #12351d;
+    font-family: $lora;
+    font-style: italic;
+    font-weight: $lora-bold;
+    font-size: calc(var(--letters) * 1.02);
+    &.is-waiting{
+      margin-right: 0.28em; // the space between the words
+    }
+  }
+  .lettering-scaffold-css-2{
+    --lean: -1;
+    --pad-top: 0.2em;
+    --pad-right: 0.36em;
+    --pad-bottom: 0.24em;
+    --pad-left: 0.36em;
+    background: #12351d;
+    color: #93cf3d;
+    font-family: $space-grotesk;
+    font-weight: $space-grotesk-bold;
+    font-size: calc(var(--letters) * 0.96);
+  }
+  .lettering-travel{
+    background: linear-gradient(#0a4a8a55, #0a4a8a55), url('/img/travel/san-francisco.jpg') 50% 62% / cover #0b7285;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: #0000;
+    font-family: $poppins;
+    font-weight: 900;
+    font-size: calc(var(--letters) * 1.05);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    @media (prefers-color-scheme: dark){
+      background-image: linear-gradient(#fff6, #fff6), url('/img/travel/san-francisco.jpg');
+    }
+  }
+  .sticker + .lettering-travel:not(.is-waiting){ // no label to stick to
+    margin-left: calc(var(--fs) * 0.16);
+    padding-left: 0;
+  }
+  .lettering-music{
+    --pad-top: 0.17em;
+    --pad-right: 0.45em;
+    --pad-bottom: 0.19em;
+    border-radius: 0.4em;
+    background: linear-gradient(100deg, #f06aa6, #ffc2dc 55%, #5bb3da);
+    color: #1c2050;
+    font-weight: $syne-extrabold;
+    font-size: calc(var(--letters) * 0.84);
+    text-transform: uppercase;
+  }
+  .lettering-movies{
+    --pad-top: 0.06em;
+    --pad-right: 0.5em;
+    --pad-bottom: 0.08em;
+    $notch: radial-gradient(circle 0.17em at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 0.17em at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat;
+    -webkit-mask: $notch;
+    mask: $notch;
+    background: #ff4f93;
+    color: #12172e;
+    font-family: $big-shoulders;
+    font-weight: $big-shoulders-extrabold;
+    font-size: calc(var(--letters) * 1.12);
+    text-transform: uppercase;
+  }
+}
+
+// What each link does when you point at it
+@media (prefers-reduced-motion: no-preference){
+  .rebus-intro{
+    .lettering.is-popping{ animation: rebus-pop 0.38s; }
+    .is-playing{
+      .sticker{ z-index: 3; }
+      .lettering{ animation: rebus-hop 0.9s ease-in-out; }
+      .lettering-scaffold-css-2{ animation-delay: 0.12s; }
+      .lettering-travel{ animation: rebus-sky 1.8s ease-in-out; }
+      .sticker-stage .art{ animation: rebus-spin 1.4s ease-in-out; }
+      .sticker-pongo .art, .sticker-poster .art{ animation: rebus-wiggle 1.3s ease-in-out; }
+      .sticker-castle .art, .sticker-station .art{ animation: rebus-hop 0.9s ease-in-out; }
+      .disc{ animation: rebus-slide 2s ease-in-out; }
+      .poster{ animation: rebus-leap 1.5s ease-in-out; }
+      .moon{ animation: rebus-glow 1.5s ease-in-out; }
+      .pot{ animation: rebus-shake 0.25s linear 5; }
+      .bub{
+        animation: rebus-bubble 1.1s ease-out;
+        &:nth-of-type(2){ animation-delay: 0.18s; }
+        &:nth-of-type(3){ animation-delay: 0.36s; }
+      }
+      @for $i from 1 through 3{
+        .sticker-blocks i:nth-child(#{$i}){ animation: rebus-block-#{$i} 1.8s cubic-bezier(0.7, 0, 0.2, 1); }
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .rebus-intro .sticker, .rebus-intro .art{ transition: none; }
+}
+
+@keyframes rebus-pop{
+  0%{ scale: 0.6; }
+  50%{ scale: 1.12; }
+}
+@keyframes rebus-hop{
+  30%{ transform: translateY(-0.3em) rotate(-5deg) scale(1.12); }
+  60%{ transform: rotate(4deg) scale(1.05); }
+}
+@keyframes rebus-sky{
+  50%{ background-position: 50% 50%, 100% 20%; transform: scale(1.06); }
+}
+@keyframes rebus-spin{
+  50%{ transform: scale(1.25) rotate(360deg); }
+  100%{ transform: rotate(720deg); }
+}
+@keyframes rebus-wiggle{
+  25%{ transform: rotate(-14deg) translateY(-0.1em); }
+  50%{ transform: rotate(-14deg); }
+  75%{ transform: rotate(9deg) translateY(-0.1em); }
+}
+@keyframes rebus-slide{
+  25%{ transform: translateY(-0.68em) rotate(120deg); }
+  75%{ transform: translateY(-0.68em) rotate(600deg); }
+}
+@keyframes rebus-leap{
+  45%{ transform: translateY(-62px) rotate(190deg); }
+  60%{ transform: translateY(-62px) rotate(360deg); }
+  99%{ transform: rotate(360deg); }
+}
+@keyframes rebus-glow{
+  50%{ transform: rotate(-16deg) scale(1.15); filter: drop-shadow(0 0 8px #ffd96b); }
+}
+@keyframes rebus-bubble{
+  0%{ opacity: 0; transform: translateY(20px) scale(0.4); }
+  30%{ opacity: 1; }
+  100%{ opacity: 0; transform: translateY(-52px) scale(1.2); }
+}
+@keyframes rebus-shake{
+  25%{ transform: translateX(-1.6px); }
+  75%{ transform: translateX(1.6px); }
+}
+@keyframes rebus-block-1{
+  33%{ inset: 0 65% 0 0; }
+  66%{ inset: 50% 0 0 36%; }
+}
+@keyframes rebus-block-2{
+  33%{ inset: 0 0 62% 35%; }
+  66%{ inset: 0 50% 50% 0; }
+}
+@keyframes rebus-block-3{
+  33%{ inset: 38% 30% 0 35%; }
+  66%{ inset: 0 0 50% 50%; }
+}

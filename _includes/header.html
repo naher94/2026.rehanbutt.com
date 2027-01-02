@@ -17,8 +17,13 @@
     <canvas aria-hidden="true"></canvas>
   </div>
 
-  <!-- TODO: placeholder copy from the Sketch draft. Aim for about one link per section, they're the only nav. -->
-  <p class="intro">
-    As {{ site.year }} comes to a close, I am taking a few moments to reflect on the experiences that shaped this year. I spoke at several {% include section-link.html id="speaking" text="industry-leading conferences" %}, sharing ideas that sparked conversations and connection. I also earned my fourth film credit with {% include section-link.html id="film-credit" text="Hexed" sparkles=true %}, shipped exciting new software products, and captured some of my favorite {% include section-link.html id="travel" text="travel photos" %} yet. Making {{ site.year }} a year of creative growth and forward momentum.
-  </p>
+  {%- comment -%} The paragraph: "rebus" has stickers and lettering from each section, "pills" is the plainer
+    first version. Local builds have both, so ?debug can switch between them. {%- endcomment -%}
+  {%- assign intro = "rebus" -%}
+  {%- if intro == "rebus" or jekyll.environment == "development" %}
+  {% include intro-rebus.html %}
+  {%- endif -%}
+  {%- if intro == "pills" or jekyll.environment == "development" %}
+  {% include intro-pills.html %}
+  {%- endif %}
 </header>

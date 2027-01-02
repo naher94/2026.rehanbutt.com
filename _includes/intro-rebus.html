@@ -1,0 +1,14 @@
+{%- comment -%} The stickers. The cover and the poster are your top song and movie. {%- endcomment -%}
+{%- assign song = site.songs | first -%}
+{%- assign movie = site.data.movies.picks | first -%}
+{%- capture speaking -%}<span class="sticker sticker-photo sticker-stage" aria-hidden="true"><span class="art"><img src="/img/speaking/solo.jpg" alt=""></span></span>{%- endcapture -%}
+{%- capture film -%}<span class="sticker sticker-cauldron" aria-hidden="true"><span class="art">{% include_relative img/header/rebus/cauldron.svg %}</span></span>{%- endcapture -%}
+{%- capture scaffold -%}<span class="sticker sticker-blocks" aria-hidden="true"><span class="art"><i></i><i></i><i></i></span></span>{%- endcapture -%}
+{%- capture travel -%}<span class="sticker sticker-photo sticker-castle" aria-hidden="true"><span class="art"><img src="/img/travel/los-angeles.jpg" alt=""></span></span><span class="sticker sticker-photo sticker-station" aria-hidden="true"><span class="art"><img src="/img/travel/washington-dc.jpg" alt=""></span></span>{%- endcapture -%}
+{%- capture music -%}<span class="sticker sticker-album" aria-hidden="true"><span class="art"><span class="disc"></span><img src="/img/music/{{ song.album-cover }}" alt=""></span></span>{%- endcapture -%}
+{%- capture movies -%}<span class="sticker sticker-poster" aria-hidden="true"><span class="art"><img src="{{ movie.poster }}" alt=""></span></span>{%- endcapture -%}
+<p class="rebus-intro"{% if intro != "rebus" %} hidden{% endif %}>
+    As {{ site.year }} comes to a close, I am taking a few moments to reflect on the experiences that shaped this year. I spoke at several {% include rebus-link.html id="speaking" text="conferences" art=speaking %}, sharing <span class="keep"><span class="sticker sticker-pongo" aria-hidden="true"><span class="art"><img src="/img/header/rebus/pongo.png" alt=""></span></span>ideas</span> that sparked conversations and connection. I also earned my fourth film credit with {% include rebus-link.html id="film-credit" text="Hexed" art=film %}, shipped exciting new {% include rebus-link.html id="scaffold-css" text="software|products" art=scaffold %}, and captured some of my favorite {% include rebus-link.html id="travel" text="travel photos" art=travel %} yet. In between came plenty of {% include rebus-link.html id="music" text="music" art=music %} and {% include rebus-link.html id="movies" text="movies" art=movies %}. Making {{ site.year }} a year of creative growth and forward momentum.
+  </p>
+  {%- comment -%} Here and not at the end of the page, so the stickers are hidden before they're first drawn {%- endcomment %}
+  <script src="/js/intro.js"></script>
