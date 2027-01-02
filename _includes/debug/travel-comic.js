@@ -29,10 +29,10 @@
       <g>
       <path d="M128 352C170 300 205 250 262 172L286 190C236 258 196 312 160 366Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M150 352C186 304 220 256 274 181" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M147 205L205 181L204 187Z" fill="#fff"/>
-      <path d="M146 226L190 207L189 213Z" fill="#fff"/>
-      <path d="M262 322L292 262L286 262Z" fill="#fff"/>
-      <g>
+      <path class="streak" d="M147 205L205 181L204 187Z" fill="#fff"/>
+      <path class="streak" d="M146 226L190 207L189 213Z" fill="#fff"/>
+      <path class="streak steep" d="M262 322L292 262L286 262Z" fill="#fff"/>
+      <g class="plane">
       <g transform="translate(282 154) rotate(-42) scale(0.98)">
       <path d="M0 -44H20Q28 -44 28 -37Q28 -30 20 -30H0Z" fill="${INK}" stroke="${INK}" stroke-width="10.204081632653061" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M0 44H20Q28 44 28 37Q28 30 20 30H0Z" fill="${INK}" stroke="${INK}" stroke-width="10.204081632653061" stroke-linejoin="round" stroke-linecap="round"/>
@@ -175,7 +175,7 @@
       ${rays(770, 250, 14, '#ffb8dc')}</g></g>
       <path d="M725 156L879 166L855 342L684 350Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="miter" stroke-linecap="round"/>
       <g>
-      <g transform="translate(660 86)">
+      <g class="tail"><g transform="translate(660 86)">
       <path d="M22 210C66 190 92 152 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L164 210Z" fill="${INK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="translate(5 6)"/>
       <path d="M22 210C66 190 92 152 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L164 210Z" fill="#1b60ff"/>
       <g>
@@ -183,11 +183,11 @@
       <g clip-path="url(#comic-9)">
       <path d="M100 96L210 66V88L90 122Z" fill="#ffe600"/>
       <path d="M84 134L210 99V112L74 152Z" fill="#fff"/>
-      <path d="M158 45L162.5 55.8L174.2 56.7L165.3 64.4L168 75.8L158 69.7L148 75.8L150.7 64.4L141.8 56.7L153.5 55.8Z" fill="#fff"/>
-      ${dots(128, 20, 186, 190, '#0d3fc4', 8, 4.4, 0.2, 'x')}</g></g>
+      <path class="star" d="M158 45L162.5 55.8L174.2 56.7L165.3 64.4L168 75.8L158 69.7L148 75.8L150.7 64.4L141.8 56.7L153.5 55.8Z" fill="#fff"/>
+      ${dots(128, 6.24, 202, 190, '#0d3fc4', 8, 5.56, 0.2, 'x')}</g></g>
       <path d="M172 20L140 208" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M22 210C66 190 92 152 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L164 210Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
-      <g transform="translate(694 176)">
+      <path d="M22 210C66 190 92 152 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L164 210Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+      <g class="tail near"><g transform="translate(694 176)">
       <path d="M34 168C72 158 94 138 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L170 168Z" fill="${INK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="translate(5 6)"/>
       <path d="M34 168C72 158 94 138 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L170 168Z" fill="#ff2e63"/>
       <g>
@@ -195,9 +195,9 @@
       <g clip-path="url(#comic-10)">
       <path d="M60 168L170 18H196L96 168Z" fill="#fff"/>
       <path d="M104 168L196 42V76L128 168Z" fill="#ffe600"/>
-      ${dots(128, 20, 186, 190, '#c4123f', 8, 4.4, 0.2, 'x')}</g></g>
+      ${dots(128, 6.24, 202, 190, '#c4123f', 8, 5.56, 0.2, 'x')}</g></g>
       <path d="M174 20L150 166" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M34 168C72 158 94 138 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L170 168Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+      <path d="M34 168C72 158 94 138 108 112L143 30Q148 18 161 18L184 18Q196 18 194 30L170 168Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g></g>
       <g transform="rotate(3 752 345)">
       <path d="M713.0 335H799.0V364H713.0Z" fill="${INK}"/>
       <path d="M709.0 330H795.0V359H709.0Z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="miter" stroke-linecap="round"/></g>
@@ -300,26 +300,28 @@
       ${rays(1190, 255, 16, '#b9ff5c')}</g></g>
       <path d="M1095 160L1305 170L1305 340L1053 350Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="miter" stroke-linecap="round"/>
       <g>
+      <g class="burst">
       <path d="M1313.4 267.2L1276.8 281.2L1286.5 306L1257.6 311.2L1267 351.7L1226.3 331.6L1213.2 358.9L1188.4 338.9L1162.4 365.7L1150.5 331.9L1121.8 337.8L1119 311.7L1072.7 315.8L1099.5 282L1070.3 267.5L1095.2 247.7L1068 221.9L1107 214.9L1103.4 188.9L1132.8 189.2L1133.1 147.8L1168.2 175L1187.4 150.7L1207 174.9L1238.7 153.5L1242.4 188.7L1271.9 188.2L1268.5 214.2L1314.8 218.8L1280.7 246.9Z" fill="${INK}" transform="translate(6 7)"/>
       <path d="M1313.4 267.2L1276.8 281.2L1286.5 306L1257.6 311.2L1267 351.7L1226.3 331.6L1213.2 358.9L1188.4 338.9L1162.4 365.7L1150.5 331.9L1121.8 337.8L1119 311.7L1072.7 315.8L1099.5 282L1070.3 267.5L1095.2 247.7L1068 221.9L1107 214.9L1103.4 188.9L1132.8 189.2L1133.1 147.8L1168.2 175L1187.4 150.7L1207 174.9L1238.7 153.5L1242.4 188.7L1271.9 188.2L1268.5 214.2L1314.8 218.8L1280.7 246.9Z" fill="#ff6a1f" stroke="${INK}" stroke-width="5" stroke-linejoin="miter" stroke-linecap="round"/>
       <path d="M1289.5 264.8L1261.8 276.4L1267.7 295.3L1245.9 300.5L1252 331.2L1219.9 317L1208.4 336.8L1188.4 322.9L1167.3 342.2L1156.8 317.2L1134.4 320.3L1130.6 301L1094.6 303L1114.4 277L1092.7 265L1110.9 249.3L1090.8 229.2L1120.7 222.8L1119.5 203.3L1142.1 202.1L1143.6 171L1171.5 190.6L1187.5 173.3L1203.8 190.5L1229 175.4L1233.3 201.7L1255.9 202.7L1255 222.3L1290.7 226.8L1265.1 248.7Z" fill="#ffe600" stroke="${INK}" stroke-width="4" stroke-linejoin="miter" stroke-linecap="round"/>
       <g>
       <clipPath id="comic-15"><path d="M1287.5 264.6L1260.4 275.9L1266.2 294.4L1244.7 299.5L1250.7 329.5L1219.2 315.6L1208 335L1188.4 321.4L1167.7 340.2L1157.4 315.8L1135.4 318.8L1131.8 300L1096.5 302L1115.8 276.5L1094.6 264.8L1112.4 249.5L1092.7 229.8L1122 223.6L1120.8 204.5L1143 203.3L1144.4 172.9L1171.8 192.1L1187.6 175.2L1203.5 192L1228.2 177.3L1232.4 202.9L1254.6 203.9L1253.6 223.1L1288.7 227.4L1263.5 248.9Z"/></clipPath>
       <g clip-path="url(#comic-15)">
-      ${dots(1080, 262, 1310, 350, '#ffb300', 9, 4.8, 0.3)}</g></g>
+      ${dots(1080, 262, 1310, 350, '#ffb300', 9, 4.8, 0.3)}</g></g></g>
+      <g class="bolt">
       <path d="M1334 62L1252 176H1292L1242 262H1278L1230 372L1354 222H1312L1368 138H1326L1368 62Z" fill="${INK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="translate(6 6)"/>
       <path d="M1334 62L1252 176H1292L1242 262H1278L1230 372L1354 222H1312L1368 138H1326L1368 62Z" fill="#fff"/>
       <g>
       <clipPath id="comic-16"><path d="M1334 62L1252 176H1292L1242 262H1278L1230 372L1354 222H1312L1368 138H1326L1368 62Z"/></clipPath>
       <g clip-path="url(#comic-16)">
-      <path d="M1354 62L1284 176H1316L1270 262H1300L1230 372H1376V62Z" fill="#8ff3ff"/></g></g>
-      <path d="M1334 62L1252 176H1292L1242 262H1278L1230 372L1354 222H1312L1368 138H1326L1368 62Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+      <path class="shine" d="M1354 62L1284 176H1316L1270 262H1300L1230 372H1376V62Z" fill="#8ff3ff"/></g></g>
+      <path d="M1334 62L1252 176H1292L1242 262H1278L1230 372L1354 222H1312L1368 138H1326L1368 62Z" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g>
       <g transform="rotate(2 1106 348)">
       <path d="M1064.0 338H1156.0V367H1064.0Z" fill="${INK}"/>
       <path d="M1060.0 333H1152.0V362H1060.0Z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="miter" stroke-linecap="round"/></g>
       ${word(first, 1166, 254.9, 58, -4, 'num')}
       ${word(rest, 1168, 296.2, 34, -4, 'num')}
-      ${word('ZAP!', 1214, 139.5, 32, -12, 'num sound', '#ff5fae')}
+      <g class="zap">${word('ZAP!', 1214, 139.5, 32, -12, 'num sound', '#ff5fae')}</g>
       ${word(label, 1106, 353.8, 16, 2, 'lab')}`],
     driven: [0, 637, (first, rest, label) => `
       <path d="M6 15L658 3L624 159L6 153Z" fill="${INK}"/>
