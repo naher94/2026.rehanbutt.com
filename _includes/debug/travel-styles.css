@@ -302,6 +302,9 @@
       .luggage { animation: comic-hop var(--loop) infinite; }
       .puff { animation: comic-puff var(--loop) infinite; transform-box: fill-box; transform-origin: 100% 100%; --far: -5px; }
       .puff:nth-of-type(2) { --far: -11px; }
+      /* The plane eases down toward the runway and back up, while the stripes come toward you from the horizon */
+      &.airports .plane { animation: comic-land var(--loop) infinite; transform-origin: 640px 146px; }
+      .stripes { animation: comic-runway var(--loop) linear infinite; transform-origin: 630px 231px; }
       /* A bead runs around the ring. There are two in step, one behind the planet and one in front that only shows once it's clear of the planet */
       .bead { animation: comic-front var(--loop) steps(1) infinite; }
       .behind { visibility: visible; animation: none; }
@@ -340,6 +343,31 @@
 @keyframes comic-puff {
   0%, 50%, 100% { translate: 0; scale: 1; animation-timing-function: ease-in-out; }
   25%, 75% { translate: var(--far) -2px; scale: 1.14; animation-timing-function: ease-in-out; }
+}
+@keyframes comic-land {
+  0%, 100% { translate: 0; rotate: 0deg; animation-timing-function: ease-in-out; }
+  25% { translate: 0 4px; rotate: -1.5deg; animation-timing-function: ease-in-out; }
+  50% { translate: 0 9px; rotate: 0deg; animation-timing-function: ease-in-out; }
+  75% { translate: 0 4px; rotate: 1.5deg; animation-timing-function: ease-in-out; }
+}
+/* Each stripe is 1.7 times the one behind it, so growing by 1.7 moves them all along by one. This is 4 of them */
+@keyframes comic-runway {
+  6.25% { scale: 1.142; }
+  12.5% { scale: 1.304; }
+  18.75% { scale: 1.489; }
+  25% { scale: 1.700; }
+  31.25% { scale: 1.941; }
+  37.5% { scale: 2.217; }
+  43.75% { scale: 2.531; }
+  50% { scale: 2.890; }
+  56.25% { scale: 3.300; }
+  62.5% { scale: 3.768; }
+  68.75% { scale: 4.303; }
+  75% { scale: 4.913; }
+  81.25% { scale: 5.610; }
+  87.5% { scale: 6.406; }
+  93.75% { scale: 7.314; }
+  100% { scale: 8.352; }
 }
 /* The bead is a dash with round ends and no length, on a path that starts behind the planet */
 @keyframes comic-bead { to { stroke-dashoffset: -100; } }

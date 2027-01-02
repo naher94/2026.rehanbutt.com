@@ -144,8 +144,10 @@
       ${dots(520, 240, 720, 352, '#5f2bd9', 9, 4.4, 0.6)}</g></g>
       <path d="M612 237H648L716 384H556Z" fill="${INK}"/>
       <path d="M614 239H646L704 374H568Z" fill="#4a4854"/>
-      <path d="M628 246H632L633 258H627ZM626 268H634L636 288H624ZM622 302H638L642 334H618ZM615 348H645L648 368H612Z" fill="#fff"/>
-      <g>
+      <clipPath id="comic-501"><path d="M600 244H660V368H600Z"/></clipPath>
+      <g clip-path="url(#comic-501)">
+      <path class="stripes" d="M629.87 232.02H630.13L630.19 232.48H629.81ZM629.77 232.73H630.23L630.33 233.51H629.67ZM629.61 233.94H630.39L630.56 235.27H629.44ZM629.34 236H630.66L630.95 238.25H629.05ZM628.89 239.5H631.11L631.62 243.33H628.38ZM628.1 245.45H631.9L632.75 251.96H627.25ZM626.78 255.57H633.22L634.67 266.64H625.33ZM624.52 272.76H635.48L637.95 291.59H622.05ZM620.69 302H639.31L643.51 334H616.49ZM614.17 351.7H645.83L652.96 406.1H607.04Z" fill="#fff"/></g>
+      <g class="plane">
       <path d="M634 128V98Q636 92 642 92L648 128Z" fill="#ff2e63" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M640 140L548 128Q542 130 546 136L636 162ZM640 140L732 128Q738 130 734 136L644 162Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M586 152A10 10 0 1 1 606 152A10 10 0 1 1 586 152Z" fill="#bfe3f7" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
