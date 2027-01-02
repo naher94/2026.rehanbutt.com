@@ -28,6 +28,9 @@
     margin-right: calc(var(--fs) * 0.06);
     color: inherit;
     text-decoration: none;
+    &::after{
+      content: none; // no underline, the lettering is enough
+    }
     &:hover, &:focus{
       color: inherit;
     }

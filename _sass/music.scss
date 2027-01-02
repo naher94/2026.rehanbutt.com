@@ -85,6 +85,9 @@
   padding: var(--pad);
   border-radius: 24px;
   background: var(--stick);
+  &::after{
+    content: none; // no underline
+  }
   &, &:hover, &:focus{
     color: var(--stick-text);
   }

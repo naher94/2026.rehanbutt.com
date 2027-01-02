@@ -37,11 +37,9 @@ collections:
     output: false
   fave-things:
     output: false
-  travel:
-    output: false
   skills:
     output: false
   web-stats:
     output: false
 
-exclude: [Gemfile, Gemfile.lock, README.md, vendor]
+exclude: [Gemfile, Gemfile.lock, README.md, vendor, ref-materials]

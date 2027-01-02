@@ -87,6 +87,7 @@ $semantic-colors:(
     page-bg: $pure-white,
     text: $navy-black,
     text-inverted: $pure-white,
+    link: $signature-teal-d3,
     events-bg: #F1F1F1,
     events-h2: $navy-black,
     film-log-h2: #313131,
@@ -99,6 +100,7 @@ $semantic-colors:(
     page-bg: $navy-black-d3,
     text: $pure-white,
     text-inverted: $navy-black,
+    link: $signature-teal,
     events-bg: $navy-black,
     events-h2: $pure-white,
     film-log-h2: $pure-white,
@@ -129,124 +131,18 @@ $semantic-colors:(
   }
 }
 
-@function toRem($value) {
-  $remValue: ($value / $base-font-size) * 1rem; 
-  @return $remValue;
-}
-
-@function toEm($value) {
-  $remValue: ($value / $base-font-size) * 1em; 
-  @return $remValue;
-}
-
-@function strip-unit($number) {
-  @if type-of($number) == 'number' and not unitless($number) {
-    @return $number / ($number * 0 + 1);
-  }
-  @return $number;
-}
-
 // Animations
 $sprint: all 0.20s ease-in-out;
 $run: all 0.30s ease-in-out;
 $jog: all 0.50s ease-in-out;
 
-@mixin color-shadows {
-  transition: $jog;
-  &:hover{
-    text-shadow: 
-      0 0.125em 0 #3599DC36, 
-      0 0.25em 0 #3599DC36, 
-      0 -0.125em 0 #E84C3C36, 
-      0 -0.25em 0 #F2C50F36;
-  }
-}
-
-@keyframes squish{
-  0%{
-    transform: scale(1) rotate(-10deg);
-  }
-  35%{
-    transform: scalex(0.90) rotate(-10deg);
-  }
-  80%{
-    transform: scalex(1.20) rotate(2deg);
-  }
-  100%{
-    transform: scale(1) rotate(-10deg);
-  }
-}
-
-@keyframes click-click{
-  0%{
-    transform: scale(1) rotate(10deg);
-  }
-  25%{
-    transform: scale(0.95) rotate(10deg);
-    background-color: #58088a;
-  }
-  50%{
-    transform: scale(1.05) rotate(10deg);
-  }
-  100%{
-    transform: scale(1) rotate(10deg);
-  }
-}
-
-@keyframes boing{
-  15%{
-    transform-origin: center center;
-    transform:scale(1.4, 1.2)
-  }
-
-  40%{
-    transform-origin: center center;
-    transform:scale(0.9, 0.9)
-  }
-
-  75%{
-    transform-origin: center center;
-    transform:scale(1.08, 1)
-  }
-
-  100%{
-    transform-origin: center center;
-    transform:scale(1, 1)
-  }
-}
-
-@keyframes wave-animation {
-  0% { transform: rotate(  0.0deg) }
- 10% { transform: rotate(-10.0deg) }/* The following four values can be played with to make the waving more or less extreme */
- 20% { transform: rotate( 12.0deg) }
- 30% { transform: rotate(-10.0deg) }
- 40% { transform: rotate(  9.0deg) }
- 50% { transform: rotate(  0.0deg) }/* Reset for the last half to pause */
-100% { transform: rotate(  0.0deg) }
-}
-
 // Typography
-@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
-$zilla: 'Zilla Slab', serif;
-$zilla-light: 300;
-$zilla-regular: 400;
-$zilla-medium: 500;
-$zilla-semi-bold: 600;
-$zilla-bold: 700;
-
 @import url('https://fonts.googleapis.com/css?family=Lato:100,100i,300,300i,400,400i,700,700i,900i,900&display=swap');
 $lato: 'Lato', sans-serif;
 $lato-thin: 100;
 $lato-regular: 400;
 $lato-bold: 700;
 $lato-black: 900;
-
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap');
-$merriweather: "Merriweather", serif;
-$merriweather-light: 300;
-$merriweather-regular: 400;
-$merriweather-bold: 700;
-$merriweather-black: 900;
 
 @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&display=swap');
 $big-shoulders: 'Big Shoulders Display', cursive;
@@ -259,18 +155,6 @@ $big-shoulders-semibold: 600;
 $big-shoulders-bold: 700;
 $big-shoulders-extrabold: 800;
 $big-shoulders-black: 900;
-
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
-$fraunces: "Fraunces", serif;
-$fraunces-thin: 100;
-$fraunces-extralight: 200; 
-$fraunces-light: 300;
-$fraunces-regular: 400;
-$fraunces-medium: 500;
-$fraunces-semibold: 600;
-$fraunces-bold: 700;
-$fraunces-extrabold: 800;
-$fraunces-black: 900;
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 $montserrat: "Montserrat", sans-serif;
